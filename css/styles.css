@@ -3899,52 +3899,8 @@ body {
 }
 
 /* ========================================================= */
-/* MASCOT ANIMATIONS (Scroll Transitions & Achievements)     */
+/* MASCOT ANIMATIONS (Achievements)                          */
 /* ========================================================= */
-.brie-scroll-down-wrapper,
-.brie-scroll-up-wrapper {
-  position: fixed;
-  top: 80px;
-  right: max(20px, calc((100vw - min(940px, 92vw)) / 4 - 99px));
-  width: 420px;
-  max-width: 42vw;
-  z-index: 85;
-  pointer-events: none;
-  opacity: 0;
-  visibility: hidden;
-  transform: translate3d(0, 0, 0);
-  will-change: transform, opacity;
-}
-
-.brie-scroll-down-img,
-.brie-scroll-up-img {
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  display: block;
-}
-
-.brie-sleep-wrapper {
-  position: fixed;
-  top: max(80px, calc(50vh - 92px));
-  right: max(20px, calc((100vw - min(940px, 92vw)) / 4 - 99px));
-  width: 198px;
-  max-width: 20vw;
-  z-index: 85;
-  pointer-events: none;
-  opacity: 0;
-  visibility: hidden;
-  transform: translate3d(0, 0, 0);
-  will-change: transform, opacity;
-}
-
-.brie-sleep-img {
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  display: block;
-}
-
 .achievements-mascot-wrapper {
   position: absolute;
   bottom: 20px;
@@ -3972,14 +3928,6 @@ body {
 }
 
 @media (max-width: 900px) {
-  .brie-scroll-down-wrapper,
-  .brie-scroll-up-wrapper,
-  .brie-sleep-wrapper {
-    right: 16px;
-    width: 130px;
-    max-width: 28vw;
-  }
-
   .achievements-mascot-wrapper {
     left: 16px;
     width: 175px;
