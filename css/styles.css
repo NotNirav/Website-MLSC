@@ -181,22 +181,34 @@ body {
 }
 
 /* Animated WebP Mascot in Hero Section */
-.hero-mascot-webp {
+.hero-mascot-link {
   position: absolute;
   top: 34px;
   right: 0;
   width: 741px;
   max-width: 74.7vw;
   height: auto;
-  pointer-events: none;
-  user-select: none;
   z-index: 5;
   transform: translate(10%, 5%);
+  display: inline-block;
+  cursor: pointer;
+  text-decoration: none;
 }
 
+.hero-mascot-webp {
+  width: 100%;
+  height: auto;
+  pointer-events: auto;
+  user-select: none;
+  cursor: pointer;
+  display: block;
+}
+
+.hero-mascot-link.hero-mascot-delayed,
 .hero-mascot-webp.hero-mascot-delayed {
   visibility: hidden;
   opacity: 0;
+  pointer-events: none;
 }
 
 .hero-raw-title {
@@ -3609,6 +3621,7 @@ body {
     font-size: clamp(3.68rem, min(23vw, 25.3vh), 18.4rem);
   }
 
+  .hero-mascot-link,
   .hero-mascot-webp {
     top: clamp(14px, 2.5vh, 28px);
     right: clamp(0px, 1.5vw, 20px);

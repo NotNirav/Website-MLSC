@@ -1186,6 +1186,7 @@
   function initHeroMascotController() {
     const heroMascot = document.querySelector('.hero-mascot-webp');
     if (!heroMascot) return;
+    const heroMascotLink = heroMascot.closest('.hero-mascot-link');
 
     let baseSrc = heroMascot.getAttribute('data-src');
     if (!baseSrc) {
@@ -1201,6 +1202,10 @@
     heroMascot.style.visibility = 'hidden';
     heroMascot.style.opacity = '0';
     heroMascot.setAttribute('src', '');
+    if (heroMascotLink) {
+      heroMascotLink.classList.add('hero-mascot-delayed');
+      heroMascotLink.style.pointerEvents = 'none';
+    }
 
     function startSequence() {
       if (isTriggered) return;
@@ -1216,6 +1221,10 @@
         heroMascot.classList.remove('hero-mascot-delayed');
         heroMascot.style.visibility = 'visible';
         heroMascot.style.opacity = '1';
+        if (heroMascotLink) {
+          heroMascotLink.classList.remove('hero-mascot-delayed');
+          heroMascotLink.style.pointerEvents = 'auto';
+        }
 
         // 5. After exactly 10 seconds (single WebP loop duration), hide mascot immediately
         setTimeout(() => {
@@ -1223,6 +1232,10 @@
           heroMascot.style.visibility = 'hidden';
           heroMascot.style.opacity = '0';
           heroMascot.setAttribute('src', '');
+          if (heroMascotLink) {
+            heroMascotLink.classList.add('hero-mascot-delayed');
+            heroMascotLink.style.pointerEvents = 'none';
+          }
         }, WEBP_SINGLE_PLAY_DURATION);
       }, 1000);
     }
