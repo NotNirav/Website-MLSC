@@ -8,6 +8,46 @@
   const loadingScreen = document.getElementById('mlsc-loading-screen');
   if (!loadingScreen) return;
 
+  // Determine if animation should run
+  const forceAnim = sessionStorage.getItem('mlsc_force_anim') === 'true';
+  const hasLoaded = sessionStorage.getItem('mlsc_has_loaded') === 'true';
+
+  let isReload = false;
+  try {
+    const navEntries = performance.getEntriesByType('navigation');
+    if (navEntries && navEntries.length > 0) {
+      isReload = navEntries[0].type === 'reload';
+    } else if (performance.navigation) {
+      isReload = performance.navigation.type === 1;
+    }
+  } catch (e) {}
+
+  if (forceAnim) {
+    sessionStorage.removeItem('mlsc_force_anim');
+  }
+
+  // Animation plays IF:
+  // 1. Force anim flag was set (e.g., logo clicked)
+  // 2. Page refresh on home page
+  // 3. First time entering website in this session
+  const shouldRunAnimation = forceAnim || isReload || !hasLoaded;
+
+  // Mark session as loaded
+  sessionStorage.setItem('mlsc_has_loaded', 'true');
+
+  if (!shouldRunAnimation) {
+    // Instantly bypass loading screen for fast page rendering without any glimpse
+    document.documentElement.classList.add('skip-mlsc-loading');
+    loadingScreen.style.display = 'none';
+    loadingScreen.classList.add('loading-hidden');
+    loadingScreen.setAttribute('aria-hidden', 'true');
+    document.documentElement.style.overflow = '';
+    document.body.style.overflow = '';
+    window.__mlscLandingComplete = true;
+    window.dispatchEvent(new Event('mlsc-landing-complete'));
+    return;
+  }
+
   let isDismissed = false;
   // Natural pacing: allow the complete 4-tile assembly (2.7s), lettering reveal (2.8s),
   // and settled breathing room (~1.0s) so the user can clearly appreciate the logo.

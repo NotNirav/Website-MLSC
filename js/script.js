@@ -7,6 +7,29 @@
 (function () {
   'use strict';
 
+  // Mark session as loaded on any page visit so normal navigation bypasses the loading animation
+  try {
+    sessionStorage.setItem('mlsc_has_loaded', 'true');
+  } catch (e) {}
+
+  // MLSC Logo Click Listener: Triggers landing animation on Home page
+  document.addEventListener('click', function (e) {
+    const brandLink = e.target.closest('.glass-nav-brand');
+    if (brandLink) {
+      try {
+        sessionStorage.setItem('mlsc_force_anim', 'true');
+      } catch (err) {}
+      const href = brandLink.getAttribute('href') || '';
+      const pathname = window.location.pathname;
+      const isCurrentlyHomePage = pathname.endsWith('index.html') || pathname.endsWith('/') || pathname === '' || pathname.endsWith('\\index.html');
+      if (isCurrentlyHomePage && (href === '#hero' || href === '#' || href === 'index.html#hero' || href === 'index.html')) {
+        e.preventDefault();
+        window.location.href = 'index.html';
+        window.location.reload();
+      }
+    }
+  });
+
   const COLOR_START = '#000000';
   const COLOR_END = '#000000';
   const MIN_CANVAS_HEIGHT = 2500;

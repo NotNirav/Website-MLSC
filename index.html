@@ -11,6 +11,24 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/loading-animation.css">
+  <script>
+    (function () {
+      try {
+        var forceAnim = sessionStorage.getItem('mlsc_force_anim') === 'true';
+        var hasLoaded = sessionStorage.getItem('mlsc_has_loaded') === 'true';
+        var isReload = false;
+        var nav = performance.getEntriesByType && performance.getEntriesByType('navigation');
+        if (nav && nav.length > 0) {
+          isReload = nav[0].type === 'reload';
+        } else if (performance.navigation) {
+          isReload = performance.navigation.type === 1;
+        }
+        if (!forceAnim && !isReload && hasLoaded) {
+          document.documentElement.classList.add('skip-mlsc-loading');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <!-- Lenis Smooth Scroll (Global smooth scroll stylesheet & library) -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.css">
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
