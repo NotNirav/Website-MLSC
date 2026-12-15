@@ -14,10 +14,10 @@
 }
 
 .sky-teams {
-  --sky: linear-gradient(90deg, #b7eedc, #ebfff5 52%, #c3f2e9);
-  --sky-haze: #51d7ae50;
-  --sky-accent: #006c58;
-  --sky-tint: #cff5e8;
+  --sky: linear-gradient(90deg, #d7efbc, #f7ffea 52%, #e4f5cc);
+  --sky-haze: #9dd45a40;
+  --sky-accent: #477a08;
+  --sky-tint: #e3f3cd;
   --ink: #0d302f;
   --text-muted: #30544e;
   --text-dim: #42635c;
@@ -25,18 +25,18 @@
   --panel-shadow: 0 12px 32px #1e69551f;
 }
 .sky-achievements {
-  --sky: linear-gradient(90deg, #d5c9ff, #f6f1ff 52%, #e5d6ff);
-  --sky-haze: #a586f64d;
-  --sky-accent: #6036af;
-  --sky-tint: #e9deff;
-  --ink: #251b42;
-  --text-muted: #493967;
-  --text-dim: #5a4b73;
-  --line: #d7c9ee;
+  --sky: linear-gradient(90deg, #fff0ac, #fffbea 52%, #fff3c8);
+  --sky-haze: #ffcd4540;
+  --sky-accent: #8b6100;
+  --sky-tint: #fff0bc;
+  --ink: #392c11;
+  --text-muted: #625333;
+  --text-dim: #756547;
+  --line: #eadca7;
   --panel-shadow: 0 12px 32px #5034811f;
 }
 .sky-games {
-  --sky: linear-gradient(90deg, #ffcfaf, #fff5e4 52%, #ffdccb);
+  --sky: linear-gradient(90deg, #ffd0c6, #fff5f0 52%, #ffe1d8);
   --sky-haze: #ff976044;
   --sky-accent: #a73b17;
   --sky-tint: #ffdeca;

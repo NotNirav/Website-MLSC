@@ -568,8 +568,12 @@
   // =========================================================
   // 5. MAIN ENGINE & STATE
   // =========================================================
+  const DOMAIN_ACCENT_MAP = Object.fromEntries(DOMAIN_ORDER.map(d => [d.name, d.accentColor]));
+
   let allMembers = [];
   let carouselInstances = [];
+  let teamScrollTriggers = [];
+  let scrollSpyObserver = null;
   let jumpNavContainer = null;
   let sectionsWrapper = null;
   let globalLenis = null;
@@ -723,6 +727,17 @@
   function renderAllDomainSections() {
     if (!sectionsWrapper) return;
 
+    // Clean up previous ScrollTrigger animations & IntersectionObserver before re-rendering
+    teamScrollTriggers.forEach(tween => {
+      if (tween && tween.scrollTrigger) tween.scrollTrigger.kill();
+      if (tween && typeof tween.kill === 'function') tween.kill();
+    });
+    teamScrollTriggers = [];
+    if (scrollSpyObserver) {
+      scrollSpyObserver.disconnect();
+      scrollSpyObserver = null;
+    }
+
     carouselInstances = [];
 
     sectionsWrapper.innerHTML = '';
@@ -849,7 +864,7 @@
       ScrollTrigger.refresh();
 
       gsap.utils.toArray('.team-domain-block').forEach((block) => {
-        gsap.fromTo(block,
+        const tween = gsap.fromTo(block,
           { opacity: 0.25, y: 20 },
           {
             opacity: 1,
@@ -863,6 +878,7 @@
             }
           }
         );
+        teamScrollTriggers.push(tween);
       });
     }
   }
@@ -877,7 +893,7 @@
 
     if (!blocks.length || !pills.length) return;
 
-    const observer = new IntersectionObserver((entries) => {
+    scrollSpyObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           const domain = entry.target.getAttribute('data-domain');
@@ -892,7 +908,7 @@
       threshold: 0
     });
 
-    blocks.forEach(block => observer.observe(block));
+    blocks.forEach(block => scrollSpyObserver.observe(block));
 
     if (pills[0]) pills[0].classList.add('active');
   }
@@ -902,119 +918,119 @@
   // =========================================================
   // Embedded fallback CSV dataset from data/teams.csv
   // Ensures seamless display when accessed via file:// protocol where fetch() is blocked by CORS origin null
-  const FALLBACK_TEAMS_CSV = `id,name,tenure,team,teamType,role,subtext,bio,achievements,image,bgVideo,accentColor,github,linkedin
-1,Mohit Patil,2024–25,Core Team,,President,2024–25 Tenure,,,assets/images/members/old_2025_mohit_patil.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#ffb900,https://github.com/MohitPatil0965,https://www.linkedin.com/in/mohit-patil-632061289?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app
-2,Aaditya Deshpande,2024–25,Event Management,,Event Management Head,2024–25 Tenure,,,assets/images/members/old_2025_aaditya_deshpande.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#f25022,https://github.com/desh-aaditya,https://www.linkedin.com/in/aaditya-deshpande-b90550292?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app
-3,Smit Sawarkar,2024–25,Event Management,,Event Management Lead,2024–25 Tenure,,,assets/images/members/old_2025_smit_sawarkar.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#f25022,https://github.com/smit-585,http://www.linkedin.com/in/smitsawarkar
-4,Ananya Gawade,2024–25,Accounts & Finance,,Accounts and Finance Head,2024–25 Tenure,,,assets/images/members/old_2025_ananya_gawade.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#f25022,https://github.com/AnanyaGawade,http://www.linkedin.com/in/ananya-gawade
-5,Bhumika Nehete,2024–25,Sponsorship & Marketing,,Sponsorship and Marketing Head,2024–25 Tenure,,,assets/images/members/old_2025_bhumika_nehete.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#f25022,https://github.com,https://www.linkedin.com/in/bhumikanehete/
-6,Arpita Patki,2024–25,Sponsorship & Marketing,,Sponsorship and Marketing Lead,2024–25 Tenure,,,assets/images/members/old_2025_arpita_patki.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#f25022,https://github.com/arpitapatki,https://www.linkedin.com/in/arpita-r-patki-3821b2312
-7,Sarthak Bagde,2024–25,Sponsorship & Marketing,,Sponsorship and Marketing Lead,2024–25 Tenure,,,assets/images/members/old_2025_sarthak_bagde.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#f25022,https://github.com,http://www.linkedin.com/in/sarthakbagde
-8,Nandkishor Vasi,2024–25,Web Development,,Web Development Head,2024–25 Tenure,,,assets/images/members/old_2025_nandkishor_vasi.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#38bdf8,https://github.com/nandkishor-vasi,https://linkedin.com/in/nandkishor-vasi
-9,Aditya Gavali,2024–25,Web Development,,Web Development Lead,2024–25 Tenure,,,assets/images/members/old_2025_aditya_gavali.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#38bdf8,https://github.com/Aditya2860,http://linkedin.com/in/aditya2860c
-10,Rouchi Mahajan,2024–25,AI / ML,,AI/DS Head,2024–25 Tenure,,,assets/images/members/old_2025_rouchi_mahajan.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#34d399,https://github.com/rouchi-11,https://www.linkedin.com/in/rouchi-mahajan-94a4a7292?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app
-11,Adway Aghor,2024–25,AI / ML,,AI/DS Lead,2024–25 Tenure,,,assets/images/members/old_2025_adway_aghor.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#34d399,https://github.com/adwayaghor,https://www.linkedin.com/in/adway-aghor-11060a292?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app
-12,Pruthviraj Desale,2024–25,CP,,Competitive programming Head,2024–25 Tenure,,,assets/images/members/old_2025_pruthviraj_desale.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#a855f7,https://github.com/pruthviraj-desale,https://www.linkedin.com/in/pruthviraj-desale
-13,Rushikesh Nakhale,2024–25,CP,,Competitive programming Lead,2024–25 Tenure,,,assets/images/members/old_2025_rushikesh_nakhale.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#a855f7,https://github.com/rushinakhale115,https://www.linkedin.com/in/rushikesh-nakhale
-14,Kshitij Hedau,2024–25,UI / UX & Design,,Design and Media Head,2024–25 Tenure,,,assets/images/members/old_2025_kshitij_hedau.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#ec4899,https://github.com/Herostomo,https://www.linkedin.com/in/kshitij-hedau-8084aa292/
-15,Yashraj Rajapure,2024–25,Videography & Media,,Videography and Photography Head,2024–25 Tenure,,,assets/images/members/old_2025_yashraj_rajapure.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#ec4899,https://github.com/YASHRAJ-81,https://www.linkedin.com/in/yashraj-rajapure-2929a0293/
-16,Indranil Kenekar,2024–25,Videography & Media,,Videography Head,2024–25 Tenure,,,assets/images/members/old_2025_indranil_kenekar.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#ec4899,https://github.com,https://www.linkedin.com/in/indranil-kenekar-490550292?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app
-17,Rachana Dixit,2024–25,Videography & Media,,Design and media Lead,2024–25 Tenure,,,assets/images/members/old_2025_rachana_dixit.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#ec4899,https://github.com/rachanadixit,https://www.linkedin.com/in/rachana-dixit-a8906b291
-18,Samarth Waghrulkar,2024–25,Web Development,,Web Development Executive,2024–25 Tenure,,,assets/images/members/old_2025_samarth_waghrulkar.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#38bdf8,https://github.com/Samarth-06,https://www.linkedin.com/in/samarth-waghrulkar-46b854323
-19,Tanvi Jadhav,2024–25,Event Management,,Event Management Executive,2024–25 Tenure,,,assets/images/members/old_2025_tanvi_jadhav.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#f25022,https://github.com/Tanvi-J-24,http://www.linkedin.com/in/tanvi-jadhav
-20,Apoorv Arora,2024–25,Event Management,,Event Management Executive,2024–25 Tenure,,,assets/images/members/old_2025_apoorv_arora.png,assets/videos/10405281-hd_3840_2160_30fps.mp4,#f25022,https://github.com/Apoorv0770,https://www.linkedin.com/in/apoorv-arora01?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app
-21,Narayan Ratnaparkhe,2024–25,CP,,CP Executive,2024–25 Tenure,,,assets/images/members/old_2025_narayan_ratnaparkhe.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#a855f7,https://github.com/Narayan-A-R,https://www.linkedin.com/in/narayan-ratnaparkhe-12a93b30a/
-22,Sanjana Biyani,2024–25,CP,,CP Executive,2024–25 Tenure,,,assets/images/members/old_2025_sanjana_biyani.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#a855f7,https://github.com/sanjana-991,http://www.linkedin.com/in/sanjanabiyani
-23,Veerbhadra Mahant,2024–25,AI / ML,,AI/DS Executive,2024–25 Tenure,,,assets/images/members/old_2025_veerbhadra_mahant.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#34d399,https://github.com/VeerbhadraMahant,https://www.linkedin.com/in/veerbhadra-mahant-9550672b1/
-24,Trijal Khade,2024–25,AI / ML,,AI/DS Executive,2024–25 Tenure,,,assets/images/members/old_2025_trijal_khade.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#34d399,https://github.com/Trijalkhade,https://www.linkedin.com/in/trijalkhade
-25,Ved Jadhav,2024–25,UI / UX & Design,,Design and Media Executive,2024–25 Tenure,,,assets/images/members/old_2025_ved_jadhav.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#ec4899,https://github.com/ved-jadhav-10,https://www.linkedin.com/in/vedjadhav
-26,Sumaira Mulla,2024–25,UI / UX & Design,,Design and Media Executive,2024–25 Tenure,,,assets/images/members/old_2025_sumaira_mulla.png,assets/videos/10405281-hd_3840_2160_30fps.mp4,#ec4899,https://github.com/sumairamulla07,https://www.linkedin.com/in/sumaira-m-523588313/
-27,Ninad Ashok Mande,2024–25,Event Management,,Management and Logistics Executive,2024–25 Tenure,,,assets/images/members/old_2025_ninad_ashok_mande.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#f25022,https://github.com/ninad-byte,http://www.linkedin.com/in/ninad-mande-36737b251
-28,Omkar Nikam,2024–25,Sponsorship & Marketing,,Sponsorship and Marketing Executive,2024–25 Tenure,,,assets/images/members/old_2025_omkar_nikam.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#f25022,https://github.com/OMKAR-PSN,https://www.linkedin.com/in/omkar-nikam-436b27370/
-29,Sharvil Patil,2024–25,Sponsorship & Marketing,,Sponsorship and Marketing Executive,2024–25 Tenure,,,assets/images/members/old_2025_sharvil_patil.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#f25022,https://github.com/sharv18,http://www.linkedin.com/in/sharvil-patil-337ab1316
-30,Madhav Khobare,2024–25,Sponsorship & Marketing,,Sponsorship and Marketing Executive,2024–25 Tenure,,,assets/images/members/old_2025_madhav_khobare.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#f25022,https://github.com/MadhavK3,https://in.linkedin.com/in/madhav-khobare-782a0432a
-31,Isha Thakur,2024–25,Sponsorship & Marketing,,Sponsorship and Marketing Executive,2024–25 Tenure,,,assets/images/members/old_2025_isha_thakur.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#f25022,https://github.com/isha1296,https://www.linkedin.com/in/isha-thakur-80229a2a0/
-32,Aryan Patel,2024–25,Accounts & Finance,,Accounts & Finance Executive,2024–25 Tenure,,,assets/images/members/old_2025_aryan_patel.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#f25022,https://github.com/aryan051106,https://www.linkedin.com/in/aryan-patel-a26a0632a?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app
-33,Tejal Jadhav,2024–25,Accounts & Finance,,Accounts and Finance Executive,2024–25 Tenure,,,assets/images/members/old_2025_tejal_jadhav.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#f25022,https://github.com/TejalJ357,http://www.linkedin.com/in/tejal-j
-34,Harsh Gulhane,2023–24,Core Team,,President,2023–24 Tenure,,,assets/images/members/old_2024_harsh_gulhane.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#ffb900,https://github.com,https://www.linkedin.com/in/harsh-gulhane-78a484259/
-35,Payal Pawar,2023–24,Event Management,,Event Management Head,2023–24 Tenure,,,assets/images/members/old_2024_payal_pawar.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#f25022,https://github.com/payalpawar9579/payalpawar9579,http://www.linkedin.com/in/payal-pawar-357243288
-36,Revati Keskar,2023–24,Sponsorship & Marketing,,Sponsorship and Marketing Head,2023–24 Tenure,,,assets/images/members/old_2024_revati_keskar.png,assets/videos/10405281-hd_3840_2160_30fps.mp4,#f25022,https://github.com/RevatiKeskar,https://www.linkedin.com/in/revatikeskar
-37,Pawan Patil,2023–24,Web Development,,Web Development Lead,2023–24 Tenure,,,assets/images/members/old_2024_pawan_patil.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#38bdf8,https://github.com/pawanp51,https://www.linkedin.com/in/pawan-patil51
-38,Sarthak Joshi,2023–24,Web Development,,Web Development Head,2023–24 Tenure,,,assets/images/members/old_2024_sarthak_joshi.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#38bdf8,https://github.com/Joshi-Sarthak,https://www.linkedin.com/in/sarthak-joshi-a98840259/
-39,Adinath Yadav,2023–24,CP,,Competitive Programming Head,2023–24 Tenure,,,assets/images/members/old_2024_adinath_yadav.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#a855f7,https://github.com/adinathyadav2002,https://www.linkedin.com/in/adinath-yadav-50a294251/
-40,Siddhesh Patil,2023–24,CP,,Competitive Programming Lead,2023–24 Tenure,,,assets/images/members/old_2024_siddhesh_patil.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#a855f7,https://github.com/siddhesh-patil,https://www.linkedin.com/in/siddhesh-patil
-41,Tushar Badlani,2023–24,AI / ML,,AI/DS Head,2023–24 Tenure,,,assets/images/members/old_2024_tushar_badlani.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#34d399,https://github.com/tushar-badlani,https://www.linkedin.com/in/tushar-badlanii/
-42,Anish Patade,2023–24,AI / ML,,AI/DS Lead,2023–24 Tenure,,,assets/images/members/old_2024_anish_patade.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#34d399,https://github.com/sensational03,https://www.linkedin.com/in/anish-patade-197967242/
-43,Kunal Pawara,2023–24,Videography & Media,,Media Lead,2023–24 Tenure,,,assets/images/members/old_2024_kunal_pawara.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#ec4899,https://github.com/KunalPawara,https://www.linkedin.com/in/kunal-pawara2004/
-44,Aaditya Deshpande,2023–24,Event Management,,Event Management Team,2023–24 Tenure,,,assets/images/members/old_2024_aaditya_deshpande.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#f25022,https://github.com,https://www.linkedin.com/in/aaditya-deshpande-b90550292
-45,Smit Sawarkar,2023–24,Event Management,,Event Management Team,2023–24 Tenure,,,assets/images/members/old_2024_smit_sawarkar.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#f25022,https://github.com,https://www.linkedin.com/in/smit-sawarkar-016006324?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app
-46,Apoorv Arora,2023–24,Event Management,,Event Management Team,2023–24 Tenure,,,assets/images/members/old_2024_apoorv_arora.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#f25022,https://github.com,https://www.linkedin.com/in/apoorv-arora-77886727b?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app
-47,Ananya Gawade,2023–24,Event Management,,Event Management Team,2023–24 Tenure,,,assets/images/members/old_2024_ananya_gawade.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#f25022,https://github.com/AnanyaGawade,https://www.linkedin.com/in/ananya-gawade-613b46292?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app
-48,Nishaad Gangal,2023–24,CP,,Competitive Programming Team,2023–24 Tenure,,,assets/images/members/old_2024_nishaad_gangal.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#a855f7,https://github.com/NishaadG,https://www.linkedin.com/in/nishaad-gangal-943210290?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app
-49,Rohan Adkine,2023–24,CP,,Competitive Programming Team,2023–24 Tenure,,,assets/images/members/old_2024_rohan_adkine.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#a855f7,https://github.com/RohanAdkine,https://www.linkedin.com/in/rohan-adkine-401630214/
-50,Piyush Badgujar,2023–24,Web Development,,Web Development Team,2023–24 Tenure,,,assets/images/members/old_2024_piyush_badgujar.png,assets/videos/10405281-hd_3840_2160_30fps.mp4,#38bdf8,https://github.com/piyushbagujar,http://www.linkedin.com/in/piyush-badgujar-jalgaon
-51,Mohit Patil,2023–24,Web Development,,Web Development Team,2023–24 Tenure,,,assets/images/members/old_2024_mohit_patil.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#38bdf8,https://github.com,https://www.linkedin.com/in/mohit-patil-632061289?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app
-52,Keyura Motegaonkar,2023–24,AI / ML,,AI/DS Team,2023–24 Tenure,,,assets/images/members/old_2024_keyura_motegaonkar.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#34d399,https://github.com,https://linkedin.com/in/keyura-motegaonkar-50043a25a
-53,Varad Rane,2023–24,AI / ML,,AI/DS Team,2023–24 Tenure,,,assets/images/members/old_2024_varad_rane.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#34d399,https://github.com/VaradRane12,https://www.linkedin.com/in/varad-rane1244/
-54,Kshitij Hedau,2023–24,UI / UX & Design,,Design Team,2023–24 Tenure,,,assets/images/members/old_2024_kshitij_hedau.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#ec4899,https://github.com/Herostomo,https://www.linkedin.com/in/kshitij-hedau-8084aa292?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app
-55,Sparsh Gandhi,2023–24,UI / UX & Design,,Design Team,2023–24 Tenure,,,assets/images/members/old_2024_sparsh_gandhi.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#ec4899,https://github.com/sparsh3104,https://www.linkedin.com/in/sparsh-gandhi-224b84312
-56,Rachana Dixit,2023–24,UI / UX & Design,,Design Team,2023–24 Tenure,,,assets/images/members/old_2024_rachana_dixit.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#ec4899,https://github.com/rachanadixit,https://www.linkedin.com/in/rachana-dixit-a8906b291?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app
-57,Aniket Damedhar,2023–24,UI / UX & Design,,Design and media Team,2023–24 Tenure,,,assets/images/members/old_2024_aniket_damedhar.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#ec4899,https://github.com/Aniket93227,https://www.linkedin.com/in/aniketd1604/
-58,Shubhang Gandhi,2023–24,UI / UX & Design,,Design Team,2023–24 Tenure,,,assets/images/members/old_2024_shubhang_gandhi.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#ec4899,https://github.com,https://www.linkedin.com/in/shubhang-gandhi-634553292
-59,Sarthak Bagde,2023–24,Sponsorship & Marketing,,Sponsorship and Marketing Team,2023–24 Tenure,,,assets/images/members/old_2024_sarthak_bagde.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#f25022,https://github.com,https://www.linkedin.com/in/sarthakbagde?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app
-60,Bhumika Nehete,2023–24,Sponsorship & Marketing,,Sponsorship and Marketing Team,2023–24 Tenure,,,assets/images/members/old_2024_bhumika_nehete.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#f25022,https://github.com,https://in.linkedin.com/in/bhumika-nehete-8023922bb
-61,Amrita Iyer,2023–24,Sponsorship & Marketing,,Sponsorship and Marketing Team,2023–24 Tenure,,,assets/images/members/old_2024_amrita_iyer.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#f25022,https://github.com,https://linkedin.com
-62,Indranil Kenekar,2023–24,Videography & Media,,Video editing and photography Team,2023–24 Tenure,,,assets/images/members/old_2024_indranil_kenekar.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#ec4899,https://github.com,https://www.linkedin.com/in/indranil-kenekar-490550292?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app
-63,Yash Somwanshi,2023–24,Videography & Media,,Video editing and photography Team,2023–24 Tenure,,,assets/images/members/old_2024_yash_somwanshi.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#ec4899,https://github.com/YashSomwanshi,https://www.linkedin.com/in/yash-somwanshi-3670b2292?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app
-64,Ved Jadhav,Current Year (2025–26),Core Team,Core,President,TY,,2x National Hackathon Winner and 7x National Hackathon finalist | Innovik 2025 (Third Place) | Navonmesh 2025 (Consolation prize),assets/images/members/Ved_Jadhav.png,assets/videos/10405281-hd_3840_2160_30fps.mp4,#ffb900,https://github.com/ved-jadhav-10,https://www.linkedin.com/in/vedjadhav
-65,Sharvil Patil,Current Year (2025–26),Core Team,Core,Vice President,TY,,,assets/images/members/Sharvil_Patil.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#f25022,https://github.com/sharvilpatil,https://linkedin.com/in/sharvilpatil
-66,Isha Thakur,Current Year (2025–26),Core Team,Core,General Secretary,TY,,"Finalist – National-Level Hackathon, India Innovates, held at Bharat Mandapam, New Delhi.",assets/images/members/Isha_Thakur.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#ffb900,https://github.com/isha1296,https://www.linkedin.com/in/isha-thakur12/
-67,Veerbhadra Mahant,Current Year (2025–26),Tech Heads,Tech,Technical Head,TY,,6x National and 3x International Hackathon finalist.,assets/images/members/old_2025_veerbhadra_mahant.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#00a4ef,https://github.com/VeerbhadraMahant,https://www.linkedin.com/in/veerbhadramahant/
-68,Adi R. Maitre,Current Year (2025–26),Tech Heads,Tech,Technical Head,TY,,,assets/images/members/Adii.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#00a4ef,https://github.com/IchigoSolos69,https://www.linkedin.com/in/adimaitre
-69,Badal Dadwani,Current Year (2025–26),AI / ML,Tech,AI / ML Head,TY,,Multiple national-level hackathon winner & international finalist.,assets/images/members/Badal_Dadwani.png,assets/videos/10405281-hd_3840_2160_30fps.mp4,#34d399,https://github.com/Badal023,https://www.linkedin.com/in/badaldadwani
-70,Tanvi Jadhav,Current Year (2025–26),AI / ML,Tech,AI / ML Head,TY,,Winner of Mindshot 2024 competition organized by AIML Students Association.,assets/images/members/Tanvi_Jadhav.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#34d399,https://github.com/Tanvi-J-24,https://www.linkedin.com/in/tanvi-jadhav
-71,Aryan Patil,Current Year (2025–26),AI / ML,Tech,AI / ML Executive,SY,,Two-time silver medalist in SOF Olympiads.,assets/images/members/aryan.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#34d399,https://github.com/NotaryanGit,https://www.linkedin.com/in/aryan-patil-44aba3373
-72,Parth Popli,Current Year (2025–26),AI / ML,Tech,AI / ML Executive,SY,,,assets/images/members/Parth_Popli.png,assets/videos/10405281-hd_3840_2160_30fps.mp4,#34d399,https://github.com/Parth19102006,https://www.linkedin.com/in/parth-popli-5012b3386
-73,Amruta Thakare,Current Year (2025–26),AI / ML,Tech,AI / ML Executive,SY,,,assets/images/members/Amruta_Thakare.png,assets/videos/10405281-hd_3840_2160_30fps.mp4,#34d399,https://github.com/amrutathakare1212,https://www.linkedin.com/in/amruta-thakare-50042037a/
-74,Chinmay Ahire,Current Year (2025–26),DevOps,Tech,DevOps Lead,TY,,,assets/images/members/Chinmay_Ahire.png,assets/videos/10405281-hd_3840_2160_30fps.mp4,#0ea5e9,https://github.com/THE-DEDUCTER,https://www.linkedin.com/in/chinmay-ahire
-75,Nirav Neve,Current Year (2025–26),DevOps,Tech,DevOps Executive,SY,,,assets/images/members/Nirav_Neve.png,assets/videos/10405281-hd_3840_2160_30fps.mp4,#0ea5e9,https://github.com/NotNirav,https://www.linkedin.com/in/nirav-neve-b452183a1/
-76,Khushi Kolhe,Current Year (2025–26),DevOps,Tech,DevOps Executive,SY,,,assets/images/members/Khushi_Kolhe.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#0ea5e9,https://github.com/khushikolhe,https://www.linkedin.com/in/khushi-kolhe-809a77379/
-77,Sanika Shinde,Current Year (2025–26),DevOps,Tech,DevOps Executive,SY,,,assets/images/members/Sanika_Shinde.png,assets/videos/10405281-hd_3840_2160_30fps.mp4,#0ea5e9,https://github.com/sanika2506,https://www.linkedin.com/in/sanika-shinde-472757386/
-78,Aditya Deore,Current Year (2025–26),Cyber Security,Tech,Cyber Security Head,TY,,First Rank – Eureka Idea Pitching Competition 2025 held at PCCOE Akurdi.,assets/images/members/Aditya_Deore.png,assets/videos/10405281-hd_3840_2160_30fps.mp4,#ef4444,https://github.com/AdityaxDeore,https://www.linkedin.com/in/aditya-deore-3a725a263/
-79,Prem Thakur,Current Year (2025–26),Cyber Security,Tech,Cyber Security Executive,SY,,,assets/images/members/prem_thakur.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#ef4444,https://github.com/prem-thakur00,https://www.linkedin.com/in/prem--thakur/
-80,Srushti Gaikwad,Current Year (2025–26),Cyber Security,Tech,Cyber Security Executive,SY,,,assets/images/members/Srushti_Gaikwad.png,assets/videos/10405281-hd_3840_2160_30fps.mp4,#ef4444,https://github.com/MourningShadow97,https://www.linkedin.com/in/srushti-gaikwad-370776389
-81,MAYANK PAWAR,Current Year (2025–26),CP,Tech,CP Head,TY,,"New Horizon International Hackathon – 3rd Prize, Healthcare track.",assets/images/members/Mayank_Pawar.png,assets/videos/10405281-hd_3840_2160_30fps.mp4,#a855f7,https://github.com/MAYnk111,https://www.linkedin.com/in/mayank-pawar-615b562a3
-82,Anjali Borse,Current Year (2025–26),CP,Tech,CP Executive,SY,,,assets/images/members/Anjali_Borse.png,assets/videos/10405281-hd_3840_2160_30fps.mp4,#a855f7,https://github.com/anjaliborse27-ops,https://www.linkedin.com/in/anjali-borse-5936a93a1/
-83,Sanish Dalvi,Current Year (2025–26),CP,Tech,CP Executive,SY,,,assets/images/members/Sanish_Dalvi.png,assets/videos/10405281-hd_3840_2160_30fps.mp4,#a855f7,https://github.com/SanishDalvi,https://www.linkedin.com/in/sanish-dalvi-08b0b9421/
-84,Samarth Waghrulkar,Current Year (2025–26),DevOps,Tech,DevOps Head,TY,,Central India Hackathon 3.0 National Winner (1st Prize) | GDG on Campus #TECH2026 1st Prize | Stellar 21-Day Build Station Special Prize | Smart Horizon Hackathon 3rd Prize | SmartEarth 2026 Kazakhstan International Finalist.,assets/images/members/Samarth_W.png,assets/videos/10405281-hd_3840_2160_30fps.mp4,#0ea5e9,https://github.com/Samarth-06,https://www.linkedin.com/in/samarth-waghrulkar-46b854323/
-85,Madhav Khobare,Current Year (2025–26),Operations,Non-Tech,Operations Head,TY,,"1st Prize - Alphabyte 3.0 (24-Hour Hackathon) | 3rd Prize - IEEE R10 ACEI INV.ENT Pitch Competition 2026 | 2x IEEE Competition Winner - 2025 & 2026 | AUD $750 Innovation Grant Recipient - La Trobe University, Australia | Top Innovator - AI for Bharat National Level Hackathon (by AWS) | IT Department Topper Medalist.",assets/images/members/Madhav.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#f97316,https://github.com/MadhavK3,https://www.linkedin.com/in/madhav-khobare
-86,Sharvari Deshmukh,Current Year (2025–26),Operations,Non-Tech,Operations Executive,SY,,,assets/images/members/Sharvari_Deshmukh.png,assets/videos/10405281-hd_3840_2160_30fps.mp4,#f97316,https://github.com/sharvarid035,https://www.linkedin.com/in/deshmukhsharvari/
-87,Devendra Adsure,Current Year (2025–26),Operations,Non-Tech,Operations Executive,SY,,,assets/images/members/Devendra_Adsure.png,assets/videos/10405281-hd_3840_2160_30fps.mp4,#f97316,https://github.com,https://linkedin.com
-88,Deesha Kalantri,Current Year (2025–26),Management,Non-Tech,Management Head,TY,,,assets/images/members/Deesha.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#fb923c,https://github.com/deesha-kalantri23,https://www.linkedin.com/in/deesha-kalantri-84705a241/
-89,Aditya Rajput,Current Year (2025–26),Management,Non-Tech,Management Lead,TY,,Innovik 2025 (Third Place) | Navonmesh 2025 (Consolation prize) | Samartha 2025 (Domain Winners) | CodeVerse 2025 (Second Place) | Innoquest 2025 (Domain Winners).,assets/images/members/Aditya_Rajput.png,assets/videos/10405281-hd_3840_2160_30fps.mp4,#fb923c,https://github.com,https://linkedin.com
-90,Kashvi Patki,Current Year (2025–26),Management,Non-Tech,Management Executive,SY,,"1st Prize – Algoverse ’26 Hackathon, BVCOE | Winner, College Debate Championship.",assets/images/members/Kashvi_Patki_.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#fb923c,https://github.com,https://linkedin.com
-91,Vaishnavi Marne,Current Year (2025–26),Management,Non-Tech,Management Executive,SY,,,assets/images/members/Vaishnavi_Marne_.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#fb923c,https://github.com/Vaishnavi-marne12,https://www.linkedin.com/in/vaishnavi-marne-a6625b38a/
-92,Amrita Kharasne,Current Year (2025–26),Management,Non-Tech,Management Executive,SY,,,assets/images/members/Amrita.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#fb923c,https://github.com/amritakharasne62006-design,https://www.linkedin.com/in/amrita-k-4a32993bb
-93,Avadhoot Chavan,Current Year (2025–26),Management,Non-Tech,Management Executive,SY,,"Finalist MUJ hackathon, Jaipur.",assets/images/members/Avadhoot_Chavan.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#fb923c,https://github.com/avadhootchavan25,https://in.linkedin.com/in/avadhoot-chavan-290612212
-94,Anannya Jadhav,Current Year (2025–26),Marketing,Non-Tech,Marketing Head,TY,,,assets/images/members/Anannya.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#06b6d4,https://github.com/AnannyaJadhav,https://linkedin.com
-95,Rishabh Prabhu,Current Year (2025–26),Marketing,Non-Tech,Marketing Executive,SY,,,assets/images/members/Rishabh_Prabhu.png,assets/videos/10405281-hd_3840_2160_30fps.mp4,#06b6d4,https://github.com/Cassiopeia111,http://www.linkedin.com/in/rishabh-prabhu-o7
-96,Pranav Narkhede,Current Year (2025–26),Marketing,Non-Tech,Marketing Executive,SY,,,assets/images/members/Pranav_Narkhede.png,assets/videos/10405281-hd_3840_2160_30fps.mp4,#06b6d4,https://github.com/PranavN145,https://www.linkedin.com/in/pranavnarkhede31/
-97,Shivanshi Bakshi,Current Year (2025–26),Marketing,Non-Tech,Marketing Executive,SY,,,assets/images/members/shivanshi.png,assets/videos/10405281-hd_3840_2160_30fps.mp4,#06b6d4,https://github.com,https://linkedin.com
-98,Apurv Sagare,Current Year (2025–26),Sponsorship,Non-Tech,Sponsorship Head,TY,,,assets/images/members/APURV_SAGARE.jpeg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#f59e0b,https://github.com,https://linkedin.com
-99,Aditya Gurav,Current Year (2025–26),Sponsorship,Non-Tech,Sponsorship Head,TY,,,assets/images/members/AdityaGurav.jpeg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#f59e0b,https://github.com,https://linkedin.com
-100,Akshay Pote,Current Year (2025–26),Sponsorship,Non-Tech,Sponsorship Executive,SY,,,,assets/videos/10405281-hd_3840_2160_30fps.mp4,#f59e0b,https://github.com,https://linkedin.com
-101,Atindra kumeriya,Current Year (2025–26),Sponsorship,Non-Tech,Sponsorship Executive,SY,,,assets/images/members/Atindra_Kumeriya.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#f59e0b,https://github.com/atindrakumeriya25-ux,https://www.linkedin.com/in/atindra-kumeriya-2b2b54438
-102,Aryan Patel,Current Year (2025–26),Finance,Non-Tech,Finance Head,TY,,"Finalist TRON hackathon, Japan.",assets/images/members/Aryan_Patel.png,assets/videos/10405281-hd_3840_2160_30fps.mp4,#10b981,https://github.com/aryan051106,https://www.linkedin.com/in/aryan-patel-a26a0632a
-103,Yash Bhagodia,Current Year (2025–26),Finance,Non-Tech,Finance Executive,SY,,,assets/images/members/Yash_Bhagodia_.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#10b981,https://github.com/YashBhagodia,https://www.linkedin.com/in/yash-bhagodia-b11557321
-104,Saumyaa Gupta,Current Year (2025–26),Finance,Non-Tech,Finance Executive,SY,,,assets/images/members/Saumyaa_Gupta.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#10b981,https://github.com/12345Cloud196,https://www.linkedin.com/in/saumyaa-gupta-a9291a40a/
-105,Tejal Jadhav,Current Year (2025–26),Design,Non-Tech,Design Head,TY,,Winner of Among Us 2026 competition organized by AIML Students Association.,assets/images/members/Tejal_Jadhav.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#ec4899,https://github.com/tejal-jadhav67,https://www.linkedin.com/in/tejal-j
-106,Saksham Jagtap,Current Year (2025–26),Design,Non-Tech,Design Executive,SY,,,assets/images/members/Saksham_Jagtap.png,assets/videos/10405281-hd_3840_2160_30fps.mp4,#ec4899,https://github.com/SakshamJagtap,https://www.linkedin.com/in/saksham-jagtap-513780320
-107,Radnyee Jagtap,Current Year (2025–26),Design,Non-Tech,Design Executive,SY,,,assets/images/members/Radnyee_Jagtap.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#ec4899,https://github.com/radnyeesjagtap,https://www.linkedin.com/in/radnyee-jagtap-679b02423/
-108,Gaurav Dhurve,Current Year (2025–26),Design,Non-Tech,Design Executive,SY,,,,assets/videos/10405281-hd_3840_2160_30fps.mp4,#ec4899,https://github.com/rayflixx,https://linkedin.com
-109,Mahesh Shirame,Current Year (2025–26),Videography & Media,Non-Tech,Media Executive,SY,,,assets/images/members/Mahesh_Shirame.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#8b5cf6,https://github.com,https://linkedin.com
-110,Chaitanya Jadhav,Current Year (2025–26),Videography & Media,Non-Tech,Media Executive,SY,,,assets/images/members/Chaitanya_Jadhav.png,assets/videos/10405281-hd_3840_2160_30fps.mp4,#8b5cf6,https://github.com/chaitanyajadhav-07,https://www.linkedin.com/in/chaitanya-jadhav-416424377
-111,Palash Kurkute,Current Year (2025–26),Videography & Media,Non-Tech,Media Head,TY,,"Samartha 2025 Domain Winner, MBU Tirupathi.",assets/images/members/Palash.png,assets/videos/10405281-hd_3840_2160_30fps.mp4,#8b5cf6,https://github.com/PalashKurkute,https://www.linkedin.com/in/palash-kurkute/
-112,Vaidehi Behare,Current Year (2025–26),Videography & Media,Non-Tech,Media Head,TY,,,assets/images/members/Vaidehi_Behare.jpg,assets/videos/10405281-hd_3840_2160_30fps.mp4,#8b5cf6,https://github.com,https://linkedin.com`;
+  const FALLBACK_TEAMS_CSV = `id,name,tenure,team,teamType,role,subtext,bio,achievements,image,accentColor,github,linkedin
+1,Mohit Patil,2024–25,Core Team,,President,2024–25 Tenure,,,assets/images/members/old_2025_mohit_patil.webp,#ffb900,https://github.com/MohitPatil0965,https://www.linkedin.com/in/mohit-patil-632061289
+2,Aaditya Deshpande,2024–25,Event Management,,Event Management Head,2024–25 Tenure,,,assets/images/members/old_2025_aaditya_deshpande.webp,#f25022,https://github.com/desh-aaditya,https://www.linkedin.com/in/aaditya-deshpande-b90550292
+3,Smit Sawarkar,2024–25,Event Management,,Event Management Lead,2024–25 Tenure,,,assets/images/members/old_2025_smit_sawarkar.webp,#f25022,https://github.com/smit-585,https://www.linkedin.com/in/smitsawarkar
+4,Ananya Gawade,2024–25,Accounts & Finance,,Accounts and Finance Head,2024–25 Tenure,,,assets/images/members/old_2025_ananya_gawade.webp,#f25022,https://github.com/AnanyaGawade,https://www.linkedin.com/in/ananya-gawade
+5,Bhumika Nehete,2024–25,Sponsorship & Marketing,,Sponsorship and Marketing Head,2024–25 Tenure,,,assets/images/members/old_2025_bhumika_nehete.webp,#f25022,https://github.com,https://www.linkedin.com/in/bhumikanehete/
+6,Arpita Patki,2024–25,Sponsorship & Marketing,,Sponsorship and Marketing Lead,2024–25 Tenure,,,assets/images/members/old_2025_arpita_patki.webp,#f25022,https://github.com/arpitapatki,https://www.linkedin.com/in/arpita-r-patki-3821b2312
+7,Sarthak Bagde,2024–25,Sponsorship & Marketing,,Sponsorship and Marketing Lead,2024–25 Tenure,,,assets/images/members/old_2025_sarthak_bagde.webp,#f25022,https://github.com,https://www.linkedin.com/in/sarthakbagde
+8,Nandkishor Vasi,2024–25,Web Development,,Web Development Head,2024–25 Tenure,,,assets/images/members/old_2025_nandkishor_vasi.webp,#38bdf8,https://github.com/nandkishor-vasi,https://linkedin.com/in/nandkishor-vasi
+9,Aditya Gavali,2024–25,Web Development,,Web Development Lead,2024–25 Tenure,,,assets/images/members/old_2025_aditya_gavali.webp,#38bdf8,https://github.com/Aditya2860,https://linkedin.com/in/aditya2860c
+10,Rouchi Mahajan,2024–25,AI / ML,,AI/DS Head,2024–25 Tenure,,,assets/images/members/old_2025_rouchi_mahajan.webp,#34d399,https://github.com/rouchi-11,https://www.linkedin.com/in/rouchi-mahajan-94a4a7292
+11,Adway Aghor,2024–25,AI / ML,,AI/DS Lead,2024–25 Tenure,,,assets/images/members/old_2025_adway_aghor.webp,#34d399,https://github.com/adwayaghor,https://www.linkedin.com/in/adway-aghor-11060a292
+12,Pruthviraj Desale,2024–25,CP,,Competitive programming Head,2024–25 Tenure,,,assets/images/members/old_2025_pruthviraj_desale.webp,#a855f7,https://github.com/pruthviraj-desale,https://www.linkedin.com/in/pruthviraj-desale
+13,Rushikesh Nakhale,2024–25,CP,,Competitive programming Lead,2024–25 Tenure,,,assets/images/members/old_2025_rushikesh_nakhale.webp,#a855f7,https://github.com/rushinakhale115,https://www.linkedin.com/in/rushikesh-nakhale
+14,Kshitij Hedau,2024–25,UI / UX & Design,,Design and Media Head,2024–25 Tenure,,,assets/images/members/old_2025_kshitij_hedau.webp,#ec4899,https://github.com/Herostomo,https://www.linkedin.com/in/kshitij-hedau-8084aa292/
+15,Yashraj Rajapure,2024–25,Videography & Media,,Videography and Photography Head,2024–25 Tenure,,,assets/images/members/old_2025_yashraj_rajapure.webp,#ec4899,https://github.com/YASHRAJ-81,https://www.linkedin.com/in/yashraj-rajapure-2929a0293/
+16,Indranil Kenekar,2024–25,Videography & Media,,Videography Head,2024–25 Tenure,,,assets/images/members/old_2025_indranil_kenekar.webp,#ec4899,https://github.com,https://www.linkedin.com/in/indranil-kenekar-490550292
+17,Rachana Dixit,2024–25,Videography & Media,,Design and media Lead,2024–25 Tenure,,,assets/images/members/old_2025_rachana_dixit.webp,#ec4899,https://github.com/rachanadixit,https://www.linkedin.com/in/rachana-dixit-a8906b291
+18,Samarth Waghrulkar,2024–25,Web Development,,Web Development Executive,2024–25 Tenure,,,assets/images/members/old_2025_samarth_waghrulkar.webp,#38bdf8,https://github.com/Samarth-06,https://www.linkedin.com/in/samarth-waghrulkar-46b854323
+19,Tanvi Jadhav,2024–25,Event Management,,Event Management Executive,2024–25 Tenure,,,assets/images/members/old_2025_tanvi_jadhav.webp,#f25022,https://github.com/Tanvi-J-24,https://www.linkedin.com/in/tanvi-jadhav
+20,Apoorv Arora,2024–25,Event Management,,Event Management Executive,2024–25 Tenure,,,assets/images/members/old_2025_apoorv_arora.webp,#f25022,https://github.com/Apoorv0770,https://www.linkedin.com/in/apoorv-arora01
+21,Narayan Ratnaparkhe,2024–25,CP,,CP Executive,2024–25 Tenure,,,assets/images/members/old_2025_narayan_ratnaparkhe.webp,#a855f7,https://github.com/Narayan-A-R,https://www.linkedin.com/in/narayan-ratnaparkhe-12a93b30a/
+22,Sanjana Biyani,2024–25,CP,,CP Executive,2024–25 Tenure,,,assets/images/members/old_2025_sanjana_biyani.webp,#a855f7,https://github.com/sanjana-991,https://www.linkedin.com/in/sanjanabiyani
+23,Veerbhadra Mahant,2024–25,AI / ML,,AI/DS Executive,2024–25 Tenure,,,assets/images/members/old_2025_veerbhadra_mahant.webp,#34d399,https://github.com/VeerbhadraMahant,https://www.linkedin.com/in/veerbhadra-mahant-9550672b1/
+24,Trijal Khade,2024–25,AI / ML,,AI/DS Executive,2024–25 Tenure,,,assets/images/members/old_2025_trijal_khade.webp,#34d399,https://github.com/Trijalkhade,https://www.linkedin.com/in/trijalkhade
+25,Ved Jadhav,2024–25,UI / UX & Design,,Design and Media Executive,2024–25 Tenure,,,assets/images/members/old_2025_ved_jadhav.webp,#ec4899,https://github.com/ved-jadhav-10,https://www.linkedin.com/in/vedjadhav
+26,Sumaira Mulla,2024–25,UI / UX & Design,,Design and Media Executive,2024–25 Tenure,,,assets/images/members/old_2025_sumaira_mulla.webp,#ec4899,https://github.com/sumairamulla07,https://www.linkedin.com/in/sumaira-m-523588313/
+27,Ninad Ashok Mande,2024–25,Event Management,,Management and Logistics Executive,2024–25 Tenure,,,assets/images/members/old_2025_ninad_ashok_mande.webp,#f25022,https://github.com/ninad-byte,https://www.linkedin.com/in/ninad-mande-36737b251
+28,Omkar Nikam,2024–25,Sponsorship & Marketing,,Sponsorship and Marketing Executive,2024–25 Tenure,,,assets/images/members/old_2025_omkar_nikam.webp,#f25022,https://github.com/OMKAR-PSN,https://www.linkedin.com/in/omkar-nikam-436b27370/
+29,Sharvil Patil,2024–25,Sponsorship & Marketing,,Sponsorship and Marketing Executive,2024–25 Tenure,,,assets/images/members/old_2025_sharvil_patil.webp,#f25022,https://github.com/sharv18,https://www.linkedin.com/in/sharvil-patil-337ab1316
+30,Madhav Khobare,2024–25,Sponsorship & Marketing,,Sponsorship and Marketing Executive,2024–25 Tenure,,,assets/images/members/old_2025_madhav_khobare.webp,#f25022,https://github.com/MadhavK3,https://in.linkedin.com/in/madhav-khobare-782a0432a
+31,Isha Thakur,2024–25,Sponsorship & Marketing,,Sponsorship and Marketing Executive,2024–25 Tenure,,,assets/images/members/old_2025_isha_thakur.webp,#f25022,https://github.com/isha1296,https://www.linkedin.com/in/isha-thakur-80229a2a0/
+32,Aryan Patel,2024–25,Accounts & Finance,,Accounts & Finance Executive,2024–25 Tenure,,,assets/images/members/old_2025_aryan_patel.webp,#f25022,https://github.com/aryan051106,https://www.linkedin.com/in/aryan-patel-a26a0632a
+33,Tejal Jadhav,2024–25,Accounts & Finance,,Accounts and Finance Executive,2024–25 Tenure,,,assets/images/members/old_2025_tejal_jadhav.webp,#f25022,https://github.com/TejalJ357,https://www.linkedin.com/in/tejal-j
+34,Harsh Gulhane,2023–24,Core Team,,President,2023–24 Tenure,,,assets/images/members/old_2024_harsh_gulhane.webp,#ffb900,https://github.com,https://www.linkedin.com/in/harsh-gulhane-78a484259/
+35,Payal Pawar,2023–24,Event Management,,Event Management Head,2023–24 Tenure,,,assets/images/members/old_2024_payal_pawar.webp,#f25022,https://github.com/payalpawar9579/payalpawar9579,https://www.linkedin.com/in/payal-pawar-357243288
+36,Revati Keskar,2023–24,Sponsorship & Marketing,,Sponsorship and Marketing Head,2023–24 Tenure,,,assets/images/members/old_2024_revati_keskar.webp,#f25022,https://github.com/RevatiKeskar,https://www.linkedin.com/in/revatikeskar
+37,Pawan Patil,2023–24,Web Development,,Web Development Lead,2023–24 Tenure,,,assets/images/members/old_2024_pawan_patil.webp,#38bdf8,https://github.com/pawanp51,https://www.linkedin.com/in/pawan-patil51
+38,Sarthak Joshi,2023–24,Web Development,,Web Development Head,2023–24 Tenure,,,assets/images/members/old_2024_sarthak_joshi.webp,#38bdf8,https://github.com/Joshi-Sarthak,https://www.linkedin.com/in/sarthak-joshi-a98840259/
+39,Adinath Yadav,2023–24,CP,,Competitive Programming Head,2023–24 Tenure,,,assets/images/members/old_2024_adinath_yadav.webp,#a855f7,https://github.com/adinathyadav2002,https://www.linkedin.com/in/adinath-yadav-50a294251/
+40,Siddhesh Patil,2023–24,CP,,Competitive Programming Lead,2023–24 Tenure,,,assets/images/members/old_2024_siddhesh_patil.webp,#a855f7,https://github.com/siddhesh-patil,https://www.linkedin.com/in/siddhesh-patil
+41,Tushar Badlani,2023–24,AI / ML,,AI/DS Head,2023–24 Tenure,,,assets/images/members/old_2024_tushar_badlani.webp,#34d399,https://github.com/tushar-badlani,https://www.linkedin.com/in/tushar-badlanii/
+42,Anish Patade,2023–24,AI / ML,,AI/DS Lead,2023–24 Tenure,,,assets/images/members/old_2024_anish_patade.webp,#34d399,https://github.com/sensational03,https://www.linkedin.com/in/anish-patade-197967242/
+43,Kunal Pawara,2023–24,Videography & Media,,Media Lead,2023–24 Tenure,,,assets/images/members/old_2024_kunal_pawara.webp,#ec4899,https://github.com/KunalPawara,https://www.linkedin.com/in/kunal-pawara2004/
+44,Aaditya Deshpande,2023–24,Event Management,,Event Management Team,2023–24 Tenure,,,assets/images/members/old_2024_aaditya_deshpande.webp,#f25022,https://github.com,https://www.linkedin.com/in/aaditya-deshpande-b90550292
+45,Smit Sawarkar,2023–24,Event Management,,Event Management Team,2023–24 Tenure,,,assets/images/members/old_2024_smit_sawarkar.webp,#f25022,https://github.com,https://www.linkedin.com/in/smit-sawarkar-016006324
+46,Apoorv Arora,2023–24,Event Management,,Event Management Team,2023–24 Tenure,,,assets/images/members/old_2024_apoorv_arora.webp,#f25022,https://github.com,https://www.linkedin.com/in/apoorv-arora-77886727b
+47,Ananya Gawade,2023–24,Event Management,,Event Management Team,2023–24 Tenure,,,assets/images/members/old_2024_ananya_gawade.webp,#f25022,https://github.com/AnanyaGawade,https://www.linkedin.com/in/ananya-gawade-613b46292
+48,Nishaad Gangal,2023–24,CP,,Competitive Programming Team,2023–24 Tenure,,,assets/images/members/old_2024_nishaad_gangal.webp,#a855f7,https://github.com/NishaadG,https://www.linkedin.com/in/nishaad-gangal-943210290
+49,Rohan Adkine,2023–24,CP,,Competitive Programming Team,2023–24 Tenure,,,assets/images/members/old_2024_rohan_adkine.webp,#a855f7,https://github.com/RohanAdkine,https://www.linkedin.com/in/rohan-adkine-401630214/
+50,Piyush Badgujar,2023–24,Web Development,,Web Development Team,2023–24 Tenure,,,assets/images/members/old_2024_piyush_badgujar.webp,#38bdf8,https://github.com/piyushbagujar,https://www.linkedin.com/in/piyush-badgujar-jalgaon
+51,Mohit Patil,2023–24,Web Development,,Web Development Team,2023–24 Tenure,,,assets/images/members/old_2024_mohit_patil.webp,#38bdf8,https://github.com,https://www.linkedin.com/in/mohit-patil-632061289
+52,Keyura Motegaonkar,2023–24,AI / ML,,AI/DS Team,2023–24 Tenure,,,assets/images/members/old_2024_keyura_motegaonkar.webp,#34d399,https://github.com,https://linkedin.com/in/keyura-motegaonkar-50043a25a
+53,Varad Rane,2023–24,AI / ML,,AI/DS Team,2023–24 Tenure,,,assets/images/members/old_2024_varad_rane.webp,#34d399,https://github.com/VaradRane12,https://www.linkedin.com/in/varad-rane1244/
+54,Kshitij Hedau,2023–24,UI / UX & Design,,Design Team,2023–24 Tenure,,,assets/images/members/old_2024_kshitij_hedau.webp,#ec4899,https://github.com/Herostomo,https://www.linkedin.com/in/kshitij-hedau-8084aa292
+55,Sparsh Gandhi,2023–24,UI / UX & Design,,Design Team,2023–24 Tenure,,,assets/images/members/old_2024_sparsh_gandhi.webp,#ec4899,https://github.com/sparsh3104,https://www.linkedin.com/in/sparsh-gandhi-224b84312
+56,Rachana Dixit,2023–24,UI / UX & Design,,Design Team,2023–24 Tenure,,,assets/images/members/old_2024_rachana_dixit.webp,#ec4899,https://github.com/rachanadixit,https://www.linkedin.com/in/rachana-dixit-a8906b291
+57,Aniket Damedhar,2023–24,UI / UX & Design,,Design and media Team,2023–24 Tenure,,,assets/images/members/old_2024_aniket_damedhar.webp,#ec4899,https://github.com/Aniket93227,https://www.linkedin.com/in/aniketd1604/
+58,Shubhang Gandhi,2023–24,UI / UX & Design,,Design Team,2023–24 Tenure,,,assets/images/members/old_2024_shubhang_gandhi.webp,#ec4899,https://github.com,https://www.linkedin.com/in/shubhang-gandhi-634553292
+59,Sarthak Bagde,2023–24,Sponsorship & Marketing,,Sponsorship and Marketing Team,2023–24 Tenure,,,assets/images/members/old_2024_sarthak_bagde.webp,#f25022,https://github.com,https://www.linkedin.com/in/sarthakbagde
+60,Bhumika Nehete,2023–24,Sponsorship & Marketing,,Sponsorship and Marketing Team,2023–24 Tenure,,,assets/images/members/old_2024_bhumika_nehete.webp,#f25022,https://github.com,https://in.linkedin.com/in/bhumika-nehete-8023922bb
+61,Amrita Iyer,2023–24,Sponsorship & Marketing,,Sponsorship and Marketing Team,2023–24 Tenure,,,assets/images/members/old_2024_amrita_iyer.webp,#f25022,https://github.com,https://linkedin.com
+62,Indranil Kenekar,2023–24,Videography & Media,,Video editing and photography Team,2023–24 Tenure,,,assets/images/members/old_2024_indranil_kenekar.webp,#ec4899,https://github.com,https://www.linkedin.com/in/indranil-kenekar-490550292
+63,Yash Somwanshi,2023–24,Videography & Media,,Video editing and photography Team,2023–24 Tenure,,,assets/images/members/old_2024_yash_somwanshi.webp,#ec4899,https://github.com/YashSomwanshi,https://www.linkedin.com/in/yash-somwanshi-3670b2292
+64,Ved Jadhav,Current Year (2025–26),Core Team,Core,President,TY,,2x National Hackathon Winner and 7x National Hackathon finalist | Innovik 2025 (Third Place) | Navonmesh 2025 (Consolation prize),assets/images/members/Ved_Jadhav.webp,#ffb900,https://github.com/ved-jadhav-10,https://www.linkedin.com/in/vedjadhav
+65,Sharvil Patil,Current Year (2025–26),Core Team,Core,Vice President,TY,,,assets/images/members/Sharvil_Patil.webp,#f25022,https://github.com/sharvilpatil,https://linkedin.com/in/sharvilpatil
+66,Isha Thakur,Current Year (2025–26),Core Team,Core,General Secretary,TY,,"Finalist – National-Level Hackathon, India Innovates, held at Bharat Mandapam, New Delhi.",assets/images/members/Isha_Thakur.webp,#ffb900,https://github.com/isha1296,https://www.linkedin.com/in/isha-thakur12/
+67,Veerbhadra Mahant,Current Year (2025–26),Tech Heads,Tech,Technical Head,TY,,6x National and 3x International Hackathon finalist.,assets/images/members/old_2025_veerbhadra_mahant.webp,#00a4ef,https://github.com/VeerbhadraMahant,https://www.linkedin.com/in/veerbhadramahant/
+68,Adi R. Maitre,Current Year (2025–26),Tech Heads,Tech,Technical Head,TY,,,assets/images/members/Adii.webp,#00a4ef,https://github.com/IchigoSolos69,https://www.linkedin.com/in/adimaitre
+69,Badal Dadwani,Current Year (2025–26),AI / ML,Tech,AI / ML Head,TY,,Multiple national-level hackathon winner & international finalist.,assets/images/members/Badal_Dadwani.webp,#34d399,https://github.com/Badal023,https://www.linkedin.com/in/badaldadwani
+70,Tanvi Jadhav,Current Year (2025–26),AI / ML,Tech,AI / ML Head,TY,,Winner of Mindshot 2024 competition organized by AIML Students Association.,assets/images/members/Tanvi_Jadhav.webp,#34d399,https://github.com/Tanvi-J-24,https://www.linkedin.com/in/tanvi-jadhav
+71,Aryan Patil,Current Year (2025–26),AI / ML,Tech,AI / ML Executive,SY,,Two-time silver medalist in SOF Olympiads.,assets/images/members/aryan.webp,#34d399,https://github.com/NotaryanGit,https://www.linkedin.com/in/aryan-patil-44aba3373
+72,Parth Popli,Current Year (2025–26),AI / ML,Tech,AI / ML Executive,SY,,,assets/images/members/Parth_Popli.webp,#34d399,https://github.com/Parth19102006,https://www.linkedin.com/in/parth-popli-5012b3386
+73,Amruta Thakare,Current Year (2025–26),AI / ML,Tech,AI / ML Executive,SY,,,assets/images/members/Amruta_Thakare.webp,#34d399,https://github.com/amrutathakare1212,https://www.linkedin.com/in/amruta-thakare-50042037a/
+74,Chinmay Ahire,Current Year (2025–26),DevOps,Tech,DevOps Lead,TY,,,assets/images/members/Chinmay_Ahire.webp,#0ea5e9,https://github.com/THE-DEDUCTER,https://www.linkedin.com/in/chinmay-ahire
+75,Nirav Neve,Current Year (2025–26),DevOps,Tech,DevOps Executive,SY,,,assets/images/members/Nirav_Neve.webp,#0ea5e9,https://github.com/NotNirav,https://www.linkedin.com/in/nirav-neve-b452183a1/
+76,Khushi Kolhe,Current Year (2025–26),DevOps,Tech,DevOps Executive,SY,,,assets/images/members/Khushi_Kolhe.webp,#0ea5e9,https://github.com/khushikolhe,https://www.linkedin.com/in/khushi-kolhe-809a77379/
+77,Sanika Shinde,Current Year (2025–26),DevOps,Tech,DevOps Executive,SY,,,assets/images/members/Sanika_Shinde.webp,#0ea5e9,https://github.com/sanika2506,https://www.linkedin.com/in/sanika-shinde-472757386/
+78,Aditya Deore,Current Year (2025–26),Cyber Security,Tech,Cyber Security Head,TY,,First Rank – Eureka Idea Pitching Competition 2025 held at PCCOE Akurdi.,assets/images/members/Aditya_Deore.webp,#ef4444,https://github.com/AdityaxDeore,https://www.linkedin.com/in/aditya-deore-3a725a263/
+79,Prem Thakur,Current Year (2025–26),Cyber Security,Tech,Cyber Security Executive,SY,,,assets/images/members/prem_thakur.webp,#ef4444,https://github.com/prem-thakur00,https://www.linkedin.com/in/prem--thakur/
+80,Srushti Gaikwad,Current Year (2025–26),Cyber Security,Tech,Cyber Security Executive,SY,,,assets/images/members/Srushti_Gaikwad.webp,#ef4444,https://github.com/MourningShadow97,https://www.linkedin.com/in/srushti-gaikwad-370776389
+81,MAYANK PAWAR,Current Year (2025–26),CP,Tech,CP Head,TY,,"New Horizon International Hackathon – 3rd Prize, Healthcare track.",assets/images/members/Mayank_Pawar.webp,#a855f7,https://github.com/MAYnk111,https://www.linkedin.com/in/mayank-pawar-615b562a3
+82,Anjali Borse,Current Year (2025–26),CP,Tech,CP Executive,SY,,,assets/images/members/Anjali_Borse.webp,#a855f7,https://github.com/anjaliborse27-ops,https://www.linkedin.com/in/anjali-borse-5936a93a1/
+83,Sanish Dalvi,Current Year (2025–26),CP,Tech,CP Executive,SY,,,assets/images/members/Sanish_Dalvi.webp,#a855f7,https://github.com/SanishDalvi,https://www.linkedin.com/in/sanish-dalvi-08b0b9421/
+84,Samarth Waghrulkar,Current Year (2025–26),DevOps,Tech,DevOps Head,TY,,Central India Hackathon 3.0 National Winner (1st Prize) | GDG on Campus #TECH2026 1st Prize | Stellar 21-Day Build Station Special Prize | Smart Horizon Hackathon 3rd Prize | SmartEarth 2026 Kazakhstan International Finalist.,assets/images/members/Samarth_W.webp,#0ea5e9,https://github.com/Samarth-06,https://www.linkedin.com/in/samarth-waghrulkar-46b854323/
+85,Madhav Khobare,Current Year (2025–26),Operations,Non-Tech,Operations Head,TY,,"1st Prize - Alphabyte 3.0 (24-Hour Hackathon) | 3rd Prize - IEEE R10 ACEI INV.ENT Pitch Competition 2026 | 2x IEEE Competition Winner - 2025 & 2026 | AUD $750 Innovation Grant Recipient - La Trobe University, Australia | Top Innovator - AI for Bharat National Level Hackathon (by AWS) | IT Department Topper Medalist.",assets/images/members/Madhav.webp,#f97316,https://github.com/MadhavK3,https://www.linkedin.com/in/madhav-khobare
+86,Sharvari Deshmukh,Current Year (2025–26),Operations,Non-Tech,Operations Executive,SY,,,assets/images/members/Sharvari_Deshmukh.webp,#f97316,https://github.com/sharvarid035,https://www.linkedin.com/in/deshmukhsharvari/
+87,Devendra Adsure,Current Year (2025–26),Operations,Non-Tech,Operations Executive,SY,,,assets/images/members/Devendra_Adsure.webp,#f97316,https://github.com,https://linkedin.com
+88,Deesha Kalantri,Current Year (2025–26),Management,Non-Tech,Management Head,TY,,,assets/images/members/Deesha.webp,#fb923c,https://github.com/deesha-kalantri23,https://www.linkedin.com/in/deesha-kalantri-84705a241/
+89,Aditya Rajput,Current Year (2025–26),Management,Non-Tech,Management Lead,TY,,Innovik 2025 (Third Place) | Navonmesh 2025 (Consolation prize) | Samartha 2025 (Domain Winners) | CodeVerse 2025 (Second Place) | Innoquest 2025 (Domain Winners).,assets/images/members/Aditya_Rajput.webp,#fb923c,https://github.com,https://linkedin.com
+90,Kashvi Patki,Current Year (2025–26),Management,Non-Tech,Management Executive,SY,,"1st Prize – Algoverse ’26 Hackathon, BVCOE | Winner, College Debate Championship.",assets/images/members/Kashvi_Patki_.webp,#fb923c,https://github.com,https://linkedin.com
+91,Vaishnavi Marne,Current Year (2025–26),Management,Non-Tech,Management Executive,SY,,,assets/images/members/Vaishnavi_Marne_.webp,#fb923c,https://github.com/Vaishnavi-marne12,https://www.linkedin.com/in/vaishnavi-marne-a6625b38a/
+92,Amrita Kharasne,Current Year (2025–26),Management,Non-Tech,Management Executive,SY,,,assets/images/members/Amrita.webp,#fb923c,https://github.com/amritakharasne62006-design,https://www.linkedin.com/in/amrita-k-4a32993bb
+93,Avadhoot Chavan,Current Year (2025–26),Management,Non-Tech,Management Executive,SY,,"Finalist MUJ hackathon, Jaipur.",assets/images/members/Avadhoot_Chavan.webp,#fb923c,https://github.com/avadhootchavan25,https://in.linkedin.com/in/avadhoot-chavan-290612212
+94,Anannya Jadhav,Current Year (2025–26),Marketing,Non-Tech,Marketing Head,TY,,,assets/images/members/Anannya.webp,#06b6d4,https://github.com/AnannyaJadhav,https://linkedin.com
+95,Rishabh Prabhu,Current Year (2025–26),Marketing,Non-Tech,Marketing Executive,SY,,,assets/images/members/Rishabh_Prabhu.webp,#06b6d4,https://github.com/Cassiopeia111,https://www.linkedin.com/in/rishabh-prabhu-o7
+96,Pranav Narkhede,Current Year (2025–26),Marketing,Non-Tech,Marketing Executive,SY,,,assets/images/members/Pranav_Narkhede.webp,#06b6d4,https://github.com/PranavN145,https://www.linkedin.com/in/pranavnarkhede31/
+97,Shivanshi Bakshi,Current Year (2025–26),Marketing,Non-Tech,Marketing Executive,SY,,,assets/images/members/shivanshi.webp,#06b6d4,https://github.com,https://linkedin.com
+98,Apurv Sagare,Current Year (2025–26),Sponsorship,Non-Tech,Sponsorship Head,TY,,,assets/images/members/APURV_SAGARE.webp,#f59e0b,https://github.com,https://linkedin.com
+99,Aditya Gurav,Current Year (2025–26),Sponsorship,Non-Tech,Sponsorship Head,TY,,,assets/images/members/AdityaGurav.webp,#f59e0b,https://github.com,https://linkedin.com
+100,Akshay Pote,Current Year (2025–26),Sponsorship,Non-Tech,Sponsorship Executive,SY,,,,#f59e0b,https://github.com,https://linkedin.com
+101,Atindra kumeriya,Current Year (2025–26),Sponsorship,Non-Tech,Sponsorship Executive,SY,,,assets/images/members/Atindra_Kumeriya.webp,#f59e0b,https://github.com/atindrakumeriya25-ux,https://www.linkedin.com/in/atindra-kumeriya-2b2b54438
+102,Aryan Patel,Current Year (2025–26),Finance,Non-Tech,Finance Head,TY,,"Finalist TRON hackathon, Japan.",assets/images/members/Aryan_Patel.webp,#10b981,https://github.com/aryan051106,https://www.linkedin.com/in/aryan-patel-a26a0632a
+103,Yash Bhagodia,Current Year (2025–26),Finance,Non-Tech,Finance Executive,SY,,,assets/images/members/Yash_Bhagodia_.webp,#10b981,https://github.com/YashBhagodia,https://www.linkedin.com/in/yash-bhagodia-b11557321
+104,Saumyaa Gupta,Current Year (2025–26),Finance,Non-Tech,Finance Executive,SY,,,assets/images/members/Saumyaa_Gupta.webp,#10b981,https://github.com/12345Cloud196,https://www.linkedin.com/in/saumyaa-gupta-a9291a40a/
+105,Tejal Jadhav,Current Year (2025–26),Design,Non-Tech,Design Head,TY,,Winner of Among Us 2026 competition organized by AIML Students Association.,assets/images/members/Tejal_Jadhav.webp,#ec4899,https://github.com/tejal-jadhav67,https://www.linkedin.com/in/tejal-j
+106,Saksham Jagtap,Current Year (2025–26),Design,Non-Tech,Design Executive,SY,,,assets/images/members/Saksham_Jagtap.webp,#ec4899,https://github.com/SakshamJagtap,https://www.linkedin.com/in/saksham-jagtap-513780320
+107,Radnyee Jagtap,Current Year (2025–26),Design,Non-Tech,Design Executive,SY,,,assets/images/members/Radnyee_Jagtap.webp,#ec4899,https://github.com/radnyeesjagtap,https://www.linkedin.com/in/radnyee-jagtap-679b02423/
+108,Gaurav Dhurve,Current Year (2025–26),Design,Non-Tech,Design Executive,SY,,,,#ec4899,https://github.com/rayflixx,https://linkedin.com
+109,Mahesh Shirame,Current Year (2025–26),Videography & Media,Non-Tech,Media Executive,SY,,,assets/images/members/Mahesh_Shirame.webp,#8b5cf6,https://github.com,https://linkedin.com
+110,Chaitanya Jadhav,Current Year (2025–26),Videography & Media,Non-Tech,Media Executive,SY,,,assets/images/members/Chaitanya_Jadhav.webp,#8b5cf6,https://github.com/chaitanyajadhav-07,https://www.linkedin.com/in/chaitanya-jadhav-416424377
+111,Palash Kurkute,Current Year (2025–26),Videography & Media,Non-Tech,Media Head,TY,,"Samartha 2025 Domain Winner, MBU Tirupathi.",assets/images/members/Palash.webp,#8b5cf6,https://github.com/PalashKurkute,https://www.linkedin.com/in/palash-kurkute/
+112,Vaidehi Behare,Current Year (2025–26),Videography & Media,Non-Tech,Media Head,TY,,,assets/images/members/Vaidehi_Behare.webp,#8b5cf6,https://github.com,https://linkedin.com`;
 
   let cachedParsedMembers = null;
 
@@ -1022,7 +1038,7 @@
     if (cachedParsedMembers && cachedParsedMembers.length > 0) {
       return cachedParsedMembers;
     }
-    const candidatePaths = ['./data/teams.csv', './data/members.csv', 'data/teams.csv', 'data/members.csv'];
+    const candidatePaths = ['./data/teams.csv', 'data/teams.csv'];
     const timestamp = Date.now();
 
     // 1. Dynamic live fetch with cache buster (for HTTP/HTTPS web servers, e.g. http://localhost:3000)
@@ -1099,28 +1115,7 @@
       if (entry.name) {
         const team = normalizeTeamName(entry.team || entry.teamtype || 'Core Team');
         const role = entry.role || 'Team Member';
-
-                let defaultAccent = '#38bdf8';
-        if (team === 'Core Team') defaultAccent = '#ffb900';
-        else if (team === 'Tech Heads') defaultAccent = '#00a4ef';
-        else if (team === 'AI / ML') defaultAccent = '#34d399';
-        else if (team === 'Web Development') defaultAccent = '#38bdf8';
-        else if (team === 'IT') defaultAccent = '#38bdf8';
-        else if (team === 'DevOps') defaultAccent = '#0ea5e9';
-        else if (team === 'Cyber Security') defaultAccent = '#ef4444';
-        else if (team === 'CP') defaultAccent = '#a855f7';
-        else if (team === 'Operations') defaultAccent = '#f97316';
-        else if (team === 'Management') defaultAccent = '#fb923c';
-        else if (team === 'Event Management') defaultAccent = '#f97316';
-        else if (team === 'Marketing') defaultAccent = '#06b6d4';
-        else if (team === 'Sponsorship') defaultAccent = '#f59e0b';
-        else if (team === 'Sponsorship & Marketing') defaultAccent = '#06b6d4';
-        else if (team === 'Finance') defaultAccent = '#10b981';
-        else if (team === 'Accounts & Finance') defaultAccent = '#10b981';
-        else if (team === 'Design') defaultAccent = '#ec4899';
-        else if (team === 'UI / UX & Design') defaultAccent = '#ec4899';
-        else if (team === 'Social Media') defaultAccent = '#8b5cf6';
-        else if (team === 'Videography & Media') defaultAccent = '#8b5cf6';
+        const defaultAccent = DOMAIN_ACCENT_MAP[team] || '#38bdf8';
 
         result.push({
           id: entry.id || String(i),
@@ -1132,7 +1127,6 @@
           bio: entry.bio || '',
           achievements: entry.achievements || '',
           image: entry.image || '',
-          bgVideo: entry.bgvideo || 'assets/videos/10405281-hd_3840_2160_30fps.mp4',
           accentColor: entry.accentcolor || defaultAccent,
           github: entry.github || 'https://github.com',
           linkedin: entry.linkedin || 'https://linkedin.com'
@@ -1225,10 +1219,6 @@
       }
       requestAnimationFrame(raf);
     }
-  }
-
-  function setupHeroAnimations() {
-    // Hero title and subtitle remain static with no entrance animation, matching Events & Achievements pages.
   }
 
   function escapeHTML(str) {
