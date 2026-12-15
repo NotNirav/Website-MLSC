@@ -1,6 +1,9 @@
 (() => {
   const scene = document.getElementById('flight');
   const guide = scene.querySelector('.flight-guide');
+  const flying = guide.querySelector('.flying');
+  const poses = guide.querySelectorAll('.flight-pose');
+  let activePose;
   const route = scene.querySelector('#route-line');
   const stops = [...scene.querySelectorAll('.flight-stop')];
   const anchors = [...scene.querySelectorAll('.flight-point')];
@@ -82,17 +85,31 @@
     const scale = 1 - launch * (mobile.matches ? .49 : .33);
     const heading = Math.sign(b.x - a.x);
     const face = i <= 2 || !heading ? 1 : -heading;
-    const turn = (i > 2 && i < points.length - 1 && t < .09) ||
-                 (i > 1 && i < points.length - 2 && t > .91);
-    const bank = i <= 2 ? -12 * launch : heading * Math.sin(Math.PI * t) * 31;
-    // One barrel roll between the third and fourth stops, reversible on scroll.
-    const roll = i === 5 ? 360 * ease(clamp((t - .12) / .76)) : 0;
-    const pitch = bank + roll;
-    guide.classList.toggle('diving', turn);
-    guide.style.transform = `translate3d(${x}px, ${currentY}px, 0) translate(-50%, -50%) rotate(${pitch}deg) scale(${face * scale}, ${scale})`;
+    const wave = Math.sin(Math.PI * t);
+    // Separate the six arrivals from the banking, rolling and gliding between them.
+    const nearest = t < .5 ? i - 1 : i;
+    const stopIndex = nearest - 2;
+    // Brie accelerates out of Datathon and sprints all the way to Codesprint.
+    const sprint = i === 6 && t >= .22;
+    const nearStop = Math.min(t, 1 - t) < .22;
+    const pose = sprint ? poses[4] : (nearStop && poses[stopIndex]);
+    if (activePose !== pose) {
+      if (activePose) activePose.hidden = true;
+      if (pose) pose.hidden = false;
+      flying.style.opacity = pose ? 0 : 1;
+      activePose = pose;
+    }
+
+    // The roll occupies just the stretch between PRAXIS and Datathon.
+    const roll = i === 5 ? 360 * ease(clamp((t - .23) / .54)) : 0;
+    const bank = i <= 2 ? -12 * launch : heading * wave * 24;
+    flying.style.rotate = `${bank + roll}deg`;
+    flying.style.scale = `${face} 1`;
+    guide.style.transform = `translate3d(${x}px, ${currentY}px, 0) translate(-50%, -50%) scale(${scale})`;
     guide.style.opacity = 1 - rest;
     sleeper.style.opacity = reduced.matches ? 1 : rest;
     stops.forEach((stop, index) => {
+      stop.classList.toggle('is-current', index === stopIndex && Math.min(t, 1 - t) < .12);
       stop.classList.toggle('passed', currentY >= points[index + 2].y);
     });
   }

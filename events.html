@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/event-flight.css">
+  <link rel="stylesheet" href="css/dragon-poses.css">
 </head>
 
 <body class="events-page">
@@ -50,13 +51,54 @@
     </svg>
     <div class="flight-guide" aria-hidden="true">
       <img class="flying" src="assets/images/event-mascots/brie-flight.svg" alt="" width="510" height="384">
-      <svg class="dive" viewBox="205 254 614 533">
-        <clipPath id="dive-outline">
-          <path id="dive-shape" d="M241 324Q254 264 268 322C287 390 341 410 351 327Q355 277 372 311Q389 277 398 331Q438 294 503 296Q513 277 524 296Q585 296 628 331Q637 277 653 311Q669 280 676 328C683 397 734 393 756 322Q770 264 785 324C795 395 776 511 694 531L663 531 654 555Q687 540 665 582L638 615Q664 626 633 648C625 791 401 791 393 648Q361 627 388 615L359 582Q339 541 371 555L362 531C271 545 226 406 241 324Z"/>
-        </clipPath>
-        <image href="assets/images/event-mascots/brie-dive.jpeg" width="1024" height="1024" clip-path="url(#dive-outline)"/>
-        <use href="#dive-shape" fill="none" stroke="#101c36" stroke-width="8" stroke-linejoin="round"/>
-      </svg>
+      <div class="flight-pose pose-hello" hidden>
+        <img src="assets/images/event-mascots/brie-hello.jpeg" alt="" width="1024" height="1024">
+        <svg viewBox="0 0 100 100">
+          <path d="M12 24 5 21M17 17l-4-8M26 14l2-6"/>
+        </svg>
+      </div>
+      <div class="flight-pose pose-look" hidden>
+        <img src="assets/images/event-mascots/brie-look.jpeg" alt="" width="1024" height="1024">
+        <svg viewBox="0 0 100 100">
+          <g class="plane">
+            <path d="M73 20 96 8 88 32 82 23Z" fill="white"/>
+            <path d="M82 23 96 8"/>
+          </g>
+        </svg>
+      </div>
+      <div class="flight-pose pose-lift" hidden>
+        <img src="assets/images/event-mascots/brie-lift.jpeg" alt="" width="1024" height="1024">
+        <svg viewBox="0 0 100 100">
+          <path d="M13 72v13m6-6v14M86 81v13m7-20v11"/>
+        </svg>
+      </div>
+      <div class="flight-pose pose-wonder" hidden>
+        <img src="assets/images/event-mascots/brie-wonder.jpeg" alt="" width="1024" height="1024">
+        <svg viewBox="0 0 100 100">
+          <g class="chart">
+            <path d="M82 31v-5" stroke="#1675de"/>
+            <path d="M89 31V18" stroke="#74b706"/>
+            <path d="M96 31V10" stroke="#f0aa00"/>
+          </g>
+        </svg>
+      </div>
+      <div class="flight-pose pose-dash" hidden>
+        <img src="assets/images/event-mascots/brie-dash.jpeg" alt="" width="1024" height="1024">
+        <svg viewBox="0 0 100 100">
+          <path d="M77 30h14m-8 6h21M72 71h23"/>
+        </svg>
+      </div>
+      <div class="flight-pose pose-cheer" hidden>
+        <img src="assets/images/event-mascots/brie-cheer.jpeg" alt="" width="1024" height="1024">
+        <svg viewBox="0 0 100 100">
+          <g class="confetti">
+            <path d="m3 22 5 6M86 13l-4 6M94 56l4 4" stroke="#1675de"/>
+            <path d="M18 3v7m78 16-5 3M11 68l5-2" stroke="#f5b000"/>
+            <path d="m40 4 3 5M15 37l4-3M94 75l-5-5" stroke="#ed5430"/>
+            <path d="m8 50-6-2M91 42l6-2M73 4l2-4" stroke="#78b500"/>
+          </g>
+        </svg>
+      </div>
     </div>
 
     <section class="flight-intro" id="events-hero" aria-labelledby="events-title">
