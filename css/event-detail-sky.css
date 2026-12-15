@@ -1,0 +1,78 @@
+/* Event detail pages follow the Events sky palette. */
+html:has(.event-detail) { background: #d7ecff !important; }
+.event-detail {
+  --foreground: #101d37;
+  --muted-foreground: #364d68;
+  --glass-bg: rgba(255, 255, 255, .78);
+  --glass-border: rgba(255, 255, 255, .95);
+  --border: #c7daed;
+  background: #d7ecff !important;
+  color: var(--foreground);
+}
+.event-detail main {
+  --event-accent: #1568d7 !important;
+  background: linear-gradient(110deg, #c1e2ff, #e8f5ff 52%, #c9e6ff) !important;
+}
+.event-detail .event-glow { display: none; }
+.event-detail .event-hero-section {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(#91c9ff5c, transparent 90%);
+  overflow: hidden;
+}
+.event-detail .event-hero-section::before,
+.event-detail .event-hero-section::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(44vw, 520px);
+  aspect-ratio: 3;
+  background: url("../assets/images/event-mascots/cloud.webp") center / contain no-repeat;
+  opacity: .72;
+  pointer-events: none;
+}
+.event-detail .event-hero-section::before { top: 9%; left: -17%; }
+.event-detail .event-hero-section::after { bottom: 0; right: -17%; }
+.event-detail .back-link { color: #365574; }
+.event-detail .back-link:hover { color: #155fbe; }
+.event-detail .event-header { min-height: 320px; }
+.event-detail .event-title {
+  font-size: clamp(3.1rem, 7vw, 6.5rem);
+  letter-spacing: -.05em;
+  line-height: 1.05;
+  color: var(--foreground);
+}
+.event-detail .event-intro { font-size: clamp(1rem, 1.4vw, 1.2rem); line-height: 1.65; }
+.event-detail .event-mascot {
+  width: clamp(180px, 24vw, 300px);
+  height: auto;
+  filter: drop-shadow(0 16px 12px #22487926);
+}
+.event-detail .glass, .event-detail .next-card {
+  background: rgba(255, 255, 255, .82);
+  border: 1px solid #fff;
+  box-shadow: 0 12px 32px #234e7b1f;
+}
+.event-detail .event-quote { color: #182e50; }
+.event-detail .section-label, .event-detail .next-name { color: var(--foreground); }
+.event-detail .belt { border-color: #accce9; background: #ffffff45; }
+.event-detail .belt-dot { background: #1568d7; }
+.event-detail .gallery figure {
+  background: #edf6ff;
+  border-color: #fff;
+  box-shadow: 0 12px 32px #234e7b25;
+}
+.event-detail .next-card { --next-accent: #1568d7 !important; --next-accent-glow: #1568d722 !important; }
+.event-detail .next-label, .event-detail .next-arrow-wrapper { color: #155fbe; }
+.event-detail .next-arrow-wrapper { background: #e7f3ff; border-color: #c7daed; }
+.event-detail .next-card:hover { border-color: #83baff; box-shadow: 0 18px 36px #234e7b2e; }
+.event-detail .site-footer { background: #0d192f !important; background-color: #0d192f !important; }
+.event-detail a:focus-visible { outline: 3px solid #1568d7; outline-offset: 4px; }
+@media (max-width: 740px) {
+  .event-detail .event-header { min-height: 0; text-align: center; }
+  .event-detail .event-title { font-size: clamp(2.6rem, 11vw, 4.3rem); }
+  .event-detail .event-intro { margin-inline: auto; }
+  .event-detail .event-mascot { width: min(52vw, 220px); }
+  .event-detail .event-hero-section::before, .event-detail .event-hero-section::after { width: 65vw; }
+  .event-detail .gallery { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+}
