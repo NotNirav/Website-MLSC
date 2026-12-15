@@ -3,21 +3,54 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#fff1e5" />
     <meta name="description" content="Flappy Dragon — an arcade mini-game by MLSC PCCOE." />
     <title>Flappy Dragon · MLSC Arcade</title>
     <link rel="icon" href="../../assets/images/branding/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="./assets/dragon.svg" as="image" type="image/svg+xml" />
-    <script type="module" crossorigin src="./assets/index-B2nIt2nK.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CkDGzI0-.css">
+    <script defer src="./assets/index-B2nIt2nK.js"></script>
+    <link rel="stylesheet" href="./assets/index-CkDGzI0-.css">
     <style>
       html, body, #root {
-        background-color: #000000 !important;
+        background-color: #fff1e5 !important;
         margin: 0;
         padding: 0;
         width: 100%;
         height: 100%;
         overflow: hidden;
+      }
+
+      /* Keep the canvas interactive on the start screen. Gameplay uses its own art. */
+      .game-shell:has(.intro-card) {
+        background:
+          url("../../assets/images/event-mascots/brie-flight.svg") right 14% center / 28% auto no-repeat,
+          url("../../assets/images/event-mascots/cloud.webp") right -10vw bottom 6vh / 57% auto no-repeat,
+          linear-gradient(115deg, #fff5e4, #ffcfaf);
+      }
+      .game-shell:has(.intro-card) canvas { opacity: 0; }
+      .game-shell:has(.intro-card) :is(.game-brand, .brand-mark, .hud, .bottom-rail, .rail-button),
+      .intro-card { color: #381f2a; text-shadow: none; }
+      .game-shell:has(.intro-card) .brand-mark { border-color: currentColor; }
+      .game-shell:has(.intro-card) .hud { background: #ffffffac; }
+      .game-shell:has(.intro-card) .hud-divider { background: #e6b79e; }
+      .intro-card h1 { text-shadow: none; }
+      .intro-card h1 em, .intro-card .eyebrow { color: #a73b17; }
+      .intro-card p, .intro-card .hint { color: #624137; }
+      .intro-card .hint span { border-color: currentColor; }
+      .intro-card .primary-button { background: #aa401d; box-shadow: 0 5px #762a10; }
+
+      @media (max-width: 680px) {
+        .game-shell:has(.intro-card) {
+          background-position: right 5% top 17%, right -20vw bottom 8vh, center;
+          background-size: min(22vw, 100px) auto, 80% auto, cover;
+        }
+        .intro-card h1 { font-size: clamp(36px, 12vw, 54px); }
+        .intro-card .eyebrow { max-width: 65%; }
+        .rail-actions { gap: 9px; }
+        .rail-button { font-size: 9px; letter-spacing: .09em; }
+      }
+      @media (max-width: 460px) {
+        .game-brand div { display: none; }
       }
     </style>
   </head>

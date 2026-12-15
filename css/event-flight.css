@@ -1,33 +1,10 @@
-/* The shared event detail pages keep their dark theme. */
-.events-page {
-  --ink: #101d37;
-  --blue: #1568d7;
-  color: var(--ink);
-  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
-}
-
 .events-page a { color: inherit; text-decoration: none; }
 #flight img { display: block; }
-.events-page .glass-nav-container {
-  background: rgb(255 255 255 / 78%);
-  border-color: #fff;
-  box-shadow: 0 8px 25px #183f7321, inset 0 1px #fff;
-}
-.events-page .glass-nav-brand {
-  color: var(--ink);
-  border-color: #182f5326;
-}
-.events-page .glass-nav-link { color: #34425c; font-weight: 600; }
-.events-page .glass-nav-link:hover { background: #fff; }
-.events-page .glass-nav-link.active { background: #d7ebff; color: #105bb7; }
-.events-page .glass-nav-link.active::before,
-.events-page .glass-nav-link.active::after { display: none; }
-
 #flight {
   position: relative;
   isolation: isolate;
   overflow: clip;
-  background: linear-gradient(105deg, #c1e2ff, #e8f5ff 52%, #c9e6ff);
+  background: var(--sky);
 }
 #flight a:focus-visible { outline: 3px solid currentColor; outline-offset: 6px; }
 .flight-intro, .flight-stop, .flight-end { position: relative; }
@@ -44,15 +21,6 @@
   width: min(43%, 600px);
 }
 .intro-copy { padding: 110px 0 80px; }
-.flight-label {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font: 600 13px "JetBrains Mono", Consolas, monospace;
-  letter-spacing: .15em;
-  text-transform: uppercase;
-  color: var(--blue);
-}
 #events-title {
   position: relative;
   width: fit-content;
@@ -62,7 +30,7 @@
   line-height: 1.08;
   letter-spacing: -.05em;
 }
-#events-title span, #events-title svg { color: var(--blue); }
+#events-title span, #events-title svg { color: var(--sky-accent); }
 #events-title svg {
   position: absolute;
   width: 71%;
@@ -78,30 +46,9 @@
   font-weight: 500;
   text-wrap: pretty;
 }
-.explore-flight {
-  display: inline-flex;
-  align-items: center;
-  gap: 13px;
-  margin-top: clamp(1.75rem, 5vh, 3.5rem);
-  font-size: .92rem;
-  font-weight: 700;
-}
-.explore-flight svg { transition: transform .25s; }
-.explore-flight:hover svg { transform: translateY(5px); }
-
 /* The route, flight and landing share the same CSS anchor points. */
 .flight-point { position: absolute; top: 50%; left: 72%; }
 .flight-intro .flight-point { top: 46%; left: min(73%, 50% + 355px); }
-.flight-trail, .flight-route {
-  position: absolute;
-  pointer-events: none;
-  stroke: #304c70;
-  stroke-dasharray: 2 7;
-  stroke-linecap: round;
-  stroke-width: 1.8;
-  fill: none;
-}
-.flight-trail { width: max(38vw, 390px); transform: translate(0, -57%); }
 .flight-route { inset: 0; width: 100%; height: 100%; z-index: 1; opacity: .68; }
 .flight-guide {
   position: absolute;
@@ -123,130 +70,6 @@
   0%,100% { transform: translateY(-3%) rotate(-4deg); }
   50% { transform: translateY(3%) rotate(1deg); }
 }
-/* Each stop has a distinct silhouette, motion and hand-drawn accent. */
-.flight-pose {
-  position: absolute;
-  top: 50%;
-  translate: 0 -50%;
-  width: 100%;
-  aspect-ratio: 1;
-  filter: drop-shadow(0 9px 8px #2248791f);
-}
-.flight-pose, .flying { transition: opacity 100ms ease-out; }
-.flight-pose[hidden] {
-  display: block;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 100ms, visibility 0s 100ms;
-}
-.flight-pose[hidden] * { animation: none; }
-.flight-pose img {
-  position: absolute;
-  height: auto;
-  max-width: none;
-}
-.flight-pose svg {
-  position: absolute;
-  inset: 0;
-  overflow: visible;
-  width: 100%;
-  fill: none;
-  stroke: var(--blue);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* Inauguration – a double hop and a little fan of rays. */
-.pose-hello img { animation: welcome 2.1s ease-in-out infinite; }
-.pose-hello svg { stroke: #ffac00; animation: rays 2.1s ease-in-out infinite; }
-@keyframes welcome {
-  0%, 60%, 100% { transform: translateY(2%); }
-  20% { transform: translateY(-7%) rotate(-7deg); }
-  34% { transform: translateY(2%); }
-  46% { transform: translateY(-2%) rotate(3deg); }
-}
-@keyframes rays {
-  0%, 60%, 100% { opacity: 0; }
-  20%, 45% { opacity: 1; transform: translate(-3%, -6%); }
-}
-
-/* Techroom – watch a paper plane coast overhead. */
-.pose-look img { animation: gaze 3.4s ease-in-out infinite; transform-origin: 50% 80%; }
-.plane { animation: paper-plane 3.4s ease-in-out infinite; transform-origin: 84px 20px; }
-@keyframes gaze {
-  40% { transform: rotate(-8deg); }
-  75% { transform: rotate(5deg); }
-}
-@keyframes paper-plane {
-  0%, 100% { transform: translate(1px, -10px) rotate(15deg); }
-  40% { transform: translate(-10px, -21px) rotate(-10deg); }
-  75% { transform: translate(6px, -16px) rotate(24deg); }
-}
-
-/* PRAXIS – spring upward with the wings fully extended. */
-.pose-lift img { animation: takeoff 1.8s cubic-bezier(.35, 0, .25, 1) infinite; }
-.pose-lift svg { animation: updraft 1.8s ease-out infinite; }
-@keyframes takeoff {
-  0%, 100% { transform: translateY(5%) scale(.92); }
-  35% { transform: translateY(-10%) rotate(4deg); }
-  65% { transform: translateY(-6%) rotate(-2deg); }
-}
-@keyframes updraft {
-  0%, 15% { opacity: 0; transform: translateY(-14%); }
-  35% { opacity: .85; }
-  65%, 100% { opacity: 0; transform: translateY(7%); }
-}
-
-/* Datathon – react as the three bars grow. */
-.pose-wonder img { scale: -1 1; animation: surprise 2.6s ease-in-out infinite; }
-.chart path {
-  stroke-width: 4;
-  transform-origin: 0 31px;
-  animation: rise-bar 2.6s ease-in-out infinite;
-}
-.chart path:nth-child(2) { animation-delay: .18s; }
-.chart path:nth-child(3) { animation-delay: .36s; }
-@keyframes rise-bar {
-  0%, 80%, 100% { transform: scaleY(.1); }
-  28%, 58% { transform: scaleY(1); }
-}
-@keyframes surprise {
-  0%, 20%, 75%, 100% { transform: rotate(-3deg); }
-  42% { transform: translate(5%, -4%) rotate(8deg); }
-}
-
-/* Codesprint – dart in the direction of the card. */
-.pose-dash img { animation: sprint 1.5s ease-in-out infinite; }
-.pose-dash svg {
-  stroke-dasharray: 24;
-  animation: streak 750ms linear infinite;
-}
-@keyframes sprint {
-  0%, 100% { transform: translateX(4%) rotate(-5deg); }
-  35% { transform: translate(-6%, -3%) rotate(5deg); }
-}
-@keyframes streak {
-  from { stroke-dashoffset: 24; }
-  to { stroke-dashoffset: -24; }
-}
-
-/* BlueBit – touch down under falling confetti. */
-.pose-cheer img { animation: touchdown 2.7s ease-in-out infinite; transform-origin: 50% 81%; }
-.confetti { transform-origin: center; animation: celebrate 2.7s ease-out infinite; }
-@keyframes touchdown {
-  0% { transform: translateY(-8%); }
-  15% { transform: rotate(6deg); }
-  25% { transform: rotate(-5deg); }
-  40%, 86% { transform: none; }
-  100% { transform: translateY(-8%); }
-}
-@keyframes celebrate {
-  0%, 10% { opacity: 0; transform: scale(.65); }
-  28% { opacity: 1; transform: translateY(-8%) rotate(-7deg); }
-  70%, 100% { opacity: 0; transform: translateY(14%) rotate(12deg); }
-}
-
 .glint {
   position: absolute;
   width: clamp(18px, 2.25vw, 34px);
@@ -261,25 +84,11 @@
   left: -14vw;
   bottom: 4.6vw;
   scale: .53;
-  background: var(--blue);
+  background: var(--sky-accent);
   animation-delay: -2s;
 }
 .glint:last-child { left: 11vw; bottom: -8vw; scale: .7; animation-delay: -1s; }
 @keyframes glimmer { to { transform: rotate(18deg) scale(.68); } }
-
-.cloud, .flight-stop::before {
-  position: absolute;
-  width: min(44vw, 705px);
-  aspect-ratio: 3;
-  background: url("../assets/images/event-mascots/cloud.webp") center / contain no-repeat;
-  pointer-events: none;
-  opacity: .85;
-  animation: drift 22s ease-in-out infinite alternate;
-}
-@keyframes drift { to { translate: 6% -5%; } }
-.cloud-high { left: -18%; top: 3%; width: 34vw; opacity: .65; }
-.cloud-low { left: -16%; bottom: -5%; scale: -1 1; }
-.cloud-far { right: -8%; top: 66%; width: 42vw; animation-delay: -13s; }
 
 #events-track {
   list-style: none;
@@ -322,7 +131,7 @@
 }
 .flight-stop.is-current .flight-point::after { opacity: 0; }
 .flight-stop.passed .flight-point::after {
-  background: var(--blue);
+  background: var(--sky-accent);
   border-color: #fff;
   box-shadow: 0 0 0 5px #1a70d72b;
 }
@@ -400,15 +209,7 @@
 }
 .end-copy a { display: inline-flex; gap: 20px; font-weight: 600; border-bottom: 1px solid; padding: 0 0 7px; }
 .end-copy a:hover { color: #9fd6ff; }
-.events-page .site-footer { background: #0d192f !important; }
-
 @media (max-width: 740px) {
-  .events-page .glass-navbar { top: 14px; width: max-content; }
-  .events-page .glass-nav-container { gap: 4px; padding: 6px 7px; }
-  .events-page .glass-nav-brand { padding-right: 5px; }
-  .events-page .nav-brand-text { display: none; }
-  .events-page .glass-nav-links { gap: 0; }
-  .events-page .glass-nav-link { padding: 7px 1.65vw; font-size: clamp(11px, 3vw, 14px); }
   .flight-intro { min-height: max(700px, 100svh); align-items: start; }
   .intro-copy, .end-copy { margin-left: 8%; width: 84%; }
   .intro-copy { padding: max(107px, 15svh) 0 0; }
@@ -418,13 +219,9 @@
   .explore-flight svg { width: 34px; }
   .flight-intro .flight-point { left: 61%; top: 71%; }
   .flight-guide { width: clamp(165px, 47vw, 220px); }
-  .flight-trail { width: 67vw; }
   .glint { left: -24vw; bottom: 8vw; }
   .glint:nth-of-type(2) { left: -27vw; bottom: 5vw; }
   .glint:last-child { left: 22vw; bottom: -17vw; }
-  .cloud-high { left: auto; right: -22%; width: 62vw; top: 13%; }
-  .cloud-low { width: 72vw; left: -22%; bottom: 6%; }
-  .cloud-far { top: 52%; right: -22%; width: 55vw; }
   .flight-stop { --offset: 17vw; min-height: max(520px, 72svh); }
   .flight-stop .flight-point { left: 82%; }
   .flight-stop:nth-child(even) .flight-point { left: 18%; }
@@ -437,12 +234,6 @@
   .flight-end .flight-point { left: 63%; top: 75%; }
   .flight-end img { width: 220px; }
   .flight-end h2 { font-size: min(14vw, 5rem); }
-}
-
-@media (max-width: 360px) {
-  .events-page .glass-nav-link { padding-inline: 1.1vw; }
-  .events-page .glass-nav-container { padding-inline: 4px; }
-  .events-page .nav-logo-icon { width: 21px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

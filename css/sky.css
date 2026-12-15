@@ -1,0 +1,212 @@
+.sky-page {
+  --ink: #101d37;
+  --sky-accent: #1568d7;
+  --sky-tint: #d7ebff;
+  --sky: linear-gradient(105deg, #c1e2ff, #e8f5ff 52%, #c9e6ff);
+  --text-muted: #364d68;
+  --text-dim: #50627a;
+  --text-main: var(--ink);
+  --line: #c7daed;
+  --panel-shadow: 0 12px 32px #234e7b1f;
+  color: var(--ink);
+  background: var(--sky) !important;
+  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+}
+
+.sky-teams {
+  --sky: linear-gradient(90deg, #b7eedc, #ebfff5 52%, #c3f2e9);
+  --sky-haze: #51d7ae50;
+  --sky-accent: #006c58;
+  --sky-tint: #cff5e8;
+  --ink: #0d302f;
+  --text-muted: #30544e;
+  --text-dim: #42635c;
+  --line: #b3ded0;
+  --panel-shadow: 0 12px 32px #1e69551f;
+}
+.sky-achievements {
+  --sky: linear-gradient(90deg, #d5c9ff, #f6f1ff 52%, #e5d6ff);
+  --sky-haze: #a586f64d;
+  --sky-accent: #6036af;
+  --sky-tint: #e9deff;
+  --ink: #251b42;
+  --text-muted: #493967;
+  --text-dim: #5a4b73;
+  --line: #d7c9ee;
+  --panel-shadow: 0 12px 32px #5034811f;
+}
+.sky-games {
+  --sky: linear-gradient(90deg, #ffcfaf, #fff5e4 52%, #ffdccb);
+  --sky-haze: #ff976044;
+  --sky-accent: #a73b17;
+  --sky-tint: #ffdeca;
+  --ink: #381f2a;
+  --text-muted: #624137;
+  --text-dim: #765246;
+  --line: #f0c7af;
+  --panel-shadow: 0 12px 32px #98441b1f;
+}
+
+.sky-page .brie-nav-mascot { height: 32px; }
+.sky-page .glass-navbar:has(.brie-nav-mascot) { top: 26px; }
+.sky-page .glass-nav-container {
+  background: rgb(255 255 255 / 78%);
+  border-color: #fff;
+  box-shadow: 0 8px 25px #183f7321, inset 0 1px #fff;
+}
+.sky-page .glass-nav-brand {
+  color: var(--ink);
+  border-color: #182f5326;
+}
+.sky-page .glass-nav-link { color: #34425c; font-weight: 600; }
+.sky-page .glass-nav-link:hover { background: #fff; }
+.sky-page .glass-nav-link.active { background: var(--sky-tint); color: var(--sky-accent); }
+.sky-page .glass-nav-link.active::before,
+.sky-page .glass-nav-link.active::after { display: none; }
+
+.sky-page .site-footer { background: #0d192f !important; }
+
+.flight-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 600 13px "JetBrains Mono", Consolas, monospace;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--sky-accent);
+}
+.explore-flight {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: clamp(1.75rem, 5vh, 3.5rem);
+  font-size: .92rem;
+  font-weight: 700;
+}
+.explore-flight svg { transition: transform .25s; }
+.explore-flight:hover svg { transform: translateY(5px); }
+
+.flight-trail, .flight-route {
+  position: absolute;
+  pointer-events: none;
+  stroke: #304c70;
+  stroke-dasharray: 2 7;
+  stroke-linecap: round;
+  stroke-width: 1.8;
+  fill: none;
+}
+.flight-trail { width: max(38vw, 390px); transform: translate(0, -57%); }
+.cloud, .flight-stop::before {
+  position: absolute;
+  width: min(44vw, 705px);
+  aspect-ratio: 3;
+  background: url("../assets/images/event-mascots/cloud.webp") center / contain no-repeat;
+  pointer-events: none;
+  opacity: .85;
+  animation: drift 22s ease-in-out infinite alternate;
+}
+@keyframes drift { to { translate: 6% -5%; } }
+.cloud-high { left: -18%; top: 3%; width: 34vw; opacity: .65; }
+.cloud-low { left: -16%; bottom: -5%; scale: -1 1; }
+.cloud-far { right: -8%; top: 66%; width: 42vw; animation-delay: -13s; }
+
+
+@media (max-width: 740px) {
+  .sky-page .brie-nav-mascot { display: none; }
+  .sky-page .glass-navbar:has(.brie-nav-mascot),
+  .sky-page .glass-navbar { top: 14px; width: max-content; }
+  .sky-page .glass-nav-container { gap: 4px; padding: 6px 7px; }
+  .sky-page .glass-nav-brand { padding-right: 5px; }
+  .sky-page .nav-brand-text { display: none; }
+  .sky-page .glass-nav-links { gap: 0; }
+  .sky-page .glass-nav-link { padding: 7px 1.65vw; font-size: clamp(11px, 3vw, 14px); }
+  .cloud-high { left: auto; right: -22%; width: 62vw; top: 13%; }
+  .cloud-low { width: 72vw; left: -22%; bottom: 6%; }
+  .cloud-far { top: 52%; right: -22%; width: 55vw; }
+  .flight-trail { width: 67vw; }
+}
+@media (max-width: 360px) {
+  .sky-page .glass-nav-link { padding-inline: 1.1vw; }
+  .sky-page .glass-nav-container { padding-inline: 4px; }
+  .sky-page .nav-logo-icon { width: 21px; }
+}
+
+/* Shared sky and illustrated introductions for the chapter pages. */
+.sky-page main { background: var(--sky); }
+.sky-page :focus-visible { outline: 3px solid var(--sky-accent); outline-offset: 3px; }
+.sky-hero {
+  width: 100%;
+  position: relative;
+  display: grid;
+  grid-template-columns: 58% 42%;
+  align-items: center;
+  min-height: 100svh;
+  padding: 112px max(9%, 50% - 580px) 88px;
+  background: linear-gradient(var(--sky-haze), transparent 90%);
+  overflow: clip;
+}
+.sky-copy { position: relative; z-index: 1; }
+.sky-copy h1 {
+  margin: .28em 0 .52em -.045em;
+  font: 800 clamp(2.6rem, 5.7vw, 5.25rem)/1.09 "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  letter-spacing: -.04em;
+  word-spacing: .035em;
+  color: var(--ink);
+}
+.sky-copy .title-accent {
+  display: block;
+  width: fit-content;
+  position: relative;
+  color: var(--sky-accent);
+}
+.sky-copy .title-accent::after {
+  content: "";
+  position: absolute;
+  top: 99%;
+  left: 4%;
+  width: 77%;
+  height: .26em;
+  transform: rotate(-2deg);
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20322%2025%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20preserveAspectRatio%3D%22none%22%3E%20%3Cpath%20d%3D%22M3%2021Q122%20-5%20316%208Q179%205%2072%2022%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3C%2Fsvg%3E") left center / 100% 100% no-repeat;
+}
+.sky-copy p {
+  color: var(--text-muted);
+  font-size: clamp(1rem, 1.36vw, 1.3rem);
+  line-height: 1.65;
+  max-width: 27em;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+.sky-copy .explore-flight { color: inherit; text-decoration: none; }
+.sky-art {
+  justify-self: center;
+  width: clamp(195px, 24vw, 345px);
+  aspect-ratio: 1;
+  position: relative;
+  pointer-events: none;
+}
+.sky-art .flight-trail { left: 58%; top: 52%; }
+.sky-art .pose-cheer { scale: -1 1; }
+.sky-art .pose-dash { rotate: -10deg; }
+.sky-hero .cloud-low { bottom: -1%; left: -21%; width: min(38vw, 620px); }
+.sky-hero .cloud-far { top: 71%; }
+
+@media (max-width: 740px) {
+  .sky-hero {
+    grid-template-columns: 100%;
+    align-content: center;
+    gap: clamp(24px, 6svh, 52px);
+    padding: 100px 7% 64px;
+  }
+  .sky-copy h1 { font-size: clamp(2rem, 10vw, 3.75rem); }
+  .sky-copy p { font-size: 1rem; }
+  .sky-art { width: min(47vw, 210px); margin-left: 18%; }
+  .sky-hero .cloud-low { bottom: 7%; width: 63vw; }
+  .sky-hero .cloud-high { top: 10%; right: -33%; }
+  .sky-hero .cloud-far { top: 57%; right: -32%; }
+  .sky-copy .explore-flight { margin-top: 1.3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sky-hero *, .sky-hero *::after { animation: none; transition: none; }
+}

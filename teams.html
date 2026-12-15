@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/footer.css">
-  <link rel="stylesheet" href="css/teams.css?v=19.0">
+  <link rel="stylesheet" href="css/teams.css?v=sky-19.0">
   <!-- GSAP & ScrollTrigger for high-performance buttery scroll & animation syncing -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
@@ -22,9 +22,11 @@
   <!-- Lenis Smooth Scroll (Parity with Home page) -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.css">
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <link rel="stylesheet" href="css/sky.css">
+  <link rel="stylesheet" href="css/dragon-poses.css">
 </head>
 
-<body>
+<body class="sky-page sky-teams">
 
   <!-- Pinned Glassmorphism Navbar (Matches Home & Achievements) -->
   <header class="glass-navbar navbar-fixed" id="glass-navbar" aria-label="Main Navigation">
@@ -45,7 +47,7 @@
       <div class="glass-nav-links">
         <a href="index.html#hero" class="glass-nav-link">Home</a>
         <a href="events.html" class="glass-nav-link">Events</a>
-        <a href="teams.html" class="glass-nav-link active">Teams</a>
+        <a href="teams.html" class="glass-nav-link active" aria-current="page">Teams</a>
         <a href="achievements.html" class="glass-nav-link">Achievements</a>
         <a href="games.html" class="glass-nav-link">Games</a>
       </div>
@@ -61,17 +63,23 @@
     <section id="teams" class="teams-section" aria-label="MLSC Core Team Members">
 
       <!-- Hero / Header Viewport Section (100vh Full Viewport) -->
-      <section class="teams-hero-viewport" id="teams-hero" aria-label="Meet The Team Hero">
-        <div class="event-glow" style="background: var(--ms-blue, #00a4ef);" aria-hidden="true"></div>
-        <div class="teams-header">
-          <h1 class="teams-title">Meet the <span class="title-accent">Minds Behind MLSC</span></h1>
+      <section class="sky-hero" id="teams-hero" aria-label="Meet The Team Hero">
+        <div class="cloud cloud-high" aria-hidden="true"></div>
+        <div class="cloud cloud-low" aria-hidden="true"></div>
+        <div class="cloud cloud-far" aria-hidden="true"></div>
+        <div class="sky-copy">
+          <div class="flight-label">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 10 22 2l-7 20-4-9-9-3Zm9 3L22 2M11 13l-1 6 3-3"/>
+            </svg>
+            MLSC PCCOE
+          </div>
+          <h1 class="teams-title">Meet the Minds <span class="title-accent">Behind MLSC</span></h1>
           <p class="teams-desc">Meet the People Behind the Community</p>
-
-          <!-- Tenure / Year Selector Switch -->
           <div class="teams-tenure-switch-wrapper">
             <div class="teams-tenure-switch" id="teams-tenure-switch" role="tablist" aria-label="Year Selector">
               <button class="teams-tenure-btn active" data-tenure="Current Year (2025–26)" role="tab" aria-selected="true">
-                <span>Current Year (2025–26)</span>
+                <span><span class="year-prefix">Current Year </span>2025–26</span>
               </button>
               <button class="teams-tenure-btn" data-tenure="2024–25" role="tab" aria-selected="false">
                 <span>2024–25</span>
@@ -82,14 +90,25 @@
             </div>
           </div>
         </div>
+        <div class="sky-art" aria-hidden="true">
+          <svg class="flight-trail" viewBox="0 0 440 175" fill="none">
+            <path d="M0 112C70 130 186 147 218 77C250 7 155 23 177 85S350 160 447 3"/>
+          </svg>
+          <div class="flight-pose pose-hello">
+            <img src="assets/images/event-mascots/brie-hello.jpeg" alt="" width="1024" height="1024">
+            <svg viewBox="0 0 100 100">
+              <path d="M12 24 5 21M17 17l-4-8M26 14l2-6"/>
+            </svg>
+          </div>
+        </div>
       </section>
 
       <!-- Stacked Teams Sections Wrapper (Dynamically Populated by teams.js) -->
       <div class="teams-sections-wrapper" id="teams-sections-wrapper">
         <div class="teams-loading-state" id="teams-loading-state"
-          style="text-align: center; padding: 60px 20px; color: #38bdf8; font-family: 'Plus Jakarta Sans', sans-serif;">
+          style="text-align: center; padding: 60px 20px; color: var(--sky-accent); font-family: 'Plus Jakarta Sans', sans-serif;">
           <div class="loading-spinner"
-            style="display: inline-block; width: 32px; height: 32px; border: 3px solid rgba(56, 189, 248, 0.2); border-top-color: #38bdf8; border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: 16px;">
+            style="display: inline-block; width: 32px; height: 32px; border: 3px solid var(--line); border-top-color: currentColor; border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: 16px;">
           </div>
           <p style="margin: 0; font-size: 0.95rem; letter-spacing: 0.05em;">Loading team members...</p>
         </div>

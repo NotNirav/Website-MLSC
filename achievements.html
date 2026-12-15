@@ -16,7 +16,7 @@
   <link rel="icon" href="assets/images/branding/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/footer.css">
-  <link rel="stylesheet" href="css/achievements.css?v=1.0">
+  <link rel="stylesheet" href="css/achievements.css?v=sky-1.0">
 
   <!-- GSAP & ScrollTrigger for high-performance buttery scroll & animation syncing -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
@@ -25,9 +25,11 @@
   <!-- Lenis Smooth Scroll (Parity with Teams, Events, and Home) -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.css">
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <link rel="stylesheet" href="css/sky.css">
+  <link rel="stylesheet" href="css/dragon-poses.css">
 </head>
 
-<body>
+<body class="sky-page sky-achievements">
 
   <!-- Pinned Glassmorphism Navbar -->
   <header class="glass-navbar navbar-fixed" id="glass-navbar" aria-label="Main Navigation">
@@ -49,7 +51,7 @@
         <a href="index.html#hero" class="glass-nav-link">Home</a>
         <a href="events.html" class="glass-nav-link">Events</a>
         <a href="teams.html" class="glass-nav-link">Teams</a>
-        <a href="achievements.html" class="glass-nav-link active">Achievements</a>
+        <a href="achievements.html" class="glass-nav-link active" aria-current="page">Achievements</a>
         <a href="games.html" class="glass-nav-link">Games</a>
       </div>
     </nav>
@@ -61,13 +63,42 @@
     <!-- ========================================================= -->
     <!-- SECTION 1: HERO                                           -->
     <!-- ========================================================= -->
-    <section class="achievements-section hero-section" id="hero" aria-label="Hero Section">
-      <div class="event-glow" style="background: var(--ms-red, #f25022);" aria-hidden="true"></div>
-      <div class="achievements-container hero-container">
-        <h1 class="achievements-hero-title">Where Curiosity Turns Into <span
-            class="achievements-gradient-text">Achievement</span></h1>
-        <p class="achievements-hero-subtitle">Celebrating the milestones, victories, and coding spirit of the MLSC
-          community.</p>
+    <section class="sky-hero" id="hero" aria-label="Hero Section">
+      <div class="cloud cloud-high" aria-hidden="true"></div>
+      <div class="cloud cloud-low" aria-hidden="true"></div>
+      <div class="cloud cloud-far" aria-hidden="true"></div>
+      <div class="sky-copy">
+        <div class="flight-label">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 10 22 2l-7 20-4-9-9-3Zm9 3L22 2M11 13l-1 6 3-3"/>
+          </svg>
+          MLSC PCCOE
+        </div>
+        <h1 class="achievements-hero-title">Where Curiosity Turns Into <span class="title-accent">Achievement</span></h1>
+        <p class="achievements-hero-subtitle">Celebrating the milestones, victories, and coding spirit of the MLSC community.</p>
+        <a class="explore-flight" href="#our-journey">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" aria-hidden="true">
+            <circle cx="20" cy="20" r="19" />
+            <path stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M20 12v16m-6-6 6 6 6-6"/>
+          </svg>
+          Scroll to explore
+        </a>
+      </div>
+      <div class="sky-art" aria-hidden="true">
+        <svg class="flight-trail" viewBox="0 0 440 175" fill="none">
+          <path d="M0 112C70 130 186 147 218 77C250 7 155 23 177 85S350 160 447 3"/>
+        </svg>
+        <div class="flight-pose pose-cheer">
+          <img src="assets/images/event-mascots/brie-cheer.jpeg" alt="" width="1024" height="1024">
+          <svg viewBox="0 0 100 100">
+            <g class="confetti">
+              <path d="m3 22 5 6M86 13l-4 6M94 56l4 4" stroke="#1675de"/>
+              <path d="M18 3v7m78 16-5 3M11 68l5-2" stroke="#f5b000"/>
+              <path d="m40 4 3 5M15 37l4-3M94 75l-5-5" stroke="#ed5430"/>
+              <path d="m8 50-6-2M91 42l6-2M73 4l2-4" stroke="#78b500"/>
+            </g>
+          </svg>
+        </div>
       </div>
     </section>
 

@@ -1,91 +1,123 @@
-/**
- * MLSC — Achievements Section Stylesheet
- * Pure darkest black aesthetic (#000000) with zero grid lines, zero gradient canvas,
- * and buttery smooth Lenis + GSAP scroll synchronization.
- */
-
-/* ========================================================= */
-/* 0. PURE BLACK THEME & LENIS INTEGRATION                   */
-/* ========================================================= */
-html {
-  scroll-behavior: auto;
-  background-color: #000000 !important;
-  background: #000000 !important;
+/* Light surfaces for the timeline, winners and leaderboard. */
+.achievements-page {
+  --accent: var(--sky-accent);
+  --accent-orange: var(--sky-accent);
+  --accent-orange-glow: #6036af20;
+  --border-glass: var(--line);
+  --border-glass-hover: #a989dd;
+}
+.achievements-hero-subtitle { opacity: 1; }
+.journey-title, .milestone-title, .hackathon-title, .winner-team,
+.winner-members, .compact-title, .podium-name, .user-card-name,
+.podium-stat-val, .user-stat-val, .row-name, .leaderboard-search-box input {
+  color: var(--ink);
 }
 
-html.lenis,
-html.lenis body {
-  height: auto;
+/* Keep upcoming milestones readable before their markers activate. */
+.milestone-year { color: var(--text-dim); opacity: 1; }
+.milestone-desc-wrap { opacity: 1; }
+.journey-milestone-item.is-active .milestone-year {
+  color: var(--sky-accent);
+  text-shadow: none;
+}
+.journey-line-base, .milestone-stem.stem-top, .milestone-stem.stem-bottom {
+  background: #bfabe3;
+}
+.journey-line-progress, .journey-milestone-item.is-active .milestone-stem:is(.stem-top, .stem-bottom) {
+  background: var(--sky-accent);
+  box-shadow: none;
+}
+.milestone-dot { background: #fff; border-color: #a787d8; }
+.journey-milestone-item.is-active .milestone-dot {
+  border-color: #fff;
+  background: var(--sky-accent);
+  box-shadow: 0 0 0 6px #6036af25;
 }
 
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
+.hackathon-section { overflow-x: clip; }
+.hackathon-container { width: min(1120px, 100%); }
+.winner-card, .winner-nav-btn, .leaderboard-controls-wrap,
+.winner-carousel-indicators, .winner-counter-badge {
+  color: var(--ink);
+  border-color: var(--line);
+  background: #fff;
+  box-shadow: var(--panel-shadow);
+}
+.winner-card.is-active {
+  border-color: #a888ec;
+  box-shadow: 0 16px 36px #56348f29;
+}
+.winner-nav-btn:hover {
+  color: var(--sky-accent);
+  background: #f7f3ff;
+  border-color: #b191ef;
+  box-shadow: var(--panel-shadow);
+}
+.winner-card-image-wrap, .winner-card-image-wrap.is-empty {
+  background: #f4efff;
+  border-color: var(--line);
+}
+.winner-desc-pending { opacity: 1; }
+.winner-hackathon { color: var(--accent); }
+.winner-members-field, .rankings-table-header { border-color: var(--line); }
+.winner-dot { background: #b6a5d6; }
+.winner-dot:hover { background: #845ec9; }
+.winner-dot.active { background: var(--sky-accent); box-shadow: none; }
+
+.leaderboard-container { width: min(1080px, 100%); }
+.leaderboard-title {
+  color: var(--ink);
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+.leaderboard-search-box, .timeframe-toggle, .podium-pedestal-base {
+  background: #f6f2ff;
+  border-color: var(--line);
+}
+.leaderboard-search-box:focus-within { border-color: var(--sky-accent); }
+.timeframe-btn:hover { color: var(--sky-accent); }
+.timeframe-btn.active {
+  background: var(--sky-accent);
+  color: white;
+  border-color: transparent;
+  box-shadow: none;
+}
+.podium-card.rank-1, .podium-card.rank-2, .podium-card.rank-3 {
+  background: linear-gradient(var(--medal-tint), #fff 65%);
+  border-color: var(--medal-edge);
+  box-shadow: var(--panel-shadow);
+}
+.rank-1 { --medal-tint: #fff2bd; --medal-edge: #f4bf38; }
+.rank-2 { --medal-tint: #e6effa; --medal-edge: #b3c8df; }
+.rank-3 { --medal-tint: #ffe1cc; --medal-edge: #e6a272; }
+.rank-1 .podium-stat-val.pts { color: #905400; }
+.ranking-row { background: #ffffffda; }
+.ranking-row:hover, .ranking-row.is-current-user, .user-highlight-card,
+.user-highlight-card:hover, .rankings-count-badge {
+  background: var(--sky-tint);
+  border-color: #bda3ec;
+  box-shadow: var(--panel-shadow);
 }
 
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
+@media (max-width: 860px) {
+  .ranking-row { grid-template-columns: 38px 1fr auto; }
+  .ranking-row .col-solved { display: none; }
 }
-
-.lenis.lenis-stopped {
-  overflow: hidden;
+@media (max-width: 580px) {
+  .hackathon-section { padding-inline: 12px; }
+  .winner-nav-btn.prev { left: -6px; }
+  .winner-nav-btn.next { right: -6px; }
+  .leaderboard-controls-wrap { padding: 10px; gap: 12px; }
+  .timeframe-btn { padding: 8px 7px; font-size: .79rem; white-space: nowrap; }
+  .leaderboard-search-box input { min-width: 0; }
+  .leaderboard-title { font-size: clamp(1.5rem, 7.7vw, 2.6rem); }
+  .ranking-row { padding: 12px 9px; gap: 6px; grid-template-columns: 24px 1fr auto; }
+  .row-name, .col-points, .col-rank { font-size: .8rem; }
+  .row-handle { font-size: .72rem; overflow-wrap: anywhere; }
+  .col-user { gap: 6px; }
+  .rankings-count-badge { white-space: nowrap; }
+  .rankings-header-row .compact-title { font-size: 1.2rem; }
 }
-
-body {
-  background-color: #000000 !important;
-  background: #000000 !important;
-  color: #f3f4f6;
-  margin: 0;
-  padding: 0;
-  min-height: 100vh;
-  overflow-x: clip;
-}
-
-/* ========================================================= */
-/* 1. PAGE CONTAINER & SECTIONS (PURE BLACK, NO DIVIDERS)    */
-/* ========================================================= */
-.achievements-page,
-.site-content {
-  background: #000000 !important;
-  background-color: #000000 !important;
-  position: relative;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-/* Eliminate white divider lines across all achievement sections */
-.achievements-section,
-.journey-section,
-.hackathon-section,
-.leaderboard-section {
-  background: #000000 !important;
-  background-color: #000000 !important;
-  border-bottom: none !important;
-  border-top: none !important;
-}
-
-/* Completely remove any grid overlay or white line texture */
-.grid-overlay,
-#gradient-canvas {
-  display: none !important;
-}
-
-/* Journey section pure black & pinned container styling */
-.journey-section {
-  background: #000000 !important;
-  border-bottom: none !important;
-}
-
-.journey-sticky-container {
-  background: transparent !important;
-}
-
-.milestone-dot {
-  background: #000000 !important;
-}
-
-/* Ensure Site Footer is pure black and has no white border lines */
-.site-footer {
-  background: #000000 !important;
-  background-color: #000000 !important;
-  border-bottom: none !important;
+@media (max-width: 350px) {
+  .winner-nav-btn { top: 110px; }
 }
