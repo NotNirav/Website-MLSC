@@ -18,15 +18,17 @@
   <!-- Site Stylesheets -->
   <link rel="icon" href="assets/images/branding/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/games.css?v=2.0">
+  <link rel="stylesheet" href="css/games.css?v=sky-2.0">
   <link rel="stylesheet" href="css/footer.css">
 
   <!-- Lenis Smooth Scroll -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.css">
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <link rel="stylesheet" href="css/sky.css">
+  <link rel="stylesheet" href="css/dragon-poses.css">
 </head>
 
-<body>
+<body class="sky-page sky-games">
 
   <!-- ========================================================= -->
   <!-- PINNED GLASSMORPHISM NAVBAR (Matches Home & All Pages)    -->
@@ -51,7 +53,7 @@
         <a href="events.html" class="glass-nav-link">Events</a>
         <a href="teams.html" class="glass-nav-link">Teams</a>
         <a href="achievements.html" class="glass-nav-link">Achievements</a>
-        <a href="games.html" class="glass-nav-link active">Games</a>
+        <a href="games.html" class="glass-nav-link active" aria-current="page">Games</a>
       </div>
     </nav>
   </header>
@@ -62,26 +64,38 @@
   <main class="games-page" id="games-page">
 
     <!-- VIEWPORT 1: HERO & LOBBY -->
-    <section class="games-hero-viewport" id="hero-lobby" aria-label="Arcade Introduction">
-      <div class="event-glow" style="background: var(--ms-yellow, #ffb900);" aria-hidden="true"></div>
-      <h1 class="games-title">MLSC Arcade <span class="title-accent">Chamber</span></h1>
-
-      <p class="games-desc">
-        Dive into our dynamic arcade. High-precision mechanics, browser-native score tracking, and retro-inspired
-        visuals designed for endless replay.
-      </p>
-
-      <a href="#arcade-chamber" class="arcade-launch-cta" id="launch-cta">
-        <span>ENTER ARCADE BAY</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-          stroke-linecap="round" stroke-linejoin="round">
-          <line x1="12" y1="5" x2="12" y2="19"></line>
-          <polyline points="19 12 12 19 5 12"></polyline>
+    <section class="sky-hero" id="hero-lobby" aria-label="Arcade Introduction">
+      <div class="cloud cloud-high" aria-hidden="true"></div>
+      <div class="cloud cloud-low" aria-hidden="true"></div>
+      <div class="cloud cloud-far" aria-hidden="true"></div>
+      <div class="sky-copy">
+        <div class="flight-label">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 10 22 2l-7 20-4-9-9-3Zm9 3L22 2M11 13l-1 6 3-3"/>
+          </svg>
+          MLSC PCCOE
+        </div>
+        <h1 class="games-title">MLSC Arcade <span class="title-accent">Chamber</span></h1>
+        <p class="games-desc">Dive into our dynamic arcade. High-precision mechanics, browser-native score tracking, and retro-inspired visuals designed for endless replay.</p>
+        <a href="#arcade-chamber" class="arcade-launch-cta" id="launch-cta">
+          <span>ENTER ARCADE BAY</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <polyline points="19 12 12 19 5 12"></polyline>
+          </svg>
+        </a>
+      </div>
+      <div class="sky-art" aria-hidden="true">
+        <svg class="flight-trail" viewBox="0 0 440 175" fill="none">
+          <path d="M0 112C70 130 186 147 218 77C250 7 155 23 177 85S350 160 447 3"/>
         </svg>
-      </a>
-
-      <div class="games-scroll-hint">
-        <span>SCROLL DOWN TO PLAY</span>
+        <div class="flight-pose pose-dash">
+          <img src="assets/images/event-mascots/brie-dash.jpeg" alt="" width="1024" height="1024">
+          <svg viewBox="0 0 100 100">
+            <path d="M77 30h14m-8 6h21M72 71h23"/>
+          </svg>
+        </div>
       </div>
     </section>
 
@@ -123,7 +137,7 @@
 
         <!-- Embedded Game Screen -->
         <div class="cabinet-screen-wrapper">
-          <iframe id="game-frame" src="games/flappy-dragon/" title="Flappy Dragon Game" allow="autoplay; fullscreen"
+          <iframe id="game-frame" src="games/flappy-dragon/index.html" title="Flappy Dragon Game" allow="autoplay; fullscreen"
             allowfullscreen="true" webkitallowfullscreen="true" mozallowfullscreen="true">
           </iframe>
         </div>
@@ -162,12 +176,6 @@
   <script>
     (function () {
       'use strict';
-
-      // Protocol fallback for local file opening
-      if (window.location.protocol === 'file:') {
-        const frame = document.getElementById('game-frame');
-        if (frame) frame.src = 'games/flappy-dragon/index.html';
-      }
 
       // Smooth Scroll CTA (reuses global Lenis instance from js/script.js)
       const launchCta = document.getElementById('launch-cta');

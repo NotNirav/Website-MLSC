@@ -521,7 +521,7 @@
         <div class="team-card-info-top">
           <h3 class="team-card-name">${escapeHTML(member.name)}</h3>
           <div class="team-card-role-row">
-            <span class="team-card-role-badge" style="color: ${accent}; border-color: ${accent}55; background: ${accent}18;">
+            <span class="team-card-role-badge" style="border-color: ${accent}55; background: ${accent}18;">
               ${escapeHTML(member.role)}
             </span>
           </div>
@@ -1164,10 +1164,10 @@
   function showErrorState(msg) {
     if (!sectionsWrapper) return;
     sectionsWrapper.innerHTML = `
-      <div class="teams-error-state" style="text-align: center; padding: 60px 20px; color: #f87171; font-family: 'Plus Jakarta Sans', sans-serif;">
+      <div class="teams-error-state" style="text-align: center; padding: 60px 20px; color: #a42b24; font-family: 'Plus Jakarta Sans', sans-serif;">
         <div style="font-size: 2.2rem; margin-bottom: 12px;">⚠️</div>
-        <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; color: #fca5a5;">${escapeHTML(msg)}</h3>
-        <p style="font-size: 0.9rem; color: #9ca3af; margin: 0;">Please ensure you are viewing over a web server (e.g. http://localhost) or refresh the page.</p>
+        <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; color: inherit;">${escapeHTML(msg)}</h3>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">Please ensure you are viewing over a web server (e.g. http://localhost) or refresh the page.</p>
       </div>
     `;
   }

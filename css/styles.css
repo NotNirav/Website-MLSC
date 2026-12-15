@@ -2309,7 +2309,8 @@ body {
 
 .winner-tab {
   position: relative;
-  flex: 1 0 210px;
+  flex: 1 1 0;
+  min-width: 190px;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -2551,7 +2552,7 @@ body {
   }
 
   .winner-tab {
-    flex: 0 0 220px;
+    flex: 1 0 190px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
 

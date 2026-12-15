@@ -1,84 +1,208 @@
-/**
- * MLSC — Achievements Section Stylesheet
- * Pure darkest black aesthetic (#000000) with zero grid lines, zero gradient canvas,
- * and buttery smooth Lenis + GSAP scroll synchronization.
- */
-
-/* ========================================================= */
-/* 0. PURE BLACK THEME & LENIS INTEGRATION                   */
-/* ========================================================= */
-html {
-  scroll-behavior: auto;
-  background-color: #000000 !important;
-  background: #000000 !important;
+/* Light Warm-Gold Sky surfaces for Achievements timeline and Editorial Winners Showcase. */
+.achievements-page {
+  --accent: var(--sky-accent);
+  --accent-orange: var(--sky-accent);
+  --accent-orange-glow: #a87d0020;
+  --border-glass: var(--line);
+  --border-glass-hover: #d1af48;
 }
 
-html.lenis,
-html.lenis body {
-  height: auto;
+.achievements-hero-subtitle {
+  opacity: 1;
 }
 
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
+.journey-title,
+.milestone-title,
+.hackathon-title {
+  color: var(--ink);
 }
 
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
+.hackathon-subtitle {
+  color: var(--text-muted);
 }
 
-.lenis.lenis-stopped {
-  overflow: hidden;
+/* Keep upcoming milestones readable before their markers activate. */
+.milestone-year {
+  color: var(--text-dim);
+  opacity: 1;
 }
 
-body {
-  background-color: #000000 !important;
-  background: #000000 !important;
-  color: #f3f4f6;
-  margin: 0;
-  padding: 0;
-  min-height: 100vh;
-  overflow-x: clip;
+.milestone-desc-wrap {
+  opacity: 1;
 }
 
-/* ========================================================= */
-/* 1. PAGE CONTAINER & SECTIONS (PURE BLACK, NO DIVIDERS)    */
-/* ========================================================= */
-.achievements-page,
-.site-content {
-  background: #000000 !important;
-  background-color: #000000 !important;
-  position: relative;
-  width: 100%;
-  box-sizing: border-box;
+.journey-milestone-item.is-active .milestone-year {
+  color: var(--sky-accent);
+  text-shadow: none;
 }
 
-/* Eliminate white divider lines across all achievement sections */
-.achievements-section,
-.journey-section,
-.hackathon-section {
-  background: #000000 !important;
-  background-color: #000000 !important;
-  border-bottom: none !important;
-  border-top: none !important;
+.journey-line-base,
+.milestone-stem.stem-top,
+.milestone-stem.stem-bottom {
+  background: #dec979;
 }
 
-/* Journey section pure black & pinned container styling */
-.journey-section {
-  background: #000000 !important;
-  border-bottom: none !important;
-}
-
-.journey-sticky-container {
-  background: transparent !important;
+.journey-line-progress,
+.journey-milestone-item.is-active .milestone-stem:is(.stem-top, .stem-bottom) {
+  background: var(--sky-accent);
+  box-shadow: none;
 }
 
 .milestone-dot {
-  background: #000000 !important;
+  background: #fff;
+  border-color: #caaa44;
 }
 
-/* Ensure Site Footer is pure black and has no white border lines */
-.site-footer {
-  background: #000000 !important;
-  background-color: #000000 !important;
-  border-bottom: none !important;
+.journey-milestone-item.is-active .milestone-dot {
+  border-color: #fff;
+  background: var(--sky-accent);
+  box-shadow: 0 0 0 6px #a87d0025;
+}
+
+/* Editorial Winners Showcase adapted cleanly to the Warm Gold Sky theme */
+.hackathon-section {
+  overflow-x: clip;
+}
+
+.sky-achievements .winner-showcase {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  box-shadow: var(--panel-shadow);
+}
+
+.sky-achievements .winner-stage:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--sky-accent);
+}
+
+.sky-achievements .winner-media {
+  background: #fff9df;
+  border-right-color: var(--line);
+}
+
+.sky-achievements .winner-expand-icon {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(57, 44, 17, 0.16);
+  color: var(--ink);
+  box-shadow: 0 4px 12px rgba(57, 44, 17, 0.14);
+}
+
+.sky-achievements .winner-media-trigger:hover .winner-expand-icon {
+  background: #ffffff;
+}
+
+.sky-achievements .winner-heading {
+  color: var(--ink);
+}
+
+.sky-achievements .winner-story {
+  color: var(--text-muted);
+}
+
+.sky-achievements .winner-meta-row {
+  border-top-color: var(--line);
+}
+
+.sky-achievements .winner-meta-key {
+  color: var(--text-dim);
+}
+
+.sky-achievements .winner-meta-val {
+  color: var(--ink);
+}
+
+.sky-achievements .winner-rail-bar {
+  border-top-color: var(--line);
+  background: #fff9e4;
+}
+
+.sky-achievements .winner-tab {
+  border-right-color: var(--line);
+}
+
+.sky-achievements .winner-tab:hover {
+  background: #fff4cc;
+}
+
+.sky-achievements .winner-tab.is-active {
+  background: #ffffff;
+}
+
+.sky-achievements .winner-tab-thumb {
+  opacity: 0.78;
+  box-shadow: 0 2px 8px rgba(57, 44, 17, 0.12);
+}
+
+.sky-achievements .winner-tab.is-active .winner-tab-thumb,
+.sky-achievements .winner-tab:hover .winner-tab-thumb {
+  opacity: 1;
+}
+
+.sky-achievements .winner-tab-title {
+  color: var(--text-muted);
+}
+
+.sky-achievements .winner-tab.is-active .winner-tab-title {
+  color: var(--ink);
+}
+
+.sky-achievements .winner-tab-sub {
+  color: var(--text-dim);
+}
+
+.sky-achievements .winner-counter {
+  color: var(--text-muted);
+}
+
+.sky-achievements .winner-arrow-btn {
+  background: #ffffff;
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.sky-achievements .winner-arrow-btn:hover {
+  background: var(--sky-tint);
+  border-color: #d3b456;
+  color: var(--sky-accent);
+}
+
+.sky-achievements .winner-lightbox::backdrop {
+  background: rgba(25, 19, 8, 0.78);
+}
+
+.sky-achievements .winner-lightbox-shell {
+  background: #ffffff;
+  border-color: var(--line);
+  box-shadow: 0 24px 60px rgba(34, 24, 6, 0.35);
+}
+
+.sky-achievements .winner-lightbox-close {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.sky-achievements .winner-lightbox-close:hover {
+  background: var(--sky-tint);
+}
+
+.sky-achievements .winner-lightbox-caption {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .sky-achievements .winner-media {
+    border-right: none;
+    border-bottom-color: var(--line);
+  }
+
+  .sky-achievements .winner-tab {
+    border-bottom-color: var(--line);
+  }
+}
+
+@media (max-width: 580px) {
+  .hackathon-section {
+    padding-inline: 14px;
+  }
 }

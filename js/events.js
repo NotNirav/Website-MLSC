@@ -1,4 +1,4 @@
-// MLSC PCCOE — shared interactivity for the events roadmap and event detail pages.
+// MLSC PCCOE — shared interactivity for event detail pages.
 (function () {
   'use strict';
 
@@ -35,102 +35,7 @@
     document.querySelectorAll("[data-typewriter]").forEach(typewriter);
   }
 
-  // ===== Interactive Events Roadmap: GSAP ScrollTrigger + SVG Path Flight =====
-
-  function initRoadmap() {
-    const container = document.querySelector("#roadmap-track-container");
-    const path = document.querySelector("#roadmapActivePath");
-    const mascot = document.querySelector("#guide-mascot");
-    const mascotInner = mascot ? mascot.querySelector(".mascot-flight-inner") : null;
-    const stations = document.querySelectorAll(".roadmap-station");
-
-    if (!container || !path || !mascot) return;
-
-    const totalLength = typeof path.getTotalLength === "function" ? path.getTotalLength() : 0;
-    if (totalLength === 0) return;
-
-    function updateRoadmap(progress) {
-      const clampedProgress = Math.max(0, Math.min(1, progress));
-      const len = clampedProgress * totalLength;
-      const pt = path.getPointAtLength(len);
-
-      // Calculate tangent angle for natural banking tilt into curves
-      const aheadLen = Math.min(totalLength, len + 4);
-      const behindLen = Math.max(0, len - 4);
-      const ptAhead = path.getPointAtLength(aheadLen);
-      const ptBehind = path.getPointAtLength(behindLen);
-      const dx = ptAhead.x - ptBehind.x;
-      const bank = Math.max(-14, Math.min(14, dx * 0.3));
-
-      // Convert SVG viewBox (1000 x 1600) to percentage
-      const pctX = (pt.x / 1000) * 100;
-      const pctY = (pt.y / 1600) * 100;
-
-      mascot.style.left = `${pctX.toFixed(2)}%`;
-      mascot.style.top = `${pctY.toFixed(2)}%`;
-
-      if (mascotInner) {
-        mascotInner.style.transform = `rotate(${bank.toFixed(1)}deg)`;
-      }
-
-      // Activate stations as dragon arrives at them
-      const stationCount = stations.length;
-      stations.forEach((station, idx) => {
-        if (idx === 0) {
-          station.classList.add("is-active");
-          return;
-        }
-        const stationProgress = stationCount > 1 ? idx / (stationCount - 1) : 0;
-        const activateThreshold = stationProgress - 0.027;
-        const deactivateThreshold = activateThreshold - 0.012;
-
-        if (clampedProgress >= activateThreshold) {
-          station.classList.add("is-active");
-        } else if (clampedProgress < deactivateThreshold) {
-          station.classList.remove("is-active");
-        }
-      });
-    }
-
-    updateRoadmap(0);
-
-    if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
-      gsap.registerPlugin(ScrollTrigger);
-
-      const tracker = { progress: 0 };
-      gsap.to(tracker, {
-        progress: 1,
-        ease: "none",
-        scrollTrigger: {
-          trigger: container,
-          start: "top 72%",
-          end: "bottom 68%",
-          scrub: 0.35,
-          onUpdate: (self) => {
-            updateRoadmap(self.progress);
-          },
-        },
-      });
-
-      window.addEventListener("load", () => {
-        ScrollTrigger.refresh();
-      });
-    } else {
-      const onScrollFallback = () => {
-        const rect = container.getBoundingClientRect();
-        const vh = window.innerHeight;
-        const start = rect.top - vh * 0.72;
-        const totalSpan = rect.height * 0.96;
-        const p = Math.max(0, Math.min(1, -start / totalSpan));
-        updateRoadmap(p);
-      };
-      window.addEventListener("scroll", onScrollFallback, { passive: true });
-      onScrollFallback();
-    }
-  }
-
-  // ===== True Infinite Scroll Velocity Marquee for all Event Pages =====
-
+  // ===== True Infinite Scroll Velocity Marquee for Event Detail Pages =====
   function initBelts() {
     document.querySelectorAll("[data-belt]").forEach((belt) => {
       const track = belt.querySelector(".belt-track, .belt-track-reverse");
@@ -160,7 +65,6 @@
   }
 
   // ===== Staggered rise-in animation for gallery photos =====
-
   function initRiseDelays() {
     document.querySelectorAll("[data-rise-index]").forEach((el) => {
       const i = Number(el.getAttribute("data-rise-index"));
@@ -169,7 +73,6 @@
   }
 
   // ===== Mount shared footer on event pages =====
-
   function initEventFooter() {
     if (typeof window.initSharedFooter === "function") {
       window.initSharedFooter();
@@ -188,8 +91,6 @@
     initTypewriters();
     initBelts();
     initRiseDelays();
-    initRoadmap();
     initEventFooter();
   });
 })();
-
