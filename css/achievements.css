@@ -55,8 +55,7 @@ body {
 /* Eliminate white divider lines across all achievement sections */
 .achievements-section,
 .journey-section,
-.hackathon-section,
-.leaderboard-section {
+.hackathon-section {
   background: #000000 !important;
   background-color: #000000 !important;
   border-bottom: none !important;
