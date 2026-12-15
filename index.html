@@ -7,6 +7,11 @@
   <title>MLSC — Microsoft Learn Student Chapter PCCOE</title>
   <meta name="description"
     content="Microsoft Learn Student Chapter PCCOE — empowering student developers through community, technology, hackathons, and real-world projects.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap">
   <link rel="icon" href="assets/images/branding/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/footer.css">
@@ -122,7 +127,7 @@
         <section class="screen-section hero-section" id="hero" aria-label="Hero Section">
           <h1 class="hero-raw-title"><span class="letter-m">M</span><span class="letter-l">L</span><span
               class="letter-s">S</span><span class="letter-c">C</span></h1>
-          <img src="assets/videos/mascot/praxis%20coming%20soon%20w.webp" alt="Praxis Mascot" class="hero-mascot-webp hero-mascot-delayed" />
+          <img data-src="assets/videos/mascot/praxis%20coming%20soon%20w.webp" alt="Praxis Mascot" class="hero-mascot-webp hero-mascot-delayed" />
         </section>
 
         <!-- ========================================================= -->
@@ -134,9 +139,7 @@
               <h2 class="about-title">About Us</h2>
             </div>
             <div class="about-glass-box" id="about-glass-box">
-              <!-- FluidGlass 3D React Component Mount Point -->
-              <div id="fluid-glass-root"></div>
-              <div class="about-text about-content-fallback">
+              <div class="about-text">
                 <p class="about-p1">
                   Microsoft Learn Student Chapter PCCOE is a student driven tech community where curiosity meets
                   creativity and ideas turn into real-world experiences.
@@ -179,7 +182,7 @@
               <!-- Card 1: SIH Winner -->
               <div class="proud-card glass-card proud-gold">
                 <div class="proud-image-frame">
-                  <img src="assets/images/achievements/sih_winner.png" alt="Smart India Hackathon Winners" class="proud-card-img" loading="lazy">
+                  <img src="assets/images/achievements/sih_winner.webp" alt="Smart India Hackathon Winners" class="proud-card-img" loading="lazy">
                 </div>
                 <div class="proud-card-body">
                   <span class="proud-accolade">🥇 1st Prize · National Champion</span>
@@ -191,7 +194,7 @@
               <!-- Card 2: BMC Hackathon -->
               <div class="proud-card glass-card proud-blue">
                 <div class="proud-image-frame">
-                  <img src="assets/images/achievements/bmc_winner.png" alt="BMC Software India Hackathon Winner" class="proud-card-img" loading="lazy">
+                  <img src="assets/images/achievements/bmc_winner.webp" alt="BMC Software India Hackathon Winner" class="proud-card-img" loading="lazy">
                 </div>
                 <div class="proud-card-body">
                   <span class="proud-accolade">🥈 2nd Place · Corporate Hackathon</span>
@@ -203,7 +206,7 @@
               <!-- Card 3: ICPC Regionals -->
               <div class="proud-card glass-card proud-green">
                 <div class="proud-image-frame">
-                  <img src="assets/images/achievements/icpc_regionals.png" alt="ICPC Regionals Finalist" class="proud-card-img" loading="lazy">
+                  <img src="assets/images/achievements/icpc_regionals.webp" alt="ICPC Regionals Finalist" class="proud-card-img" loading="lazy">
                 </div>
                 <div class="proud-card-body">
                   <span class="proud-accolade">🏆 Regional Finalist · Top Coders</span>
@@ -246,7 +249,7 @@
               <a href="events/tech-room.html" class="program-card glass-card program-green">
                 <div class="program-card-top">
                   <div class="program-icon-wrap">
-                    <img src="assets/images/event-mascots/Brie-Techroom.png" alt="TechRoom Mascot" class="program-mascot-img" loading="lazy">
+                    <img src="assets/images/event-mascots/Brie-Techroom.webp" alt="TechRoom Mascot" class="program-mascot-img" loading="lazy">
                   </div>
                 </div>
                 <div class="program-card-content">
@@ -262,7 +265,7 @@
               <a href="events/praxis.html" class="program-card glass-card program-yellow">
                 <div class="program-card-top">
                   <div class="program-icon-wrap">
-                    <img src="assets/images/event-mascots/Brie-Praxis.png" alt="Praxis Mascot" class="program-mascot-img" loading="lazy">
+                    <img src="assets/images/event-mascots/Brie-Praxis.webp" alt="Praxis Mascot" class="program-mascot-img" loading="lazy">
                   </div>
                 </div>
                 <div class="program-card-content">
@@ -278,7 +281,7 @@
               <a href="events/code-sprint.html" class="program-card glass-card program-red">
                 <div class="program-card-top">
                   <div class="program-icon-wrap">
-                    <img src="assets/images/event-mascots/Brie-Codesprint.png" alt="CodeSprint Mascot" class="program-mascot-img" loading="lazy">
+                    <img src="assets/images/event-mascots/Brie-Codesprint.webp" alt="CodeSprint Mascot" class="program-mascot-img" loading="lazy">
                   </div>
                 </div>
                 <div class="program-card-content">
@@ -294,7 +297,7 @@
               <a href="events/bluebit-hackathon.html" class="program-card glass-card program-blue">
                 <div class="program-card-top">
                   <div class="program-icon-wrap">
-                    <img src="assets/images/event-mascots/Brie-Bluebit.png" alt="BlueBit Mascot" class="program-mascot-img" loading="lazy">
+                    <img src="assets/images/event-mascots/Brie-Bluebit.webp" alt="BlueBit Mascot" class="program-mascot-img" loading="lazy">
                   </div>
                 </div>
                 <div class="program-card-content">
@@ -470,7 +473,6 @@
 
 
   <script src="js/footer.js"></script>
-  <script src="js/fluid-glass-bundle.js"></script>
   <script src="js/script.js"></script>
   <script src="js/loading-animation.js"></script>
   <script>

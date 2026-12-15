@@ -156,171 +156,152 @@
 
   </main>
 
-  <!-- Interactive Controls & Smooth Scroll Script -->
-  <script>
-    // Protocol fallback for local file opening
-    if (window.location.protocol === 'file:') {
-      const frame = document.getElementById('game-frame');
-      if (frame) frame.src = 'games/flappy-dragon/index.html';
-    }
-
-    // Initialize Lenis Smooth Scroll
-    let lenisInstance = null;
-    if (typeof Lenis !== 'undefined') {
-      try {
-        lenisInstance = new Lenis({
-          duration: 1.2,
-          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-          orientation: 'vertical',
-          smoothWheel: true,
-          wheelMultiplier: 1,
-          touchMultiplier: 2
-        });
-
-        function raf(time) {
-          lenisInstance.raf(time);
-          requestAnimationFrame(raf);
-        }
-        requestAnimationFrame(raf);
-      } catch (err) {
-        console.warn('Lenis init error:', err);
-      }
-    }
-
-    // Smooth Scroll CTA
-    const launchCta = document.getElementById('launch-cta');
-    if (launchCta) {
-      launchCta.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.getElementById('arcade-chamber');
-        if (target) {
-          if (lenisInstance) {
-            lenisInstance.scrollTo(target, { offset: -20, duration: 1.2 });
-          } else {
-            target.scrollIntoView({ behavior: 'smooth' });
-          }
-        }
-      });
-    }
-
-    // Reset / Reload Game Frame
-    const reloadBtn = document.getElementById('btn-reload-frame');
-    const gameFrame = document.getElementById('game-frame');
-    if (reloadBtn && gameFrame) {
-      reloadBtn.addEventListener('click', function () {
-        const currentSrc = gameFrame.src;
-        gameFrame.src = '';
-        setTimeout(() => {
-          gameFrame.src = currentSrc;
-        }, 100);
-      });
-    }
-
-    // Toggle Fullscreen on Arcade Cabinet (Native API + CSS Fullscreen Fallback)
-    const fullscreenBtn = document.getElementById('btn-toggle-fullscreen');
-    const cabinet = document.getElementById('arcade-cabinet');
-    const gameFrameEl = document.getElementById('game-frame');
-
-    function getFullscreenElement() {
-      return document.fullscreenElement ||
-        document.webkitFullscreenElement ||
-        document.mozFullScreenElement ||
-        document.msFullscreenElement ||
-        null;
-    }
-
-    function isCabinetFullscreen() {
-      return !!(getFullscreenElement() || (cabinet && cabinet.classList.contains('is-fullscreen')));
-    }
-
-    function updateFullscreenUI() {
-      if (!fullscreenBtn) return;
-      const isFs = isCabinetFullscreen();
-      const textSpan = fullscreenBtn.querySelector('.fs-text') || fullscreenBtn.querySelector('span');
-      const expandIcon = fullscreenBtn.querySelector('.icon-expand');
-      const compressIcon = fullscreenBtn.querySelector('.icon-compress');
-
-      if (isFs) {
-        if (textSpan) textSpan.textContent = 'EXIT FULLSCREEN';
-        if (expandIcon) expandIcon.style.display = 'none';
-        if (compressIcon) compressIcon.style.display = 'inline-block';
-        fullscreenBtn.classList.add('active');
-        if (cabinet) cabinet.classList.add('is-fullscreen');
-        document.body.classList.add('cabinet-fullscreen');
-      } else {
-        if (textSpan) textSpan.textContent = 'FULLSCREEN';
-        if (expandIcon) expandIcon.style.display = 'inline-block';
-        if (compressIcon) compressIcon.style.display = 'none';
-        fullscreenBtn.classList.remove('active');
-        if (cabinet) cabinet.classList.remove('is-fullscreen');
-        document.body.classList.remove('cabinet-fullscreen');
-      }
-
-      // Trigger resize on iframe window so canvas updates immediately
-      if (gameFrameEl && gameFrameEl.contentWindow) {
-        try {
-          gameFrameEl.contentWindow.dispatchEvent(new Event('resize'));
-        } catch (e) { }
-      }
-    }
-
-    if (fullscreenBtn && cabinet) {
-      fullscreenBtn.addEventListener('click', function () {
-        if (!isCabinetFullscreen()) {
-          const req = cabinet.requestFullscreen ||
-            cabinet.webkitRequestFullscreen ||
-            cabinet.mozRequestFullScreen ||
-            cabinet.msRequestFullscreen;
-
-          if (req) {
-            req.call(cabinet).then(() => {
-              cabinet.classList.add('is-fullscreen');
-              updateFullscreenUI();
-            }).catch(err => {
-              console.warn('Native fullscreen rejected, applying CSS fallback:', err);
-              cabinet.classList.add('is-fullscreen');
-              updateFullscreenUI();
-            });
-          } else {
-            cabinet.classList.add('is-fullscreen');
-            updateFullscreenUI();
-          }
-        } else {
-          cabinet.classList.remove('is-fullscreen');
-          const exit = document.exitFullscreen ||
-            document.webkitExitFullscreen ||
-            document.mozCancelFullScreen ||
-            document.msExitFullscreen;
-
-          if (getFullscreenElement() && exit) {
-            exit.call(document).then(() => {
-              updateFullscreenUI();
-            }).catch(() => {
-              updateFullscreenUI();
-            });
-          } else {
-            updateFullscreenUI();
-          }
-        }
-      });
-
-      ['fullscreenchange', 'webkitfullscreenchange', 'mozfullscreenchange', 'MSFullscreenChange'].forEach(evt => {
-        document.addEventListener(evt, updateFullscreenUI);
-      });
-
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && isCabinetFullscreen()) {
-          if (getFullscreenElement() && document.exitFullscreen) {
-            document.exitFullscreen().catch(() => { });
-          }
-          cabinet.classList.remove('is-fullscreen');
-          updateFullscreenUI();
-        }
-      });
-    }
-  </script>
   <script src="js/script.js"></script>
   <script src="js/footer.js"></script>
+  <!-- Interactive Controls -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Protocol fallback for local file opening
+      if (window.location.protocol === 'file:') {
+        const frame = document.getElementById('game-frame');
+        if (frame) frame.src = 'games/flappy-dragon/index.html';
+      }
+
+      // Smooth Scroll CTA (reuses global Lenis instance from js/script.js)
+      const launchCta = document.getElementById('launch-cta');
+      if (launchCta) {
+        launchCta.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.getElementById('arcade-chamber');
+          if (target) {
+            if (window.lenis) {
+              window.lenis.scrollTo(target, { offset: -20, duration: 1.2 });
+            } else {
+              target.scrollIntoView({ behavior: 'smooth' });
+            }
+          }
+        });
+      }
+
+      // Reset / Reload Game Frame
+      const reloadBtn = document.getElementById('btn-reload-frame');
+      const gameFrame = document.getElementById('game-frame');
+      if (reloadBtn && gameFrame) {
+        reloadBtn.addEventListener('click', function () {
+          const currentSrc = gameFrame.src;
+          gameFrame.src = '';
+          setTimeout(() => {
+            gameFrame.src = currentSrc;
+          }, 100);
+        });
+      }
+
+      // Toggle Fullscreen on Arcade Cabinet (Native API + CSS Fullscreen Fallback)
+      const fullscreenBtn = document.getElementById('btn-toggle-fullscreen');
+      const cabinet = document.getElementById('arcade-cabinet');
+      const gameFrameEl = document.getElementById('game-frame');
+
+      function getFullscreenElement() {
+        return document.fullscreenElement ||
+          document.webkitFullscreenElement ||
+          document.mozFullScreenElement ||
+          document.msFullscreenElement ||
+          null;
+      }
+
+      function isCabinetFullscreen() {
+        return !!(getFullscreenElement() || (cabinet && cabinet.classList.contains('is-fullscreen')));
+      }
+
+      function updateFullscreenUI() {
+        if (!fullscreenBtn) return;
+        const isFs = isCabinetFullscreen();
+        const textSpan = fullscreenBtn.querySelector('.fs-text') || fullscreenBtn.querySelector('span');
+        const expandIcon = fullscreenBtn.querySelector('.icon-expand');
+        const compressIcon = fullscreenBtn.querySelector('.icon-compress');
+
+        if (isFs) {
+          if (textSpan) textSpan.textContent = 'EXIT FULLSCREEN';
+          if (expandIcon) expandIcon.style.display = 'none';
+          if (compressIcon) compressIcon.style.display = 'inline-block';
+          fullscreenBtn.classList.add('active');
+          if (cabinet) cabinet.classList.add('is-fullscreen');
+          document.body.classList.add('cabinet-fullscreen');
+        } else {
+          if (textSpan) textSpan.textContent = 'FULLSCREEN';
+          if (expandIcon) expandIcon.style.display = 'inline-block';
+          if (compressIcon) compressIcon.style.display = 'none';
+          fullscreenBtn.classList.remove('active');
+          if (cabinet) cabinet.classList.remove('is-fullscreen');
+          document.body.classList.remove('cabinet-fullscreen');
+        }
+
+        // Trigger resize on iframe window so canvas updates immediately
+        if (gameFrameEl && gameFrameEl.contentWindow) {
+          try {
+            gameFrameEl.contentWindow.dispatchEvent(new Event('resize'));
+          } catch (e) { }
+        }
+      }
+
+      if (fullscreenBtn && cabinet) {
+        fullscreenBtn.addEventListener('click', function () {
+          if (!isCabinetFullscreen()) {
+            const req = cabinet.requestFullscreen ||
+              cabinet.webkitRequestFullscreen ||
+              cabinet.mozRequestFullScreen ||
+              cabinet.msRequestFullscreen;
+
+            if (req) {
+              req.call(cabinet).then(() => {
+                cabinet.classList.add('is-fullscreen');
+                updateFullscreenUI();
+              }).catch(err => {
+                console.warn('Native fullscreen rejected, applying CSS fallback:', err);
+                cabinet.classList.add('is-fullscreen');
+                updateFullscreenUI();
+              });
+            } else {
+              cabinet.classList.add('is-fullscreen');
+              updateFullscreenUI();
+            }
+          } else {
+            cabinet.classList.remove('is-fullscreen');
+            const exit = document.exitFullscreen ||
+              document.webkitExitFullscreen ||
+              document.mozCancelFullScreen ||
+              document.msExitFullscreen;
+
+            if (getFullscreenElement() && exit) {
+              exit.call(document).then(() => {
+                updateFullscreenUI();
+              }).catch(() => {
+                updateFullscreenUI();
+              });
+            } else {
+              updateFullscreenUI();
+            }
+          }
+        });
+
+        ['fullscreenchange', 'webkitfullscreenchange', 'mozfullscreenchange', 'MSFullscreenChange'].forEach(evt => {
+          document.addEventListener(evt, updateFullscreenUI);
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && isCabinetFullscreen()) {
+            if (getFullscreenElement() && document.exitFullscreen) {
+              document.exitFullscreen().catch(() => { });
+            }
+            cabinet.classList.remove('is-fullscreen');
+            updateFullscreenUI();
+          }
+        });
+      }
+    })();
+  </script>
 </body>
 
 </html>

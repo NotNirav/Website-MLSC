@@ -63,12 +63,6 @@ body {
   border-top: none !important;
 }
 
-/* Completely remove any grid overlay or white line texture */
-.grid-overlay,
-#gradient-canvas {
-  display: none !important;
-}
-
 /* Journey section pure black & pinned container styling */
 .journey-section {
   background: #000000 !important;

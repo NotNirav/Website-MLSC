@@ -1,60 +1,33 @@
 /**
- * MLSC Website & Gradient Canvas Script
- * Manages the background canvas render across the full scrollable page
- * and card spotlight interactions.
+ * MLSC Website Core Script
+ * Manages smooth scrolling (Lenis + GSAP ScrollTrigger), navbar & Brie mascot,
+ * scroll-stack cards, journey timeline, achievements carousel, and leaderboard.
  */
 
 (function () {
   'use strict';
 
-  const COLOR_START = '#000000';
-  const COLOR_END = '#000000';
-  const MIN_CANVAS_HEIGHT = 2500;
-
-  const canvas = document.getElementById('gradient-canvas');
-  const canvasContainer = document.getElementById('canvas-container');
-  const ctx = canvas ? canvas.getContext('2d') : null;
-
-  // Render high-DPI gradient on canvas
-  function renderCanvas() {
-    if (!canvas || !canvasContainer || !ctx) return;
-
-    const dpr = window.devicePixelRatio || 1;
-    const width = canvasContainer.clientWidth;
-    const containerHeight = Math.max(MIN_CANVAS_HEIGHT, canvasContainer.scrollHeight || canvasContainer.clientHeight || MIN_CANVAS_HEIGHT);
-
-    // Set display style dimensions
-    canvas.style.width = width + 'px';
-    canvas.style.height = containerHeight + 'px';
-
-    // Set internal resolution scaled by devicePixelRatio
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(containerHeight * dpr);
-
-    ctx.save();
-    ctx.scale(dpr, dpr);
-
-    // Top to bottom dark gradient: #0c0c0c -> #171717
-    const gradient = ctx.createLinearGradient(0, 0, 0, containerHeight);
-    gradient.addColorStop(0, COLOR_START);
-    gradient.addColorStop(1, COLOR_END);
-
-    ctx.fillStyle = gradient;
-    ctx.fillRect(0, 0, width, containerHeight);
-    ctx.restore();
+  function escapeHTML(str) {
+    if (!str) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
   }
 
   // Interactive Glass Card Spotlight Effect
-  const glassCards = document.querySelectorAll('.glass-card, .explore-card');
-  glassCards.forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      card.style.setProperty('--mouse-x', `${x}px`);
-      card.style.setProperty('--mouse-y', `${y}px`);
+  function attachGlassSpotlight(cards) {
+    cards.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+      });
     });
-  });
+  }
+  attachGlassSpotlight(document.querySelectorAll('.glass-card'));
 
   // =========================================================
   // Glassmorphism Navbar Visibility (2nd Viewport & Onwards)
@@ -473,18 +446,18 @@
   // LEADERBOARD PAGE FUNCTIONALITY & DATA
   // =========================================================
   const LEADERBOARD_DATA = [
-    { rank: 1, name: "Ved Jadhav", handle: "ved_j", points: 4850, solved: 412, image: "assets/images/members/Ved_Jadhav.png", isCurrentUser: false },
-    { rank: 2, name: "Sharvil Patil", handle: "sharvil_p", points: 4520, solved: 385, image: "assets/images/members/Sharvil_Patil.jpg", isCurrentUser: false },
-    { rank: 3, name: "Isha Thakur", handle: "isha_t", points: 4210, solved: 360, image: "assets/images/members/old_2025_isha_thakur.jpg", isCurrentUser: false },
-    { rank: 4, name: "Chinmay Ahire", handle: "chinmay_a", points: 3980, solved: 338, image: "assets/images/members/Chinmay_Ahire.png", isCurrentUser: true },
-    { rank: 5, name: "Nirav Neve", handle: "nirav_n", points: 3750, solved: 315, image: "assets/images/members/Nirav_Neve.png", isCurrentUser: false },
-    { rank: 6, name: "Khushi Kolhe", handle: "khushi_k", points: 3510, solved: 298, image: "assets/images/members/Khushi Kolhe.jpg", isCurrentUser: false },
-    { rank: 7, name: "Sanika Shinde", handle: "sanika_s", points: 3290, solved: 280, image: "assets/images/members/Sanika Shinde.png", isCurrentUser: false },
-    { rank: 8, name: "Badal Dadwani", handle: "badal_d", points: 3050, solved: 262, image: "assets/images/members/Badal Dadwani.png", isCurrentUser: false },
-    { rank: 9, name: "Aryan Patil", handle: "aryan_p", points: 2890, solved: 245, image: "assets/images/members/Aryan Patel.png", isCurrentUser: false },
-    { rank: 10, name: "Parth Popli", handle: "parth_p", points: 2720, solved: 230, image: "assets/images/members/Parth_Popli.png", isCurrentUser: false },
-    { rank: 11, name: "Prem Thakur", handle: "prem_t", points: 2550, solved: 215, image: "assets/images/members/prem thakur.jpg", isCurrentUser: false },
-    { rank: 12, name: "Anjali Borse", handle: "anjali_b", points: 2410, solved: 202, image: "assets/images/members/Anjali Borse.png", isCurrentUser: false }
+    { rank: 1, name: "Ved Jadhav", handle: "ved_j", points: 4850, solved: 412, image: "assets/images/members/Ved_Jadhav.webp", isCurrentUser: false },
+    { rank: 2, name: "Sharvil Patil", handle: "sharvil_p", points: 4520, solved: 385, image: "assets/images/members/Sharvil_Patil.webp", isCurrentUser: false },
+    { rank: 3, name: "Isha Thakur", handle: "isha_t", points: 4210, solved: 360, image: "assets/images/members/old_2025_isha_thakur.webp", isCurrentUser: false },
+    { rank: 4, name: "Chinmay Ahire", handle: "chinmay_a", points: 3980, solved: 338, image: "assets/images/members/Chinmay_Ahire.webp", isCurrentUser: true },
+    { rank: 5, name: "Nirav Neve", handle: "nirav_n", points: 3750, solved: 315, image: "assets/images/members/Nirav_Neve.webp", isCurrentUser: false },
+    { rank: 6, name: "Khushi Kolhe", handle: "khushi_k", points: 3510, solved: 298, image: "assets/images/members/Khushi_Kolhe.webp", isCurrentUser: false },
+    { rank: 7, name: "Sanika Shinde", handle: "sanika_s", points: 3290, solved: 280, image: "assets/images/members/Sanika_Shinde.webp", isCurrentUser: false },
+    { rank: 8, name: "Badal Dadwani", handle: "badal_d", points: 3050, solved: 262, image: "assets/images/members/Badal_Dadwani.webp", isCurrentUser: false },
+    { rank: 9, name: "Aryan Patil", handle: "aryan_p", points: 2890, solved: 245, image: "assets/images/members/Aryan_Patel.webp", isCurrentUser: false },
+    { rank: 10, name: "Parth Popli", handle: "parth_p", points: 2720, solved: 230, image: "assets/images/members/Parth_Popli.webp", isCurrentUser: false },
+    { rank: 11, name: "Prem Thakur", handle: "prem_t", points: 2550, solved: 215, image: "assets/images/members/prem_thakur.webp", isCurrentUser: false },
+    { rank: 12, name: "Anjali Borse", handle: "anjali_b", points: 2410, solved: 202, image: "assets/images/members/Anjali_Borse.webp", isCurrentUser: false }
   ];
 
   function getAvatarUrl(user) {
@@ -638,10 +611,10 @@
         <div class="ranking-row ${currentUserClass} glass-card">
           <div class="col-rank">${formattedRank}</div>
           <div class="col-user">
-            <img src="${getAvatarUrl(item)}" alt="${item.name}" class="row-avatar" onerror="this.onerror=null; this.src='assets/images/branding/favicon.svg';">
+            <img src="${escapeHTML(getAvatarUrl(item))}" alt="${escapeHTML(item.name)}" class="row-avatar" loading="lazy" onerror="this.onerror=null; this.src='assets/images/branding/favicon.svg';">
             <div class="row-user-details">
-              <span class="row-name">${item.name} ${youBadge}</span>
-              <span class="row-handle">@${item.handle}</span>
+              <span class="row-name">${escapeHTML(item.name)} ${youBadge}</span>
+              <span class="row-handle">@${escapeHTML(item.handle)}</span>
             </div>
           </div>
           <div class="col-solved">${item.solved} solved</div>
@@ -651,16 +624,7 @@
     }).join('');
 
     // Re-attach glass spotlight mousemove events for newly rendered rows
-    const newGlassCards = listContainer.querySelectorAll('.glass-card');
-    newGlassCards.forEach(card => {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        card.style.setProperty('--mouse-x', `${x}px`);
-        card.style.setProperty('--mouse-y', `${y}px`);
-      });
-    });
+    attachGlassSpotlight(listContainer.querySelectorAll('.glass-card'));
   }
 
   function initLeaderboard() {
@@ -1009,7 +973,6 @@
   }
 
   function onResizeHandler() {
-    renderCanvas();
     measureHero();
     if (globalLenis) {
       globalLenis.resize();
@@ -1040,10 +1003,8 @@
     if (!navContainer || !navLinksContainer) return;
 
     let mascot = navContainer.querySelector('.brie-nav-mascot');
-    let isNewMascot = false;
 
     if (!mascot) {
-      isNewMascot = true;
       mascot = document.createElement('div');
       mascot.className = 'brie-nav-mascot';
       mascot.setAttribute('aria-hidden', 'true');
@@ -1145,7 +1106,8 @@
 
     let baseSrc = heroMascot.getAttribute('data-src');
     if (!baseSrc) {
-      baseSrc = heroMascot.getAttribute('src').split('?')[0];
+      baseSrc = (heroMascot.getAttribute('src') || '').split('?')[0];
+      if (!baseSrc) return;
       heroMascot.setAttribute('data-src', baseSrc);
     }
 
@@ -1155,25 +1117,22 @@
     heroMascot.classList.add('hero-mascot-delayed');
     heroMascot.style.visibility = 'hidden';
     heroMascot.style.opacity = '0';
-    heroMascot.setAttribute('src', '');
 
-    // 2. Wait exactly 1 second (1000ms) after Home page entry
+    // 2. Wait 1 second after Home page entry, then load and play once (browser-cacheable)
     setTimeout(() => {
-      // 3. Attach cache-busting timestamp URL to play WebP animation from frame 1
-      const freshSrc = baseSrc + '?t=' + Date.now();
-      heroMascot.setAttribute('src', freshSrc);
+      heroMascot.setAttribute('src', baseSrc);
 
-      // 4. Make mascot visible
+      // 3. Make mascot visible
       heroMascot.classList.remove('hero-mascot-delayed');
       heroMascot.style.visibility = 'visible';
       heroMascot.style.opacity = '1';
 
-      // 5. After exactly 10 seconds (single WebP loop duration), hide mascot immediately
+      // 4. After 10 seconds (single WebP loop duration), hide mascot cleanly
       setTimeout(() => {
         heroMascot.classList.add('hero-mascot-delayed');
         heroMascot.style.visibility = 'hidden';
         heroMascot.style.opacity = '0';
-        heroMascot.setAttribute('src', '');
+        heroMascot.removeAttribute('src');
       }, WEBP_SINGLE_PLAY_DURATION);
     }, 1000);
   }
@@ -1184,7 +1143,6 @@
     isAppInitialized = true;
 
     measureHero();
-    renderCanvas();
     const lenis = initGlobalLenis();
     scrollStackInstance = initScrollStack();
     initScrollAnimations();
