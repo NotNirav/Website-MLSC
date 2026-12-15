@@ -187,524 +187,159 @@
         <!-- Section Header -->
         <div class="hackathon-header">
           <h2 class="hackathon-title">Hackathon Winners</h2>
-          <p class="hackathon-subtitle">Celebrating the dedication, teamwork, and innovation of MLSC members
-            competing across hackathons.</p>
+          <p class="hackathon-subtitle">Celebrating the dedication, teamwork, and innovation of MLSC members competing across national and regional arenas.</p>
         </div>
 
-        <!-- Single-Row Coverflow Carousel Stage (Matches Teams Page Scroll Animation) -->
-        <div class="winner-carousel-stage" id="winner-carousel-stage">
-          <!-- Previous Button -->
-          <button class="winner-nav-btn prev" id="winner-prev-btn" aria-label="Previous achievement">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="15 18 9 12 15 6"></polyline>
-            </svg>
-          </button>
-          <!-- Next Button -->
-          <button class="winner-nav-btn next" id="winner-next-btn" aria-label="Next achievement">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
-          </button>
+        <!-- Editorial Winners Showcase (add new winners by adding one .winner-slide article) -->
+        <div class="winner-showcase" id="winner-showcase">
+          <div class="winner-stage" id="winner-stage" tabindex="0" aria-roledescription="carousel"
+            aria-label="Hackathon winners showcase">
+            <div class="winner-slides" id="winner-slides">
 
-          <!-- Single Row Track -->
-          <div class="winner-cards-track" id="winner-cards-track" role="region" aria-label="Hackathon winners carousel">
-            <!-- Card 1: Smart India Hackathon Winner -->
-            <article class="winner-card is-active" tabindex="0">
-              <div class="winner-card-image-wrap">
-                <img class="winner-card-img" src="assets/images/achievements/sih_winner.webp"
-                  alt="Smart India Hackathon Winner" loading="lazy">
-              </div>
-              <div class="winner-field">
-                <span class="winner-label">Hackathon Name</span>
-                <p class="winner-value winner-hackathon">Smart India Hackathon (SIH)</p>
-              </div>
-              <div class="winner-field">
-                <span class="winner-label">Achievement</span>
-                <h3 class="winner-value winner-team">Smart India Hackathon Winner</h3>
-                <p class="winner-desc">Payal Pawar, Siddhesh Patil, and Pawan Patil from the MLSC PCCoE Team won the
-                  prestigious national edition of Smart India Hackathon.</p>
-              </div>
-              <div class="winner-field winner-members-field">
-                <span class="winner-label">Team Members</span>
-                <p class="winner-value winner-members">Payal Pawar, Siddhesh Patil, Pawan Patil</p>
-              </div>
-            </article>
-
-            <!-- Card 2: BMC Hackathon Winner -->
-            <article class="winner-card" tabindex="0">
-              <div class="winner-card-image-wrap">
-                <img class="winner-card-img" src="assets/images/achievements/bmc_winner.webp" alt="BMC Hackathon Winner"
-                  loading="lazy">
-              </div>
-              <div class="winner-field">
-                <span class="winner-label">Hackathon Name</span>
-                <p class="winner-value winner-hackathon">BMC Software India Hackathon</p>
-              </div>
-              <div class="winner-field">
-                <span class="winner-label">Achievement</span>
-                <h3 class="winner-value winner-team">BMC Hackathon Winner</h3>
-                <p class="winner-desc">Adinath Yadav from the MLSC PCCoE Team secured 2nd place in the prestigious BMC
-                  Software India Hackathon.</p>
-              </div>
-              <div class="winner-field winner-members-field">
-                <span class="winner-label">Team Members</span>
-                <p class="winner-value winner-members">Adinath Yadav</p>
-              </div>
-            </article>
-
-            <!-- Card 3: ICPC Regionals -->
-            <article class="winner-card" tabindex="0">
-              <div class="winner-card-image-wrap">
-                <img class="winner-card-img" src="assets/images/achievements/icpc_regionals.webp"
-                  alt="ICPC Regionals Finalist" loading="lazy">
-              </div>
-              <div class="winner-field">
-                <span class="winner-label">Competition</span>
-                <p class="winner-value winner-hackathon">ICPC Kanpur Regional Contest</p>
-              </div>
-              <div class="winner-field">
-                <span class="winner-label">Achievement</span>
-                <h3 class="winner-value winner-team">ICPC Regionalist</h3>
-                <p class="winner-desc">Siddhesh Patil from the MLSC PCCoE Team qualified and competed in the prestigious
-                  ICPC Kanpur regional finals.</p>
-              </div>
-              <div class="winner-field winner-members-field">
-                <span class="winner-label">Team Members</span>
-                <p class="winner-value winner-members">Siddhesh Patil</p>
-              </div>
-            </article>
-
-            <!-- Card 4: Alphabyte 3.0 (24-Hour Hackathon) -->
-            <article class="winner-card" tabindex="0">
-              <div class="winner-card-image-wrap is-empty">
-                <div class="winner-photo-placeholder">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                    <circle cx="8.5" cy="8.5" r="1.5" />
-                    <polyline points="21 15 16 10 5 21" />
-                  </svg>
-                  <span>Photo Pending</span>
+              <!-- Winner 1: Smart India Hackathon -->
+              <article class="winner-slide is-active" id="winner-panel-0" role="tabpanel"
+                aria-labelledby="winner-tab-0" data-accent="#ffb900" data-short="Smart India Hackathon">
+                <figure class="winner-media">
+                  <button type="button" class="winner-media-trigger"
+                    aria-label="View full photo of Smart India Hackathon Winner">
+                    <img class="winner-photo" src="assets/images/achievements/sih_winner.webp"
+                      alt="Payal Pawar, Siddhesh Patil, and Pawan Patil holding the Smart India Hackathon winner cheque at IIT Gandhinagar"
+                      style="object-position: center 35%;" />
+                    <span class="winner-expand-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="15 3 21 3 21 9"></polyline>
+                        <polyline points="9 21 3 21 3 15"></polyline>
+                        <line x1="21" y1="3" x2="14" y2="10"></line>
+                        <line x1="3" y1="21" x2="10" y2="14"></line>
+                      </svg>
+                    </span>
+                  </button>
+                </figure>
+                <div class="winner-editorial">
+                  <div class="winner-editorial-body">
+                    <span class="winner-accent-rule" aria-hidden="true"></span>
+                    <p class="winner-competition">Smart India Hackathon (SIH)</p>
+                    <h3 class="winner-heading">Smart India Hackathon Winner</h3>
+                    <p class="winner-story">Payal Pawar, Siddhesh Patil, and Pawan Patil from the MLSC PCCoE team won the national edition of Smart India Hackathon at IIT Gandhinagar.</p>
+                  </div>
+                  <div class="winner-meta-row">
+                    <span class="winner-meta-key">Team</span>
+                    <p class="winner-meta-val">Payal Pawar, Siddhesh Patil, Pawan Patil</p>
+                  </div>
                 </div>
-              </div>
-              <div class="winner-field">
-                <span class="winner-label">Hackathon Name</span>
-                <p class="winner-value winner-hackathon">Alphabyte 3.0 (24-Hour Hackathon)</p>
-              </div>
-              <div class="winner-field">
-                <span class="winner-label">Achievement</span>
-                <h3 class="winner-value winner-team">1st Prize Winner</h3>
-                <p class="winner-desc winner-desc-pending">Information pending...</p>
-              </div>
-              <div class="winner-field winner-members-field">
-                <span class="winner-label">Team Members</span>
-                <p class="winner-value winner-members">Madhav Khobare</p>
-              </div>
-            </article>
+              </article>
 
-            <!-- Card 5: IEEE R10 ACEI INV.ENT Pitch Competition 2026 -->
-            <article class="winner-card" tabindex="0">
-              <div class="winner-card-image-wrap is-empty">
-                <div class="winner-photo-placeholder">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                    <circle cx="8.5" cy="8.5" r="1.5" />
-                    <polyline points="21 15 16 10 5 21" />
-                  </svg>
-                  <span>Photo Pending</span>
+              <!-- Winner 2: BMC Software India Hackathon -->
+              <article class="winner-slide" id="winner-panel-1" role="tabpanel"
+                aria-labelledby="winner-tab-1" data-accent="#00a4ef" data-short="BMC Software India">
+                <figure class="winner-media">
+                  <button type="button" class="winner-media-trigger"
+                    aria-label="View full photo of BMC Hackathon Winner">
+                    <img class="winner-photo" src="assets/images/achievements/bmc_winner.webp"
+                      alt="Adinath Yadav and teammates holding certificates at the BMC Software India Hackademia"
+                      style="object-position: center 38%;" loading="lazy" />
+                    <span class="winner-expand-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="15 3 21 3 21 9"></polyline>
+                        <polyline points="9 21 3 21 3 15"></polyline>
+                        <line x1="21" y1="3" x2="14" y2="10"></line>
+                        <line x1="3" y1="21" x2="10" y2="14"></line>
+                      </svg>
+                    </span>
+                  </button>
+                </figure>
+                <div class="winner-editorial">
+                  <div class="winner-editorial-body">
+                    <span class="winner-accent-rule" aria-hidden="true"></span>
+                    <p class="winner-competition">BMC Software India Hackathon</p>
+                    <h3 class="winner-heading">2nd Place, BMC Hackathon</h3>
+                    <p class="winner-story">Adinath Yadav from the MLSC PCCoE team secured 2nd place in the BMC Software India Hackathon, standing out among corporate challenge finalists.</p>
+                  </div>
+                  <div class="winner-meta-row">
+                    <span class="winner-meta-key">Team</span>
+                    <p class="winner-meta-val">Adinath Yadav</p>
+                  </div>
                 </div>
-              </div>
-              <div class="winner-field">
-                <span class="winner-label">Competition Name</span>
-                <p class="winner-value winner-hackathon">IEEE R10 ACEI INV.ENT Pitch Competition 2026</p>
-              </div>
-              <div class="winner-field">
-                <span class="winner-label">Achievement</span>
-                <h3 class="winner-value winner-team">3rd Prize Winner</h3>
-                <p class="winner-desc winner-desc-pending">Information pending...</p>
-              </div>
-              <div class="winner-field winner-members-field">
-                <span class="winner-label">Team Members</span>
-                <p class="winner-value winner-members">Madhav Khobare</p>
-              </div>
-            </article>
+              </article>
 
-            <!-- Card 6: IEEE Competition – 2025 & 2026 -->
-            <article class="winner-card" tabindex="0">
-              <div class="winner-card-image-wrap is-empty">
-                <div class="winner-photo-placeholder">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                    <circle cx="8.5" cy="8.5" r="1.5" />
-                    <polyline points="21 15 16 10 5 21" />
-                  </svg>
-                  <span>Photo Pending</span>
+              <!-- Winner 3: ICPC Kanpur Regional Contest -->
+              <article class="winner-slide" id="winner-panel-2" role="tabpanel"
+                aria-labelledby="winner-tab-2" data-accent="#7fba00" data-short="ICPC Kanpur Regionals">
+                <figure class="winner-media">
+                  <button type="button" class="winner-media-trigger"
+                    aria-label="View full photo of ICPC Regionalist">
+                    <img class="winner-photo" src="assets/images/achievements/icpc_regionals.webp"
+                      alt="Siddhesh Patil and teammates standing in front of the International Collegiate Programming Contest Kanpur Regionals banner"
+                      style="object-position: center 22%;" loading="lazy" />
+                    <span class="winner-expand-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="15 3 21 3 21 9"></polyline>
+                        <polyline points="9 21 3 21 3 15"></polyline>
+                        <line x1="21" y1="3" x2="14" y2="10"></line>
+                        <line x1="3" y1="21" x2="10" y2="14"></line>
+                      </svg>
+                    </span>
+                  </button>
+                </figure>
+                <div class="winner-editorial">
+                  <div class="winner-editorial-body">
+                    <span class="winner-accent-rule" aria-hidden="true"></span>
+                    <p class="winner-competition">ICPC Kanpur Regional Contest</p>
+                    <h3 class="winner-heading">ICPC Regional Finalist</h3>
+                    <p class="winner-story">Siddhesh Patil from the MLSC PCCoE team qualified for and competed in the International Collegiate Programming Contest Kanpur regional finals.</p>
+                  </div>
+                  <div class="winner-meta-row">
+                    <span class="winner-meta-key">Team</span>
+                    <p class="winner-meta-val">Siddhesh Patil</p>
+                  </div>
                 </div>
-              </div>
-              <div class="winner-field">
-                <span class="winner-label">Competition Name</span>
-                <p class="winner-value winner-hackathon">IEEE Competition – 2025 & 2026</p>
-              </div>
-              <div class="winner-field">
-                <span class="winner-label">Achievement</span>
-                <h3 class="winner-value winner-team">Competition Winner</h3>
-                <p class="winner-desc winner-desc-pending">Information pending...</p>
-              </div>
-              <div class="winner-field winner-members-field">
-                <span class="winner-label">Team Members</span>
-                <p class="winner-value winner-members">Madhav Khobare</p>
-              </div>
-            </article>
+              </article>
 
-            <!-- Card 7: AUD $750 Innovation Grant – La Trobe University, Australia -->
-            <article class="winner-card" tabindex="0">
-              <div class="winner-card-image-wrap is-empty">
-                <div class="winner-photo-placeholder">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+            </div>
+          </div>
+
+          <!-- Unified Bottom Selector Rail & Stepping Controls -->
+          <div class="winner-rail-bar">
+            <div class="winner-rail" id="winner-rail" role="tablist" aria-label="Select a winning team"></div>
+            <div class="winner-controls" aria-label="Showcase navigation">
+              <span class="winner-counter" id="winner-counter" aria-live="polite">1 / 3</span>
+              <div class="winner-arrows">
+                <button type="button" class="winner-arrow-btn" id="winner-prev-btn" aria-label="Previous achievement">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                    <circle cx="8.5" cy="8.5" r="1.5" />
-                    <polyline points="21 15 16 10 5 21" />
+                    <polyline points="15 18 9 12 15 6"></polyline>
                   </svg>
-                  <span>Photo Pending</span>
-                </div>
-              </div>
-              <div class="winner-field">
-                <span class="winner-label">Organization / University</span>
-                <p class="winner-value winner-hackathon">La Trobe University, Australia</p>
-              </div>
-              <div class="winner-field">
-                <span class="winner-label">Achievement</span>
-                <h3 class="winner-value winner-team">AUD $750 Innovation Grant</h3>
-                <p class="winner-desc winner-desc-pending">Information pending...</p>
-              </div>
-              <div class="winner-field winner-members-field">
-                <span class="winner-label">Recipient</span>
-                <p class="winner-value winner-members">Madhav Khobare</p>
-              </div>
-            </article>
-
-            <!-- Card 8: AI for Bharat National Level Hackathon (by AWS) -->
-            <article class="winner-card" tabindex="0">
-              <div class="winner-card-image-wrap is-empty">
-                <div class="winner-photo-placeholder">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                </button>
+                <button type="button" class="winner-arrow-btn" id="winner-next-btn" aria-label="Next achievement">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                    <circle cx="8.5" cy="8.5" r="1.5" />
-                    <polyline points="21 15 16 10 5 21" />
+                    <polyline points="9 18 15 12 9 6"></polyline>
                   </svg>
-                  <span>Photo Pending</span>
-                </div>
+                </button>
               </div>
-              <div class="winner-field">
-                <span class="winner-label">Hackathon Name</span>
-                <p class="winner-value winner-hackathon">AI for Bharat National Level Hackathon (by AWS)</p>
-              </div>
-              <div class="winner-field">
-                <span class="winner-label">Achievement</span>
-                <h3 class="winner-value winner-team">Top Innovator</h3>
-                <p class="winner-desc winner-desc-pending">Information pending...</p>
-              </div>
-              <div class="winner-field winner-members-field">
-                <span class="winner-label">Team Members</span>
-                <p class="winner-value winner-members">Madhav Khobare</p>
-              </div>
-            </article>
-
-            <!-- Card 9: IT Department Topper Medalist -->
-            <article class="winner-card" tabindex="0">
-              <div class="winner-card-image-wrap is-empty">
-                <div class="winner-photo-placeholder">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                    <circle cx="8.5" cy="8.5" r="1.5" />
-                    <polyline points="21 15 16 10 5 21" />
-                  </svg>
-                  <span>Photo Pending</span>
-                </div>
-              </div>
-              <div class="winner-field">
-                <span class="winner-label">Academic Category</span>
-                <p class="winner-value winner-hackathon">IT Department</p>
-              </div>
-              <div class="winner-field">
-                <span class="winner-label">Achievement</span>
-                <h3 class="winner-value winner-team">Topper Medalist</h3>
-                <p class="winner-desc winner-desc-pending">Information pending...</p>
-              </div>
-              <div class="winner-field winner-members-field">
-                <span class="winner-label">Recipient</span>
-                <p class="winner-value winner-members">Madhav Khobare</p>
-              </div>
-            </article>
-
-            <!-- Card 10: Hackswagon 36-Hour Hackathon -->
-            <article class="winner-card" tabindex="0">
-              <div class="winner-card-image-wrap is-empty">
-                <div class="winner-photo-placeholder">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                    <circle cx="8.5" cy="8.5" r="1.5" />
-                    <polyline points="21 15 16 10 5 21" />
-                  </svg>
-                  <span>Photo Pending</span>
-                </div>
-              </div>
-              <div class="winner-field">
-                <span class="winner-label">Hackathon Name</span>
-                <p class="winner-value winner-hackathon">Hackswagon 36-Hour Hackathon</p>
-              </div>
-              <div class="winner-field">
-                <span class="winner-label">Achievement</span>
-                <h3 class="winner-value winner-team">Hackathon Finalist</h3>
-                <p class="winner-desc winner-desc-pending">Information pending...</p>
-              </div>
-              <div class="winner-field winner-members-field">
-                <span class="winner-label">Team Members</span>
-                <p class="winner-value winner-members">Madhav Khobare</p>
-              </div>
-            </article>
-
-            <!-- Card 11: Hacktopia 24-Hour Hackathon -->
-            <article class="winner-card" tabindex="0">
-              <div class="winner-card-image-wrap is-empty">
-                <div class="winner-photo-placeholder">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                    <circle cx="8.5" cy="8.5" r="1.5" />
-                    <polyline points="21 15 16 10 5 21" />
-                  </svg>
-                  <span>Photo Pending</span>
-                </div>
-              </div>
-              <div class="winner-field">
-                <span class="winner-label">Hackathon Name</span>
-                <p class="winner-value winner-hackathon">Hacktopia 24-Hour Hackathon</p>
-              </div>
-              <div class="winner-field">
-                <span class="winner-label">Achievement</span>
-                <h3 class="winner-value winner-team">Hackathon Finalist</h3>
-                <p class="winner-desc winner-desc-pending">Information pending...</p>
-              </div>
-              <div class="winner-field winner-members-field">
-                <span class="winner-label">Team Members</span>
-                <p class="winner-value winner-members">Madhav Khobare</p>
-              </div>
-            </article>
-
-            <!-- Card 12: NMIET Ideathon -->
-            <article class="winner-card" tabindex="0">
-              <div class="winner-card-image-wrap is-empty">
-                <div class="winner-photo-placeholder">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                    <circle cx="8.5" cy="8.5" r="1.5" />
-                    <polyline points="21 15 16 10 5 21" />
-                  </svg>
-                  <span>Photo Pending</span>
-                </div>
-              </div>
-              <div class="winner-field">
-                <span class="winner-label">Competition Name</span>
-                <p class="winner-value winner-hackathon">NMIET Ideathon</p>
-              </div>
-              <div class="winner-field">
-                <span class="winner-label">Achievement</span>
-                <h3 class="winner-value winner-team">Ideathon Finalist</h3>
-                <p class="winner-desc winner-desc-pending">Information pending...</p>
-              </div>
-              <div class="winner-field winner-members-field">
-                <span class="winner-label">Team Members</span>
-                <p class="winner-value winner-members">Madhav Khobare</p>
-              </div>
-            </article>
-
-            <!-- Card 13: Innovik 2025 -->
-            <article class="winner-card" tabindex="0">
-              <div class="winner-card-image-wrap is-empty">
-                <div class="winner-photo-placeholder">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                    <circle cx="8.5" cy="8.5" r="1.5" />
-                    <polyline points="21 15 16 10 5 21" />
-                  </svg>
-                  <span>Photo Pending</span>
-                </div>
-              </div>
-              <div class="winner-field">
-                <span class="winner-label">Competition Name</span>
-                <p class="winner-value winner-hackathon">Innovik 2025</p>
-              </div>
-              <div class="winner-field">
-                <span class="winner-label">Achievement</span>
-                <h3 class="winner-value winner-team">Third Place</h3>
-                <p class="winner-desc winner-desc-pending">Information pending...</p>
-              </div>
-              <div class="winner-field winner-members-field">
-                <span class="winner-label">Team Members</span>
-                <p class="winner-value winner-members">Aditya Rajput</p>
-              </div>
-            </article>
-
-            <!-- Card 14: Navonmesh 2025 -->
-            <article class="winner-card" tabindex="0">
-              <div class="winner-card-image-wrap is-empty">
-                <div class="winner-photo-placeholder">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                    <circle cx="8.5" cy="8.5" r="1.5" />
-                    <polyline points="21 15 16 10 5 21" />
-                  </svg>
-                  <span>Photo Pending</span>
-                </div>
-              </div>
-              <div class="winner-field">
-                <span class="winner-label">Competition Name</span>
-                <p class="winner-value winner-hackathon">Navonmesh 2025</p>
-              </div>
-              <div class="winner-field">
-                <span class="winner-label">Achievement</span>
-                <h3 class="winner-value winner-team">Consolation Prize</h3>
-                <p class="winner-desc winner-desc-pending">Information pending...</p>
-              </div>
-              <div class="winner-field winner-members-field">
-                <span class="winner-label">Team Members</span>
-                <p class="winner-value winner-members">Aditya Rajput</p>
-              </div>
-            </article>
-
-            <!-- Card 15: Samartha 2025 -->
-            <article class="winner-card" tabindex="0">
-              <div class="winner-card-image-wrap is-empty">
-                <div class="winner-photo-placeholder">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                    <circle cx="8.5" cy="8.5" r="1.5" />
-                    <polyline points="21 15 16 10 5 21" />
-                  </svg>
-                  <span>Photo Pending</span>
-                </div>
-              </div>
-              <div class="winner-field">
-                <span class="winner-label">Competition Name</span>
-                <p class="winner-value winner-hackathon">Samartha 2025</p>
-              </div>
-              <div class="winner-field">
-                <span class="winner-label">Achievement</span>
-                <h3 class="winner-value winner-team">Domain Winners</h3>
-                <p class="winner-desc winner-desc-pending">Information pending...</p>
-              </div>
-              <div class="winner-field winner-members-field">
-                <span class="winner-label">Team Members</span>
-                <p class="winner-value winner-members">Aditya Rajput</p>
-              </div>
-            </article>
-
-            <!-- Card 16: CodeVerse 2025 -->
-            <article class="winner-card" tabindex="0">
-              <div class="winner-card-image-wrap is-empty">
-                <div class="winner-photo-placeholder">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                    <circle cx="8.5" cy="8.5" r="1.5" />
-                    <polyline points="21 15 16 10 5 21" />
-                  </svg>
-                  <span>Photo Pending</span>
-                </div>
-              </div>
-              <div class="winner-field">
-                <span class="winner-label">Competition Name</span>
-                <p class="winner-value winner-hackathon">CodeVerse 2025</p>
-              </div>
-              <div class="winner-field">
-                <span class="winner-label">Achievement</span>
-                <h3 class="winner-value winner-team">Second Place</h3>
-                <p class="winner-desc winner-desc-pending">Information pending...</p>
-              </div>
-              <div class="winner-field winner-members-field">
-                <span class="winner-label">Team Members</span>
-                <p class="winner-value winner-members">Aditya Rajput</p>
-              </div>
-            </article>
-
-            <!-- Card 17: Innoquest 2025 -->
-            <article class="winner-card" tabindex="0">
-              <div class="winner-card-image-wrap is-empty">
-                <div class="winner-photo-placeholder">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                    <circle cx="8.5" cy="8.5" r="1.5" />
-                    <polyline points="21 15 16 10 5 21" />
-                  </svg>
-                  <span>Photo Pending</span>
-                </div>
-              </div>
-              <div class="winner-field">
-                <span class="winner-label">Competition Name</span>
-                <p class="winner-value winner-hackathon">Innoquest 2025</p>
-              </div>
-              <div class="winner-field">
-                <span class="winner-label">Achievement</span>
-                <h3 class="winner-value winner-team">Domain Winners</h3>
-                <p class="winner-desc winner-desc-pending">Information pending...</p>
-              </div>
-              <div class="winner-field winner-members-field">
-                <span class="winner-label">Team Members</span>
-                <p class="winner-value winner-members">Aditya Rajput</p>
-              </div>
-            </article>
-
-            <!-- Card 18: India Innovates – National-Level Hackathon -->
-            <article class="winner-card" tabindex="0">
-              <div class="winner-card-image-wrap is-empty">
-                <div class="winner-photo-placeholder">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                    <circle cx="8.5" cy="8.5" r="1.5" />
-                    <polyline points="21 15 16 10 5 21" />
-                  </svg>
-                  <span>Photo Pending</span>
-                </div>
-              </div>
-              <div class="winner-field">
-                <span class="winner-label">Hackathon Name</span>
-                <p class="winner-value winner-hackathon">India Innovates – National-Level Hackathon, Bharat Mandapam,
-                  New Delhi</p>
-              </div>
-              <div class="winner-field">
-                <span class="winner-label">Achievement</span>
-                <h3 class="winner-value winner-team">National Hackathon Finalist</h3>
-                <p class="winner-desc winner-desc-pending">Information pending...</p>
-              </div>
-              <div class="winner-field winner-members-field">
-                <span class="winner-label">Team Members</span>
-                <p class="winner-value winner-members">Isha Thakur</p>
-              </div>
-            </article>
-          </div><!-- /.winner-cards-track -->
-        </div><!-- /.winner-carousel-stage -->
-
-        <!-- Carousel Bottom Controls (Indicators & Counter) -->
-        <div class="winner-carousel-footer">
-          <div class="winner-carousel-indicators" id="winner-indicators"></div>
-          <div class="winner-counter-badge" id="winner-counter">1 / 18</div>
+            </div>
+          </div>
         </div>
       </div>
+
+      <!-- Native Full-Resolution Lightbox -->
+      <dialog class="winner-lightbox" id="winner-lightbox" aria-label="Winner photograph preview">
+        <div class="winner-lightbox-shell">
+          <button type="button" class="winner-lightbox-close" id="winner-lightbox-close"
+            aria-label="Close photograph preview">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+          <img class="winner-lightbox-img" id="winner-lightbox-img" src="" alt="" />
+          <p class="winner-lightbox-caption" id="winner-lightbox-caption"></p>
+        </div>
+      </dialog>
     </section>
 
     <!-- ========================================================= -->

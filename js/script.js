@@ -438,143 +438,140 @@
   let hackathonCarouselInstance = null;
 
   function initHackathonWinnersCarousel() {
-    const stage = document.getElementById('winner-carousel-stage');
-    const track = document.getElementById('winner-cards-track');
-    if (!stage || !track) return null;
+    const showcase = document.getElementById('winner-showcase');
+    const stage = document.getElementById('winner-stage');
+    const slidesWrap = document.getElementById('winner-slides');
+    if (!showcase || !stage || !slidesWrap) return null;
 
-    const cards = Array.from(track.querySelectorAll('.winner-card'));
-    if (!cards.length) return null;
+    const slides = Array.from(slidesWrap.querySelectorAll('.winner-slide'));
+    if (!slides.length) return null;
 
+    const rail = document.getElementById('winner-rail');
     const prevBtn = document.getElementById('winner-prev-btn');
     const nextBtn = document.getElementById('winner-next-btn');
-    const indicatorsWrap = document.getElementById('winner-indicators');
-    const counterBadge = document.getElementById('winner-counter');
+    const counter = document.getElementById('winner-counter');
+    const lightbox = document.getElementById('winner-lightbox');
+    const lightboxImg = document.getElementById('winner-lightbox-img');
+    const lightboxCaption = document.getElementById('winner-lightbox-caption');
+    const lightboxClose = document.getElementById('winner-lightbox-close');
 
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const total = slides.length;
     let currentIndex = 0;
-    const total = cards.length;
     let autoPlayTimer = null;
+    const tabs = [];
 
-    const WINNER_LUT = {
-      desktop: {
-        0: { transform: 'translate3d(-50%, -50%, 0px) scale(1) rotateY(0deg)', opacity: '1', zIndex: '20', pe: 'auto', vis: 'visible' },
-        '+1': { transform: 'translate3d(calc(-50% + 245px), -50%, -50px) scale(0.88) rotateY(-16deg)', opacity: '0.92', zIndex: '12', pe: 'auto', vis: 'visible' },
-        '-1': { transform: 'translate3d(calc(-50% - 245px), -50%, -50px) scale(0.88) rotateY(16deg)', opacity: '0.92', zIndex: '12', pe: 'auto', vis: 'visible' },
-        '+2': { transform: 'translate3d(calc(-50% + 440px), -50%, -100px) scale(0.76) rotateY(-28deg)', opacity: '0.8', zIndex: '7', pe: 'auto', vis: 'visible' },
-        '-2': { transform: 'translate3d(calc(-50% - 440px), -50%, -100px) scale(0.76) rotateY(28deg)', opacity: '0.8', zIndex: '7', pe: 'auto', vis: 'visible' },
-        '+3': { transform: 'translate3d(calc(-50% + 560px), -50%, -160px) scale(0.62) rotateY(-38deg)', opacity: '0', zIndex: '1', pe: 'none', vis: 'hidden' },
-        '-3': { transform: 'translate3d(calc(-50% - 560px), -50%, -160px) scale(0.62) rotateY(38deg)', opacity: '0', zIndex: '1', pe: 'none', vis: 'hidden' },
-        dormant: { transform: 'translate3d(-50%, -50%, -180px) scale(0.6) rotateY(0deg)', opacity: '0', zIndex: '1', pe: 'none', vis: 'hidden' }
-      },
-      tablet: {
-        0: { transform: 'translate3d(-50%, -50%, 0px) scale(1) rotateY(0deg)', opacity: '1', zIndex: '20', pe: 'auto', vis: 'visible' },
-        '+1': { transform: 'translate3d(calc(-50% + 180px), -50%, -45px) scale(0.88) rotateY(-14deg)', opacity: '0.88', zIndex: '12', pe: 'auto', vis: 'visible' },
-        '-1': { transform: 'translate3d(calc(-50% - 180px), -50%, -45px) scale(0.88) rotateY(14deg)', opacity: '0.88', zIndex: '12', pe: 'auto', vis: 'visible' },
-        '+2': { transform: 'translate3d(calc(-50% + 310px), -50%, -95px) scale(0.74) rotateY(-24deg)', opacity: '0', zIndex: '1', pe: 'none', vis: 'hidden' },
-        '-2': { transform: 'translate3d(calc(-50% - 310px), -50%, -95px) scale(0.74) rotateY(24deg)', opacity: '0', zIndex: '1', pe: 'none', vis: 'hidden' },
-        dormant: { transform: 'translate3d(-50%, -50%, -150px) scale(0.6) rotateY(0deg)', opacity: '0', zIndex: '1', pe: 'none', vis: 'hidden' }
-      },
-      mobile: {
-        0: { transform: 'translate3d(-50%, -50%, 0px) scale(1) rotateY(0deg)', opacity: '1', zIndex: '20', pe: 'auto', vis: 'visible' },
-        '+1': { transform: 'translate3d(calc(-50% + 95px), -50%, -35px) scale(0.84) rotateY(-12deg)', opacity: '0.55', zIndex: '8', pe: 'auto', vis: 'visible' },
-        '-1': { transform: 'translate3d(calc(-50% - 95px), -50%, -35px) scale(0.84) rotateY(12deg)', opacity: '0.55', zIndex: '8', pe: 'auto', vis: 'visible' },
-        dormant: { transform: 'translate3d(-50%, -50%, -110px) scale(0.6) rotateY(0deg)', opacity: '0', zIndex: '1', pe: 'none', vis: 'hidden' }
-      }
-    };
+    // Apply per-slide brand accent and build synchronized editorial selector tabs
+    if (rail) rail.innerHTML = '';
 
-    function getDevice() {
-      const w = window.innerWidth;
-      if (w <= 640) return 'mobile';
-      if (w <= 1024) return 'tablet';
-      return 'desktop';
-    }
+    slides.forEach((slide, idx) => {
+      const accent = slide.getAttribute('data-accent') || '#00a4ef';
+      slide.style.setProperty('--slide-accent', accent);
 
-    function computeDelta(cardIdx, currentIdx) {
-      if (total <= 1) return 0;
-      let diff = cardIdx - currentIdx;
-      if (diff > total / 2) diff -= total;
-      if (diff < -total / 2) diff += total;
-      if (diff === -total / 2 && total % 2 === 0) diff = total / 2;
-      return diff;
-    }
+      const img = slide.querySelector('.winner-photo');
+      const headingEl = slide.querySelector('.winner-heading');
+      const compEl = slide.querySelector('.winner-competition');
+      const shortLabel = slide.getAttribute('data-short') || (compEl ? compEl.textContent.trim() : '');
+      const titleText = headingEl ? headingEl.textContent.trim() : `Winner ${idx + 1}`;
 
-    function getPreset(device, delta) {
-      const lut = WINNER_LUT[device];
-      if (delta === 0) return lut[0];
-      if (delta === 'dormant') return lut.dormant;
-      if (device === 'mobile') {
-        if (delta === 1) return lut['+1'];
-        if (delta === -1) return lut['-1'];
-        return lut.dormant;
-      }
-      const key = (delta > 0 ? '+' : '') + delta;
-      if (lut[key]) return lut[key];
-      return delta > 0 ? (lut['+3'] || lut.dormant) : (lut['-3'] || lut.dormant);
-    }
+      if (rail) {
+        const tab = document.createElement('button');
+        tab.type = 'button';
+        tab.className = 'winner-tab' + (idx === 0 ? ' is-active' : '');
+        tab.id = `winner-tab-${idx}`;
+        tab.setAttribute('role', 'tab');
+        tab.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+        tab.setAttribute('aria-controls', slide.id || `winner-panel-${idx}`);
+        tab.style.setProperty('--tab-accent', accent);
 
-    // Build indicators
-    if (indicatorsWrap) {
-      indicatorsWrap.innerHTML = '';
-      for (let i = 0; i < total; i++) {
-        const dot = document.createElement('button');
-        dot.className = 'winner-dot' + (i === 0 ? ' active' : '');
-        dot.setAttribute('aria-label', `Go to achievement ${i + 1}`);
-        dot.addEventListener('click', () => {
-          goTo(i);
+        if (img) {
+          const thumb = document.createElement('img');
+          thumb.className = 'winner-tab-thumb';
+          thumb.src = img.getAttribute('src');
+          thumb.alt = '';
+          thumb.setAttribute('aria-hidden', 'true');
+          thumb.loading = 'lazy';
+          tab.appendChild(thumb);
+        }
+
+        const copy = document.createElement('span');
+        copy.className = 'winner-tab-copy';
+        const titleSpan = document.createElement('span');
+        titleSpan.className = 'winner-tab-title';
+        titleSpan.textContent = titleText;
+        const subSpan = document.createElement('span');
+        subSpan.className = 'winner-tab-sub';
+        subSpan.textContent = shortLabel;
+        copy.appendChild(titleSpan);
+        copy.appendChild(subSpan);
+        tab.appendChild(copy);
+
+        tab.addEventListener('click', () => {
+          goTo(idx);
           resetAutoPlay();
         });
-        indicatorsWrap.appendChild(dot);
+
+        rail.appendChild(tab);
+        tabs.push(tab);
       }
-    }
 
-    function updatePositions() {
-      const device = getDevice();
-      const dots = indicatorsWrap ? indicatorsWrap.querySelectorAll('.winner-dot') : [];
-
-      cards.forEach((card, idx) => {
-        const delta = computeDelta(idx, currentIndex);
-        const preset = getPreset(device, delta);
-
-        card.style.transform = preset.transform;
-        card.style.opacity = preset.opacity;
-        card.style.zIndex = preset.zIndex;
-        card.style.pointerEvents = preset.pe;
-        card.style.visibility = preset.vis;
-
-        if (delta === 0) {
-          card.classList.add('is-active');
-        } else {
-          card.classList.remove('is-active');
-        }
-      });
-
-      if (dots.length) {
-        dots.forEach((dot, idx) => {
-          if (idx === currentIndex) {
-            dot.classList.add('active');
-            if (indicatorsWrap) {
-              const dotLeft = dot.offsetLeft;
-              const dotWidth = dot.offsetWidth;
-              const wrapWidth = indicatorsWrap.clientWidth;
-              indicatorsWrap.scrollTo({
-                left: dotLeft - (wrapWidth / 2) + (dotWidth / 2),
-                behavior: 'smooth'
-              });
-            }
-          } else {
-            dot.classList.remove('active');
+      // Wire full-resolution photo lightbox trigger
+      const trigger = slide.querySelector('.winner-media-trigger');
+      if (trigger && img && lightbox && lightboxImg) {
+        trigger.addEventListener('click', () => {
+          stopAutoPlay();
+          lightboxImg.src = img.getAttribute('src');
+          lightboxImg.alt = img.getAttribute('alt') || titleText;
+          if (lightboxCaption) {
+            const membersEl = slide.querySelector('.winner-meta-val');
+            const members = membersEl ? membersEl.textContent.trim() : '';
+            lightboxCaption.textContent = members ? `${titleText} (${members})` : titleText;
+          }
+          if (typeof lightbox.showModal === 'function') {
+            lightbox.showModal();
           }
         });
       }
+    });
 
-      if (counterBadge) {
-        counterBadge.textContent = `${currentIndex + 1} / ${total}`;
+    if (lightbox) {
+      if (lightboxClose) {
+        lightboxClose.addEventListener('click', () => lightbox.close());
+      }
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) lightbox.close();
+      });
+      lightbox.addEventListener('close', () => {
+        startAutoPlay();
+      });
+    }
+
+    function updateView() {
+      slides.forEach((slide, idx) => {
+        const active = idx === currentIndex;
+        slide.classList.toggle('is-active', active);
+        slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+      });
+
+      tabs.forEach((tab, idx) => {
+        const active = idx === currentIndex;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        if (active && rail) {
+          const targetLeft = tab.offsetLeft - (rail.clientWidth - tab.clientWidth) / 2;
+          rail.scrollTo({ left: Math.max(0, targetLeft), behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        }
+      });
+
+      if (counter) {
+        counter.textContent = `${currentIndex + 1} / ${total}`;
       }
     }
 
     function goTo(targetIdx) {
       if (total <= 1) return;
       currentIndex = ((targetIdx % total) + total) % total;
-      updatePositions();
+      updateView();
     }
 
     function next() {
@@ -586,8 +583,9 @@
     }
 
     function startAutoPlay() {
+      if (prefersReducedMotion || total <= 1) return;
       stopAutoPlay();
-      autoPlayTimer = setInterval(next, 4800);
+      autoPlayTimer = setInterval(next, 6500);
     }
 
     function stopAutoPlay() {
@@ -601,15 +599,6 @@
       stopAutoPlay();
       startAutoPlay();
     }
-
-    cards.forEach((card, idx) => {
-      card.addEventListener('click', () => {
-        if (currentIndex !== idx) {
-          goTo(idx);
-          resetAutoPlay();
-        }
-      });
-    });
 
     if (prevBtn) {
       prevBtn.addEventListener('click', () => {
@@ -625,17 +614,27 @@
       });
     }
 
-    stage.setAttribute('tabindex', '0');
-    stage.addEventListener('keydown', (e) => {
+    showcase.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowLeft') {
+        e.preventDefault();
         prev();
         resetAutoPlay();
       } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
         next();
+        resetAutoPlay();
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        goTo(0);
+        resetAutoPlay();
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        goTo(total - 1);
         resetAutoPlay();
       }
     });
 
+    // Touch swipe support on the showcase stage
     let touchStartX = 0;
     let touchStartY = 0;
     let touchDeltaX = 0;
@@ -652,51 +651,40 @@
 
     stage.addEventListener('touchmove', (e) => {
       if (e.touches.length > 1) return;
-      const currentX = e.touches[0].clientX;
-      const currentY = e.touches[0].clientY;
-      touchDeltaX = currentX - touchStartX;
-      const deltaY = Math.abs(currentY - touchStartY);
-
-      if (isHorizontalSwipe === null) {
-        if (Math.abs(touchDeltaX) > 8 || deltaY > 8) {
-          isHorizontalSwipe = Math.abs(touchDeltaX) > deltaY;
-        }
+      touchDeltaX = e.touches[0].clientX - touchStartX;
+      const deltaY = Math.abs(e.touches[0].clientY - touchStartY);
+      if (isHorizontalSwipe === null && (Math.abs(touchDeltaX) > 8 || deltaY > 8)) {
+        isHorizontalSwipe = Math.abs(touchDeltaX) > deltaY;
       }
     }, { passive: true });
 
     stage.addEventListener('touchend', () => {
       if (isHorizontalSwipe) {
-        if (touchDeltaX < -45) {
-          next();
-        } else if (touchDeltaX > 45) {
-          prev();
-        }
+        if (touchDeltaX < -45) next();
+        else if (touchDeltaX > 45) prev();
       }
       startAutoPlay();
     }, { passive: true });
 
-    stage.addEventListener('mouseenter', stopAutoPlay);
-    stage.addEventListener('mouseleave', startAutoPlay);
+    showcase.addEventListener('mouseenter', stopAutoPlay);
+    showcase.addEventListener('mouseleave', startAutoPlay);
 
-    updatePositions();
+    updateView();
 
-    if ('IntersectionObserver' in window && stage) {
+    if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            startAutoPlay();
-          } else {
-            stopAutoPlay();
-          }
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) startAutoPlay();
+          else stopAutoPlay();
         });
-      }, { threshold: 0.15 });
-      observer.observe(stage);
+      }, { threshold: 0.2 });
+      observer.observe(showcase);
     } else {
       startAutoPlay();
     }
 
     return {
-      updatePositions,
+      updatePositions: updateView,
       next,
       prev,
       goTo
@@ -841,44 +829,71 @@
   }
 
   // =========================================================
-  // Praxis Mascot One-Time Announcement Playback Controller
-  // Runs ONCE per Home page mount/entry. Completely ignores scroll events.
+  // Homepage: Interactive Programs & Initiatives Live Stage
   // =========================================================
-  function initHeroMascotController() {
-    const heroMascot = document.querySelector('.hero-mascot-webp');
-    if (!heroMascot) return;
+  function initProgramsShowcase() {
+    const showcase = document.getElementById('programs-showcase');
+    const stage = document.getElementById('programs-stage');
+    if (!showcase || !stage) return;
 
-    let baseSrc = heroMascot.getAttribute('data-src');
-    if (!baseSrc) {
-      baseSrc = (heroMascot.getAttribute('src') || '').split('?')[0];
-      if (!baseSrc) return;
-      heroMascot.setAttribute('data-src', baseSrc);
+    const rows = Array.from(showcase.querySelectorAll('.program-row'));
+    const photoEl = document.getElementById('programs-stage-photo');
+    const mascotEl = document.getElementById('programs-stage-mascot');
+    const titleEl = document.getElementById('programs-stage-title');
+    const descEl = document.getElementById('programs-stage-desc');
+    const ctaEl = document.getElementById('programs-stage-cta');
+
+    if (!rows.length) return;
+
+    let activeIdx = 0;
+
+    function selectProgram(idx) {
+      if (idx === activeIdx && rows[idx].classList.contains('is-active')) return;
+      activeIdx = idx;
+
+      const row = rows[idx];
+      const accent = row.getAttribute('data-accent') || '#00a4ef';
+      const photo = row.getAttribute('data-photo') || '';
+      const photoAlt = row.getAttribute('data-photo-alt') || '';
+      const photoPos = row.getAttribute('data-photo-pos') || 'center 35%';
+      const mascot = row.getAttribute('data-mascot') || '';
+      const summary = row.getAttribute('data-summary') || '';
+      const href = row.getAttribute('href') || 'events.html';
+      const titleText = (row.querySelector('.program-row-title')?.textContent || '').trim();
+
+      rows.forEach((r, i) => {
+        r.classList.toggle('is-active', i === idx);
+        r.style.setProperty('--row-accent', r.getAttribute('data-accent') || '#00a4ef');
+      });
+
+      stage.style.setProperty('--stage-accent', accent);
+      stage.classList.add('is-switching');
+
+      requestAnimationFrame(() => {
+        if (photoEl && photo) {
+          photoEl.src = photo;
+          photoEl.alt = photoAlt;
+          photoEl.style.objectPosition = photoPos;
+        }
+        if (mascotEl && mascot) {
+          mascotEl.src = mascot;
+        }
+        if (titleEl) titleEl.textContent = titleText;
+        if (descEl) descEl.textContent = summary;
+        if (ctaEl) {
+          ctaEl.setAttribute('href', href);
+          const span = ctaEl.querySelector('span');
+          if (span) span.textContent = `Explore ${titleText}`;
+        }
+        setTimeout(() => stage.classList.remove('is-switching'), 160);
+      });
     }
 
-    const WEBP_SINGLE_PLAY_DURATION = 10000; // Exact 10.0s WebP sequence
-
-    // 1. Initially hidden on Home page entry
-    heroMascot.classList.add('hero-mascot-delayed');
-    heroMascot.style.visibility = 'hidden';
-    heroMascot.style.opacity = '0';
-
-    // 2. Wait 1 second after Home page entry, then load and play once (browser-cacheable)
-    setTimeout(() => {
-      heroMascot.setAttribute('src', baseSrc);
-
-      // 3. Make mascot visible
-      heroMascot.classList.remove('hero-mascot-delayed');
-      heroMascot.style.visibility = 'visible';
-      heroMascot.style.opacity = '1';
-
-      // 4. After 10 seconds (single WebP loop duration), hide mascot cleanly
-      setTimeout(() => {
-        heroMascot.classList.add('hero-mascot-delayed');
-        heroMascot.style.visibility = 'hidden';
-        heroMascot.style.opacity = '0';
-        heroMascot.removeAttribute('src');
-      }, WEBP_SINGLE_PLAY_DURATION);
-    }, 1000);
+    rows.forEach((row, idx) => {
+      row.style.setProperty('--row-accent', row.getAttribute('data-accent') || '#00a4ef');
+      row.addEventListener('mouseenter', () => selectProgram(idx));
+      row.addEventListener('focus', () => selectProgram(idx));
+    });
   }
 
   let isAppInitialized = false;
@@ -892,8 +907,8 @@
     initScrollAnimations();
     journeyTimelineInstance = initJourneyTimeline();
     hackathonCarouselInstance = initHackathonWinnersCarousel();
+    initProgramsShowcase();
     initBrieNavbar();
-    initHeroMascotController();
 
     if (lenis) {
       lenis.on('scroll', onScrollHandler);
