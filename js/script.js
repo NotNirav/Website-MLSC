@@ -91,6 +91,7 @@
   }
 
   function handleAnchorSmoothScroll(e, link) {
+    if (document.body.classList.contains('home-page')) return; // Home handles all of its fragment links together.
     const targetHref = link.getAttribute('href');
     if (targetHref && targetHref.startsWith('#')) {
       const targetElement = document.querySelector(targetHref);
@@ -113,10 +114,6 @@
     navBrand.addEventListener('click', (e) => handleAnchorSmoothScroll(e, navBrand));
   }
 
-  document.querySelectorAll('.scroll-stack-arrow').forEach(arrow => {
-    arrow.addEventListener('click', (e) => handleAnchorSmoothScroll(e, arrow));
-  });
-
   // =========================================================
   // Global Lenis Smooth Scroll (Whole Website)
   // Calibrated for ultra-luxurious, weighted liquid inertia
@@ -124,6 +121,8 @@
   let globalLenis = null;
 
   function initGlobalLenis() {
+    if (document.body.classList.contains('home-page') &&
+        matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
     if (globalLenis) return globalLenis;
     if (typeof window !== 'undefined' && window.lenis) {
       globalLenis = window.lenis;
@@ -166,203 +165,6 @@
       console.warn('Global Lenis init error:', err);
     }
     return globalLenis;
-  }
-
-  // =========================================================
-  // Cinematic ScrollTrigger Parallax & Depth Animations
-  // =========================================================
-  function initScrollAnimations() {
-    if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
-
-    // 1. Hero Title: Cinematic Parallax & Scale-down on scroll
-    const heroTitle = document.querySelector('.hero-raw-title');
-    const heroSection = document.getElementById('hero');
-    if (heroTitle && heroSection) {
-      gsap.to(heroTitle, {
-        scrollTrigger: {
-          trigger: heroSection,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 1.2,
-          invalidateOnRefresh: true
-        },
-        y: 110,
-        scale: 0.86,
-        opacity: 0.08,
-        ease: 'power1.out'
-      });
-    }
-
-    // 2. About Us Section: Silky Elevation & Reveal
-    const aboutContainer = document.querySelector('.about-container');
-    const aboutSection = document.getElementById('about');
-    if (aboutContainer && aboutSection) {
-      gsap.fromTo(
-        aboutContainer,
-        { opacity: 0.7, y: 40, scale: 0.98 },
-        {
-          scrollTrigger: {
-            trigger: aboutSection,
-            start: 'top 85%',
-            end: 'top 30%',
-            scrub: 1.2,
-            invalidateOnRefresh: true
-          },
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          ease: 'power2.out'
-        }
-      );
-    }
-  }
-
-  // =========================================================
-  // React Bits: ScrollStack Component Logic (Window Scroll)
-  // High-performance cached layout to prevent scroll thrashing
-  // =========================================================
-  function initScrollStack(options = {}) {
-    const cards = Array.from(document.querySelectorAll('.scroll-stack-card'));
-    if (!cards.length) return null;
-
-    const itemDistance = options.itemDistance !== undefined ? options.itemDistance : 140;
-    const itemScale = options.itemScale !== undefined ? options.itemScale : 0.035;
-    const itemStackDistance = options.itemStackDistance !== undefined ? options.itemStackDistance : 24;
-    const stackPosition = options.stackPosition || '18%';
-    const scaleEndPosition = options.scaleEndPosition || '8%';
-    const baseScale = options.baseScale !== undefined ? options.baseScale : 0.84;
-    const onStackComplete = options.onStackComplete;
-
-    let stackCompleted = false;
-    const lastTransforms = new Map();
-
-    cards.forEach((card, i) => {
-      if (i < cards.length - 1) {
-        card.style.marginBottom = `${itemDistance}px`;
-      }
-      card.style.transformOrigin = 'top center';
-      card.style.backfaceVisibility = 'hidden';
-      card.style.transform = 'translateZ(0)';
-      card.style.webkitTransform = 'translateZ(0)';
-    });
-
-    const calculateProgress = (scrollTop, start, end) => {
-      if (scrollTop < start) return 0;
-      if (scrollTop > end) return 1;
-      return (scrollTop - start) / (end - start);
-    };
-
-    const parsePercentage = (value, containerHeight) => {
-      if (typeof value === 'string' && value.includes('%')) {
-        return (parseFloat(value) / 100) * containerHeight;
-      }
-      return parseFloat(value);
-    };
-
-    // Calculate un-transformed offset from document top
-    const getElementDocumentTop = (element) => {
-      let top = 0;
-      let curr = element;
-      while (curr) {
-        top += curr.offsetTop || 0;
-        curr = curr.offsetParent;
-      }
-      return top;
-    };
-
-    let cachedCards = [];
-    let endElementTop = 0;
-    let stackPositionPx = 0;
-    let scaleEndPositionPx = 0;
-    let containerHeight = 0;
-
-    const measureLayout = () => {
-      containerHeight = window.innerHeight;
-      stackPositionPx = parsePercentage(stackPosition, containerHeight);
-      scaleEndPositionPx = parsePercentage(scaleEndPosition, containerHeight);
-
-      const endElement = document.querySelector('.scroll-stack-end');
-      endElementTop = endElement ? getElementDocumentTop(endElement) : 0;
-
-      const lastCard = cards[cards.length - 1];
-      const lastCardTop = lastCard ? getElementDocumentTop(lastCard) : 0;
-      const lastCardPinStart = lastCardTop - stackPositionPx - itemStackDistance * (cards.length - 1);
-      const unifiedPinEnd = lastCardPinStart + 60;
-
-      cachedCards = cards.map((card, i) => {
-        const cardTop = getElementDocumentTop(card);
-        const triggerStart = cardTop - stackPositionPx - itemStackDistance * i;
-        const triggerEnd = cardTop - scaleEndPositionPx;
-        const pinStart = cardTop - stackPositionPx - itemStackDistance * i;
-        const pinEnd = Math.max(pinStart + 20, unifiedPinEnd);
-        const targetScale = baseScale + i * itemScale;
-        const stackOffset = stackPositionPx + itemStackDistance * i;
-
-        return {
-          card,
-          index: i,
-          cardTop,
-          triggerStart,
-          triggerEnd,
-          pinStart,
-          pinEnd,
-          targetScale,
-          stackOffset
-        };
-      });
-    };
-
-    measureLayout();
-
-    const updateCardTransforms = (customScrollTop) => {
-      if (!cachedCards.length) return;
-
-      const scrollTop = typeof customScrollTop === 'number' ? customScrollTop : window.scrollY;
-
-      for (let i = 0; i < cachedCards.length; i++) {
-        const item = cachedCards[i];
-        const { card, cardTop, triggerStart, triggerEnd, pinStart, pinEnd, targetScale, stackOffset } = item;
-
-        const scaleProgress = calculateProgress(scrollTop, triggerStart, triggerEnd);
-        const scale = 1 - scaleProgress * (1 - targetScale);
-        const depthDim = 1 - (scaleProgress * 0.12);
-
-        let translateY = 0;
-        if (scrollTop >= pinStart && scrollTop <= pinEnd) {
-          translateY = scrollTop - cardTop + stackOffset;
-        } else if (scrollTop > pinEnd) {
-          translateY = pinEnd - cardTop + stackOffset;
-        }
-
-        if (typeof gsap !== 'undefined') {
-          gsap.set(card, {
-            y: translateY,
-            scale: scale,
-            filter: `brightness(${depthDim})`,
-            force3D: true,
-            overwrite: 'auto'
-          });
-        } else {
-          card.style.transform = `translate3d(0, ${translateY}px, 0) scale(${scale})`;
-          card.style.filter = `brightness(${depthDim})`;
-        }
-
-        if (i === cachedCards.length - 1) {
-          const isInView = scrollTop >= pinStart && scrollTop <= pinEnd;
-          if (isInView && !stackCompleted) {
-            stackCompleted = true;
-            if (typeof onStackComplete === 'function') onStackComplete();
-          } else if (!isInView && stackCompleted) {
-            stackCompleted = false;
-          }
-        }
-      }
-    };
-
-    return {
-      update: updateCardTransforms,
-      measure: measureLayout
-    };
   }
 
   // =========================================================
@@ -998,12 +800,10 @@
   // =========================================================
   // App Orchestration (Single Global Initialization)
   // =========================================================
-  let scrollStackInstance = null;
   let journeyTimelineInstance = null;
 
   function onScrollHandler(e) {
     const scrollY = (e && typeof e.scroll === 'number') ? e.scroll : window.scrollY;
-    if (scrollStackInstance) scrollStackInstance.update(scrollY);
     if (journeyTimelineInstance) journeyTimelineInstance.update(scrollY);
     updateNavbarVisibility(scrollY);
   }
@@ -1016,10 +816,6 @@
     }
     if (typeof ScrollTrigger !== 'undefined') {
       ScrollTrigger.refresh();
-    }
-    if (scrollStackInstance) {
-      scrollStackInstance.measure();
-      scrollStackInstance.update(window.scrollY);
     }
     if (journeyTimelineInstance) {
       journeyTimelineInstance.measure();
@@ -1135,48 +931,6 @@
     });
   }
 
-  // =========================================================
-  // Praxis Mascot One-Time Announcement Playback Controller
-  // Runs ONCE per Home page mount/entry. Completely ignores scroll events.
-  // =========================================================
-  function initHeroMascotController() {
-    const heroMascot = document.querySelector('.hero-mascot-webp');
-    if (!heroMascot) return;
-
-    let baseSrc = heroMascot.getAttribute('data-src');
-    if (!baseSrc) {
-      baseSrc = heroMascot.getAttribute('src').split('?')[0];
-      heroMascot.setAttribute('data-src', baseSrc);
-    }
-
-    const WEBP_SINGLE_PLAY_DURATION = 10000; // Exact 10.0s WebP sequence
-
-    // 1. Initially hidden on Home page entry
-    heroMascot.classList.add('hero-mascot-delayed');
-    heroMascot.style.visibility = 'hidden';
-    heroMascot.style.opacity = '0';
-    heroMascot.setAttribute('src', '');
-
-    // 2. Wait exactly 1 second (1000ms) after Home page entry
-    setTimeout(() => {
-      // 3. Attach cache-busting timestamp URL to play WebP animation from frame 1
-      const freshSrc = baseSrc + '?t=' + Date.now();
-      heroMascot.setAttribute('src', freshSrc);
-
-      // 4. Make mascot visible
-      heroMascot.classList.remove('hero-mascot-delayed');
-      heroMascot.style.visibility = 'visible';
-      heroMascot.style.opacity = '1';
-
-      // 5. After exactly 10 seconds (single WebP loop duration), hide mascot immediately
-      setTimeout(() => {
-        heroMascot.classList.add('hero-mascot-delayed');
-        heroMascot.style.visibility = 'hidden';
-        heroMascot.style.opacity = '0';
-        heroMascot.setAttribute('src', '');
-      }, WEBP_SINGLE_PLAY_DURATION);
-    }, 1000);
-  }
 
   let isAppInitialized = false;
   function initApp() {
@@ -1186,13 +940,11 @@
     measureHero();
     renderCanvas();
     const lenis = initGlobalLenis();
-    scrollStackInstance = initScrollStack();
-    initScrollAnimations();
+    if (document.documentElement.classList.contains('in-cinema')) lenis?.stop();
     journeyTimelineInstance = initJourneyTimeline();
     hackathonCarouselInstance = initHackathonWinnersCarousel();
     initLeaderboard();
     initBrieNavbar();
-    initHeroMascotController();
 
     if (lenis) {
       lenis.on('scroll', onScrollHandler);

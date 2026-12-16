@@ -11,20 +11,20 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/loading-animation.css">
-  <!-- Lenis Smooth Scroll (Global smooth scroll stylesheet & library) -->
+  <link rel="stylesheet" href="css/sky.css">
+  <link rel="stylesheet" href="css/dragon-poses.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="preload" as="image" href="assets/images/event-mascots/brie-flight.svg">
+  <link rel="preload" as="image" href="assets/images/event-mascots/cloud.webp">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.css">
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-  <!-- GSAP & ScrollTrigger for high-performance animation syncing -->
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 </head>
 
-<body>
+<body class="sky-page home-page">
 
-  <!-- ========================================================= -->
-  <!-- CINEMATIC LOADING SCREEN ANIMATION (Main Page Only)       -->
-  <!-- ========================================================= -->
-  <div id="mlsc-loading-screen" role="dialog" aria-modal="true" aria-label="Loading MLSC">
+  <dialog id="mlsc-loading-screen" aria-label="MLSC introduction">
     <div class="theater-scene" aria-hidden="true">
       <div class="room-space">
         <img
@@ -36,7 +36,6 @@
         <div class="screen-halo"></div>
         <div class="cinema-screen">
           <div class="screen-light"></div>
-          <div class="screen-texture"></div>
           <div class="projection">
             <div class="mlsc-logo mlsc-logo-animated" role="img" aria-label="Microsoft Learn Student Chapter, PCCoE">
               <img
@@ -54,12 +53,9 @@
             </div>
             <p class="screen-caption">Learn. Build. Belong.</p>
           </div>
-          <div class="screen-glint"></div>
         </div>
-        <div class="room-light-spill"></div>
       </div>
       <div class="cinema-vignette"></div>
-      <div class="cinema-grain"></div>
     </div>
 
     <header class="experience-header">
@@ -81,14 +77,11 @@
       </div>
     </header>
 
-    <div class="experience-progress" aria-hidden="true">
-      <span></span>
-    </div>
-  </div>
+    <button type="button" class="skip-cinema">Skip intro</button>
+  </dialog>
+  <script src="js/loading-animation.js"></script>
 
-
-  <!-- Floating Glassmorphism Navbar (Active from 2nd Viewport onwards) -->
-  <header class="glass-navbar" id="glass-navbar" aria-label="Main Navigation">
+  <header class="glass-navbar navbar-fixed" id="glass-navbar" aria-label="Main Navigation">
     <nav class="glass-nav-container">
       <a href="#hero" class="glass-nav-brand" aria-label="MLSC Home">
         <svg class="mlsc-logo-icon nav-logo-icon" width="28" height="18" viewBox="0 0 43 28" fill="none"
@@ -104,7 +97,7 @@
             class="letter-s">S</span><span class="letter-c">C</span></span>
       </a>
       <div class="glass-nav-links">
-        <a href="#hero" class="glass-nav-link active">Home</a>
+        <a href="#hero" class="glass-nav-link active" aria-current="page">Home</a>
         <a href="events.html" class="glass-nav-link">Events</a>
         <a href="teams.html" class="glass-nav-link">Teams</a>
         <a href="achievements.html" class="glass-nav-link">Achievements</a>
@@ -113,366 +106,330 @@
     </nav>
   </header>
 
-  <!-- MAIN WEBSITE CONTENT -->
-  <main class="site-content" id="site-content">
+  <main id="site-content">
+    <div class="opening">
+      <svg class="flight-route home-route" aria-hidden="true"><path /></svg>
+      <section id="hero" aria-labelledby="home-title">
+        <div class="horizon" aria-hidden="true">
+          <div class="cloud cloud-high"></div>
+          <div class="cloud cloud-distant"></div>
+          <div class="cloud cloud-low"></div>
+          <div class="cloud cloud-far"></div>
+        </div>
 
-        <!-- ========================================================= -->
-        <!-- SECTION 1: HERO (100vh / Full Viewport)                   -->
-        <!-- ========================================================= -->
-        <section class="screen-section hero-section" id="hero" aria-label="Hero Section">
-          <h1 class="hero-raw-title"><span class="letter-m">M</span><span class="letter-l">L</span><span
-              class="letter-s">S</span><span class="letter-c">C</span></h1>
-          <img src="assets/videos/mascot/praxis%20coming%20soon%20w.webp" alt="Praxis Mascot" class="hero-mascot-webp hero-mascot-delayed" />
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- SECTION 2: ABOUT US SECTION                              -->
-        <!-- ========================================================= -->
-        <section class="screen-section about-section" id="about" aria-label="About Us Section">
-          <div class="about-container">
-            <div class="about-header-wrap">
-              <h2 class="about-title">About Us</h2>
-            </div>
-            <div class="about-glass-box" id="about-glass-box">
-              <!-- FluidGlass 3D React Component Mount Point -->
-              <div id="fluid-glass-root"></div>
-              <div class="about-text about-content-fallback">
-                <p class="about-p1">
-                  Microsoft Learn Student Chapter PCCOE is a student driven tech community where curiosity meets
-                  creativity and ideas turn into real-world experiences.
-                  We bring students together to explore emerging technologies, learn beyond the classroom, and grow
-                  through collaboration.
-                </p>
-                <p class="about-p2">
-                  From hands-on learning and technical sessions to flagship events like <span class="event-accent blue">BlueBit</span>, <span class="event-accent orange">TechRoom</span>, and <span class="event-accent green">Praxis</span>, we create opportunities
-                  to experiment, build, share knowledge, and connect with like-minded innovators. Our community is driven
-                  by a simple belief ,
-                </p>
-                <p class="about-quote">
-                  "Technology is best learned when it is explored together".
-                </p>
-                <p class="about-highlight">
-                  A space to learn, create, collaborate, and make an impact.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- SECTION 2.5A: PROUD MOMENTS                               -->
-        <!-- ========================================================= -->
-        <section class="screen-section proud-moments-section" id="proud-moments" aria-label="Proud Moments Section">
-          <div class="proud-container">
-            <div class="section-header-wrap">
-              <div class="section-brand-indicator" aria-hidden="true">
-                <span class="brand-dot dot-yellow"></span>
-                <span class="brand-dot dot-red"></span>
-                <span class="brand-dot dot-blue"></span>
-                <span class="brand-dot dot-green"></span>
-              </div>
-              <h2 class="section-heading">Proud Moments</h2>
-              <p class="section-subheading">Celebrating top national podiums and milestone achievements brought home by our community.</p>
-            </div>
-
-            <div class="proud-moments-grid">
-              <!-- Card 1: SIH Winner -->
-              <div class="proud-card glass-card proud-gold">
-                <div class="proud-image-frame">
-                  <img src="assets/images/achievements/sih_winner.png" alt="Smart India Hackathon Winners" class="proud-card-img" loading="lazy">
-                </div>
-                <div class="proud-card-body">
-                  <span class="proud-accolade">🥇 1st Prize · National Champion</span>
-                  <h3 class="proud-card-title">Smart India Hackathon Winner</h3>
-                  <p class="proud-card-members">Payal Pawar · Siddhesh Patil · Pawan Patil</p>
-                </div>
-              </div>
-
-              <!-- Card 2: BMC Hackathon -->
-              <div class="proud-card glass-card proud-blue">
-                <div class="proud-image-frame">
-                  <img src="assets/images/achievements/bmc_winner.png" alt="BMC Software India Hackathon Winner" class="proud-card-img" loading="lazy">
-                </div>
-                <div class="proud-card-body">
-                  <span class="proud-accolade">🥈 2nd Place · Corporate Hackathon</span>
-                  <h3 class="proud-card-title">BMC Hackathon Winner</h3>
-                  <p class="proud-card-members">Adinath Yadav</p>
-                </div>
-              </div>
-
-              <!-- Card 3: ICPC Regionals -->
-              <div class="proud-card glass-card proud-green">
-                <div class="proud-image-frame">
-                  <img src="assets/images/achievements/icpc_regionals.png" alt="ICPC Regionals Finalist" class="proud-card-img" loading="lazy">
-                </div>
-                <div class="proud-card-body">
-                  <span class="proud-accolade">🏆 Regional Finalist · Top Coders</span>
-                  <h3 class="proud-card-title">ICPC Regional Finalist</h3>
-                  <p class="proud-card-members">Siddhesh Patil</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="proud-cta-row">
-              <a href="achievements.html" class="proud-view-all-btn">
-                <span>View Full Hall of Fame</span>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
+        <div class="hero-lockup">
+          <div class="title-stage">
+            <h1 id="home-title" aria-label="MLSC">
+              <span class="glyph glyph-m">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <defs>
+                    <text id="type-m" x="50" y="86" text-anchor="middle">M</text>
+                    <linearGradient id="face-m" x2="0" y2="1">
+                      <stop class="light" offset="0"/>
+                      <stop offset="1"/>
+                    </linearGradient>
+                  </defs>
+                  <use href="#type-m" y="6" class="depth"/>
+                  <use href="#type-m" class="rim"/>
+                  <use href="#type-m" y="1.1" fill="url(#face-m)" stroke="url(#face-m)"/>
                 </svg>
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- SECTION 2.5B: PROGRAMS & INITIATIVES                      -->
-        <!-- ========================================================= -->
-        <section class="programs-section" id="initiatives" aria-label="Programs & Initiatives Section">
-          <div class="programs-container">
-            <div class="section-header-wrap">
-              <div class="section-brand-indicator" aria-hidden="true">
-                <span class="brand-dot dot-blue"></span>
-                <span class="brand-dot dot-green"></span>
-                <span class="brand-dot dot-yellow"></span>
-                <span class="brand-dot dot-red"></span>
-              </div>
-              <h2 class="section-heading">Programs & Initiatives</h2>
-              <p class="section-subheading">Discover the programs that inspire learning, building, and innovation</p>
-            </div>
-
-            <div class="programs-grid">
-              <!-- Pillar 1: Techroom (Green) -->
-              <a href="events/tech-room.html" class="program-card glass-card program-green">
-                <div class="program-card-top">
-                  <div class="program-icon-wrap">
-                    <img src="assets/images/event-mascots/Brie-Techroom.png" alt="TechRoom Mascot" class="program-mascot-img" loading="lazy">
-                  </div>
-                </div>
-                <div class="program-card-content">
-                  <h3 class="program-card-title">Techroom</h3>
-                  <p class="program-card-desc">An interactive learning initiative exploring AI/ML, Web Development, and Competitive Programming. Learn, practice, and grow through hands-on experiences.</p>
-                </div>
-                <div class="program-card-footer">
-                  <span class="program-explore-link">Explore milestone <span class="arrow">→</span></span>
-                </div>
-              </a>
-
-              <!-- Pillar 2: PRAXIS (Yellow) -->
-              <a href="events/praxis.html" class="program-card glass-card program-yellow">
-                <div class="program-card-top">
-                  <div class="program-icon-wrap">
-                    <img src="assets/images/event-mascots/Brie-Praxis.png" alt="Praxis Mascot" class="program-mascot-img" loading="lazy">
-                  </div>
-                </div>
-                <div class="program-card-content">
-                  <h3 class="program-card-title">PRAXIS</h3>
-                  <p class="program-card-desc">A multi-round technical challenge designed to test knowledge, creativity, and problem-solving. Compete across quizzes, debugging, AI innovation, and coding.</p>
-                </div>
-                <div class="program-card-footer">
-                  <span class="program-explore-link">Explore milestone <span class="arrow">→</span></span>
-                </div>
-              </a>
-
-              <!-- Pillar 3: CodeSprint (Red) -->
-              <a href="events/code-sprint.html" class="program-card glass-card program-red">
-                <div class="program-card-top">
-                  <div class="program-icon-wrap">
-                    <img src="assets/images/event-mascots/Brie-Codesprint.png" alt="CodeSprint Mascot" class="program-mascot-img" loading="lazy">
-                  </div>
-                </div>
-                <div class="program-card-content">
-                  <h3 class="program-card-title">CodeSprint</h3>
-                  <p class="program-card-desc">A fast-paced coding challenge where logic meets speed and precision. Put your programming skills to the test and solve problems under pressure.</p>
-                </div>
-                <div class="program-card-footer">
-                  <span class="program-explore-link">Explore milestone <span class="arrow">→</span></span>
-                </div>
-              </a>
-
-              <!-- Pillar 4: BlueBit 2.0 (Blue) -->
-              <a href="events/bluebit-hackathon.html" class="program-card glass-card program-blue">
-                <div class="program-card-top">
-                  <div class="program-icon-wrap">
-                    <img src="assets/images/event-mascots/Brie-Bluebit.png" alt="BlueBit Mascot" class="program-mascot-img" loading="lazy">
-                  </div>
-                </div>
-                <div class="program-card-content">
-                  <h3 class="program-card-title">BlueBit 2.0</h3>
-                  <p class="program-card-desc">Our flagship hackathon where ideas become working solutions. Collaborate, innovate, and build technology that tackles real-world challenges.</p>
-                </div>
-                <div class="program-card-footer">
-                  <span class="program-explore-link">Explore milestone <span class="arrow">→</span></span>
-                </div>
-              </a>
-            </div>
-
-            <div class="programs-cta-row">
-              <a href="events.html" class="programs-view-all-btn">
-                <span>Walk the Full Event Roadmap</span>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
+              </span>
+              <span class="glyph glyph-l">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <defs>
+                    <text id="type-l" x="50" y="86" text-anchor="middle">L</text>
+                    <linearGradient id="face-l" x2="0" y2="1">
+                      <stop class="light" offset="0"/>
+                      <stop offset="1"/>
+                    </linearGradient>
+                  </defs>
+                  <use href="#type-l" y="6" class="depth"/>
+                  <use href="#type-l" class="rim"/>
+                  <use href="#type-l" y="1.1" fill="url(#face-l)" stroke="url(#face-l)"/>
                 </svg>
-              </a>
+              </span>
+              <span class="glyph glyph-s">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <defs>
+                    <text id="type-s" x="50" y="86" text-anchor="middle">S</text>
+                    <linearGradient id="face-s" x2="0" y2="1">
+                      <stop class="light" offset="0"/>
+                      <stop offset="1"/>
+                    </linearGradient>
+                  </defs>
+                  <use href="#type-s" y="6" class="depth"/>
+                  <use href="#type-s" class="rim"/>
+                  <use href="#type-s" y="1.1" fill="url(#face-s)" stroke="url(#face-s)"/>
+                </svg>
+              </span>
+              <span class="glyph glyph-c">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <defs>
+                    <text id="type-c" x="50" y="86" text-anchor="middle">C</text>
+                    <linearGradient id="face-c" x2="0" y2="1">
+                      <stop class="light" offset="0"/>
+                      <stop offset="1"/>
+                    </linearGradient>
+                  </defs>
+                  <use href="#type-c" y="6" class="depth"/>
+                  <use href="#type-c" class="rim"/>
+                  <use href="#type-c" y="1.1" fill="url(#face-c)" stroke="url(#face-c)"/>
+                </svg>
+              </span>
+            </h1>
+            <div class="launch" aria-hidden="true">
+              <svg class="flight-trail" aria-hidden="true" viewBox="0 0 440 175" fill="none">
+                <path d="M0 112C70 130 186 147 218 77C250 7 155 23 177 85S350 160 447 3"/>
+              </svg>
+              <span class="traveller">
+                <img src="assets/images/event-mascots/brie-flight.svg" width="510" height="384" alt="" fetchpriority="high">
+              </span>
+            </div>
+            <div class="sparkles" aria-hidden="true">
+              <i></i><i></i><i></i><i></i>
             </div>
           </div>
-        </section>
+          <div class="hero-caption">
+            <p>Microsoft Learn Student Chapter <strong>PCCOE</strong></p>
+            <p>Learn. Build. Belong.</p>
+          </div>
+        </div>
+        <a class="explore-flight" href="#about">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" aria-hidden="true">
+            <circle cx="20" cy="20" r="19" />
+            <path stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M20 12v16m-6-6 6 6 6-6"/>
+          </svg>
+          Scroll to explore
+        </a>
+      </section>
 
-        <!-- ========================================================= -->
-        <!-- ========================================================= -->
-        <!-- SECTION 3: EXPLORE (Native Window ScrollStack - 5 Cards)  -->
-        <!-- ========================================================= -->
-        <section class="explore-section" id="explore" aria-label="Explore Section">
-          <div class="explore-container">
-            <div class="explore-header-row">
-              <div>
-                <h2 class="compact-title">Explore the pages...</h2>
-              </div>
-            </div>
-
-            <!-- React Bits: Native Window ScrollStack (5 Cards) -->
-            <div class="scroll-stack-inner" id="scroll-stack-container">
-              <div class="scroll-stack-card card-1">
-                <div class="scroll-stack-content">
-                  <h2>Events</h2>
-                  <p>Where we code, create, and innovate: BlueBit, Praxis, and Techroom.</p>
-                </div>
-                <a href="events.html" class="scroll-stack-arrow" aria-label="Go to Events page">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                  </svg>
-                </a>
-              </div>
-              <div class="scroll-stack-card card-2">
-                <div class="scroll-stack-content">
-                  <h2>Teams</h2>
-                  <p>The coders and creators behind MLSC.</p>
-                </div>
-                <a href="teams.html" class="scroll-stack-arrow" aria-label="Go to Teams page">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                  </svg>
-                </a>
-              </div>
-              <div class="scroll-stack-card card-3">
-                <div class="scroll-stack-content">
-                  <h2>Achievements</h2>
-                  <p>Celebrating the milestones that define our journey.</p>
-                </div>
-                <a href="achievements.html" class="scroll-stack-arrow" aria-label="Go to Achievements page">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                  </svg>
-                </a>
-              </div>
-              <div class="scroll-stack-card card-4">
-                <div class="scroll-stack-content">
-                  <h2>Games</h2>
-                  <p>Take a break and play quick mini-games.</p>
-                </div>
-                <a href="games.html" class="scroll-stack-arrow" aria-label="Go to Games page">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                  </svg>
-                </a>
-              </div>
-              <div class="scroll-stack-card card-5">
-                <div class="scroll-stack-content">
-                  <h2>Home</h2>
-                  <p>Back to top & explore again.</p>
-                </div>
-                <a href="#hero" class="scroll-stack-arrow" aria-label="Back to Home">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                  </svg>
-                </a>
-              </div>
-              <!-- Spacer so the last pin can release cleanly before footer -->
-              <div class="scroll-stack-end"></div>
+      <section id="about" aria-labelledby="about-title">
+        <div class="home-wrap about-layout">
+          <h2 class="home-heading" id="about-title">About <span>Us</span></h2>
+          <div class="story">
+            <p>
+              Microsoft Learn Student Chapter PCCOE is a student-driven tech community where curiosity meets
+              creativity and ideas turn into real-world experiences.
+              We bring students together to explore emerging technologies, learn beyond the classroom, and grow
+              through collaboration.
+            </p>
+            <p>
+              From hands-on learning and technical sessions to flagship events like <span class="event-accent blue">BlueBit</span>, <span class="event-accent orange">TechRoom</span>, and <span class="event-accent green">Praxis</span>, we create opportunities
+              to experiment, build, share knowledge, and connect with like-minded innovators. Our community is driven
+              by a simple belief.
+            </p>
+          </div>
+          <div class="landing" aria-hidden="true">
+            <div class="flight-pose pose-wonder">
+              <img src="assets/images/event-mascots/brie-wonder.jpeg" width="1024" height="1024" alt="">
             </div>
           </div>
-        </section>
+          <blockquote>“Technology is best learned when it is <span>explored together</span>.”</blockquote>
+          <p class="about-note">A space to learn, create, collaborate, and make an impact.</p>
+        </div>
+      </section>
+    </div>
 
-        <!-- ========================================================= -->
-        <!-- SECTION 4: CONTACT & GET IN TOUCH                         -->
-        <!-- ========================================================= -->
-        <section class="screen-section contact-section" id="contact" aria-label="Contact Us Section">
-          <div class="contact-container">
-            <!-- Left Column: Title and Subtitle -->
-            <div class="contact-left-col">
-              <div class="contact-brand-indicator" aria-hidden="true">
-                <span class="brand-dot dot-red"></span>
-                <span class="brand-dot dot-green"></span>
-                <span class="brand-dot dot-blue"></span>
-                <span class="brand-dot dot-yellow"></span>
-              </div>
-              <h2 class="contact-title" aria-label="Let's Get in Touch">
-                <span class="contact-title-line line-1">LET'S</span>
-                <span class="contact-title-line line-2">GET IN</span>
-                <span class="contact-title-line line-3">TOUCH</span>
-              </h2>
-              <p class="contact-subtitle">
-                Have an idea, want to collaborate on events, or connect with our community? Reach out to the MLSC PCCOE team.
-              </p>
-            </div>
-
-            <!-- Right Column: Clean Professional Message Form -->
-            <div class="contact-form-wrap glass-card">
-              <form class="contact-quick-form" id="home-contact-form" onsubmit="handleHomeContactSubmit(event)">
-                <div class="contact-input-row">
-                  <div class="contact-field-group">
-                    <label for="home-contact-name" class="contact-input-label">Your Name</label>
-                    <input type="text" id="home-contact-name" class="contact-input" placeholder="e.g. Alex Johnson" required>
-                  </div>
-                  <div class="contact-field-group">
-                    <label for="home-contact-email" class="contact-input-label">Email Address</label>
-                    <input type="email" id="home-contact-email" class="contact-input" placeholder="alex@domain.com" required>
-                  </div>
-                </div>
-
-                <div class="contact-field-group">
-                  <label for="home-contact-message" class="contact-input-label">Message</label>
-                  <textarea id="home-contact-message" class="contact-input contact-textarea" rows="4" placeholder="How can we help or collaborate?" required></textarea>
-                </div>
-
-                <button type="submit" class="contact-submit-btn" id="home-contact-btn">
-                  <span>Send Message</span>
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="22" y1="2" x2="11" y2="13"></line>
-                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-                  </svg>
-                </button>
-              </form>
+    <section id="proud-moments" aria-labelledby="moments-title">
+      <div class="home-wrap">
+        <div class="yearbook-heading">
+          <div>
+            <h2 class="home-heading" id="moments-title">Proud <span>Moments</span></h2>
+            <p>Celebrating top national podiums and milestone achievements brought home by our community.</p>
+          </div>
+          <div class="celebration" aria-hidden="true">
+            <div class="flight-pose pose-cheer">
+              <img loading="lazy" src="assets/images/event-mascots/brie-cheer.jpeg" alt="" width="1024" height="1024">
+              <svg viewBox="0 0 100 100">
+                <g class="confetti">
+                  <path d="m3 22 5 6M86 13l-4 6M94 56l4 4" stroke="#1675de"/>
+                  <path d="M18 3v7m78 16-5 3M11 68l5-2" stroke="#f5b000"/>
+                  <path d="m40 4 3 5M15 37l4-3M94 75l-5-5" stroke="#ed5430"/>
+                  <path d="m8 50-6-2M91 42l6-2M73 4l2-4" stroke="#78b500"/>
+                </g>
+              </svg>
             </div>
           </div>
-        </section>
+        </div>
+        <div class="yearbook">
+          <figure class="print">
+            <img src="assets/images/achievements/sih_winner.webp" width="1094" height="514" alt="Smart India Hackathon Winners" loading="lazy">
+            <figcaption>
+              <span>1st Prize · National Champion</span>
+              <h3>Smart India Hackathon Winner</h3>
+              <p>Payal Pawar · Siddhesh Patil · Pawan Patil</p>
+            </figcaption>
+          </figure>
+          <figure class="print">
+            <img src="assets/images/achievements/bmc_winner.webp" width="913" height="615" alt="BMC Software India Hackathon Winner" loading="lazy">
+            <figcaption>
+              <span>2nd Place · Corporate Hackathon</span>
+              <h3>BMC Hackathon Winner</h3>
+              <p>Adinath Yadav</p>
+            </figcaption>
+          </figure>
+          <figure class="print">
+            <img src="assets/images/achievements/icpc_regionals.webp" width="1200" height="800" alt="ICPC Regionals Finalist" loading="lazy">
+            <figcaption>
+              <span>Regional Finalist · Top Coders</span>
+              <h3>ICPC Regional Finalist</h3>
+              <p>Siddhesh Patil</p>
+            </figcaption>
+          </figure>
+        </div>
+        <a href="achievements.html" class="home-link">View Full Hall of Fame <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+      </div>
+    </section>
 
-        <!-- ========================================================= -->
-        <!-- SECTION 5: FOOTER (~220px Proportional Height)           -->
-        <!-- ========================================================= -->
-        <footer class="site-footer" id="footer" aria-label="Site Footer"></footer>
+    <section id="initiatives" aria-labelledby="programs-title">
+      <div class="home-wrap">
+        <h2 class="home-heading" id="programs-title">Programs &amp; <span>Initiatives</span></h2>
+        <p>Discover the programs that inspire learning, building, and innovation</p>
+      </div>
+      <a class="program green" href="events/tech-room.html">
+        <div class="home-wrap">
+          <div>
+            <h3>Techroom</h3>
+            <p>An interactive learning initiative exploring AI/ML, Web Development, and Competitive Programming. Learn, practice, and grow through hands-on experiences.</p>
+            <span class="home-link">Explore milestone <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </div>
+          <img src="assets/images/event-mascots/Brie-Techroom.webp" width="1024" height="1024" alt="" loading="lazy">
+        </div>
+      </a>
+      <a class="program yellow" href="events/praxis.html">
+        <div class="home-wrap">
+          <div>
+            <h3>PRAXIS</h3>
+            <p>A multi-round technical challenge designed to test knowledge, creativity, and problem-solving. Compete across quizzes, debugging, AI innovation, and coding.</p>
+            <span class="home-link">Explore milestone <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </div>
+          <img src="assets/images/event-mascots/Brie-Praxis.webp" width="1024" height="1024" alt="" loading="lazy">
+        </div>
+      </a>
+      <a class="program red" href="events/code-sprint.html">
+        <div class="home-wrap">
+          <div>
+            <h3>CodeSprint</h3>
+            <p>A fast-paced coding challenge where logic meets speed and precision. Put your programming skills to the test and solve problems under pressure.</p>
+            <span class="home-link">Explore milestone <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </div>
+          <img src="assets/images/event-mascots/Brie-Codesprint.webp" width="1024" height="1024" alt="" loading="lazy">
+        </div>
+      </a>
+      <a class="program blue" href="events/bluebit-hackathon.html">
+        <div class="home-wrap">
+          <div>
+            <h3>BlueBit 2.0</h3>
+            <p>Our flagship hackathon where ideas become working solutions. Collaborate, innovate, and build technology that tackles real-world challenges.</p>
+            <span class="home-link">Explore milestone <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </div>
+          <img src="assets/images/event-mascots/Brie-Bluebit.webp" width="1024" height="1024" alt="" loading="lazy">
+        </div>
+      </a>
+      <a class="home-link" href="events.html">Walk the Full Event Roadmap <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+    </section>
 
+    <section id="explore" aria-labelledby="explore-title">
+      <div class="home-wrap">
+        <h2 class="home-heading" id="explore-title">Explore <span>the pages...</span></h2>
+        <nav class="destinations" aria-label="Explore the pages">
+          <a href="events.html" class="destination blue">
+            <span class="destination-art" aria-hidden="true">
+              <img src="assets/images/event-mascots/brie-flight.svg" alt="" width="510" height="384">
+            </span>
+            <span class="destination-name">Events</span>
+            <span class="destination-description">Where we code, create, and innovate: BlueBit, Praxis, and Techroom.</span>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+          <a href="teams.html" class="destination green">
+            <span class="destination-art" aria-hidden="true">
+              <span class="flight-pose pose-hello">
+                <img src="assets/images/event-mascots/brie-hello.jpeg" alt="" width="1024" height="1024" loading="lazy">
+              </span>
+            </span>
+            <span class="destination-name">Teams</span>
+            <span class="destination-description">The coders and creators behind MLSC.</span>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+          <a href="achievements.html" class="destination yellow">
+            <span class="destination-art" aria-hidden="true">
+              <span class="flight-pose pose-cheer">
+                <img src="assets/images/event-mascots/brie-cheer.jpeg" alt="" width="1024" height="1024" loading="lazy">
+              </span>
+            </span>
+            <span class="destination-name">Achievements</span>
+            <span class="destination-description">Celebrating the milestones that define our journey.</span>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+          <a href="games.html" class="destination red">
+            <span class="destination-art" aria-hidden="true">
+              <span class="flight-pose pose-dash">
+                <img src="assets/images/event-mascots/brie-dash.jpeg" alt="" width="1024" height="1024" loading="lazy">
+              </span>
+            </span>
+            <span class="destination-name">Games</span>
+            <span class="destination-description">Take a break and play quick mini-games.</span>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+          <a href="#hero" class="destination multi">
+            <span class="destination-art" aria-hidden="true">
+              <span class="flight-pose pose-lift">
+                <img src="assets/images/event-mascots/brie-lift.jpeg" alt="" width="1024" height="1024" loading="lazy">
+              </span>
+            </span>
+            <span class="destination-name">Home</span>
+            <span class="destination-description">Back to top &amp; explore again.</span>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="home-wrap">
+        <div>
+          <h2 class="home-heading" id="contact-title">Let's get <span>in touch</span></h2>
+          <p>Have an idea, want to collaborate on events, or connect with our community? Reach out to the MLSC PCCOE team.</p>
+          <div class="goodnight" aria-hidden="true">
+            <div class="cloud"></div>
+            <img src="assets/images/event-mascots/brie-sleep.jpeg" alt="" width="1024" height="1024" loading="lazy">
+          </div>
+        </div>
+        <form class="contact-quick-form" id="home-contact-form" onsubmit="handleHomeContactSubmit(event)">
+          <div class="contact-input-row">
+            <div class="contact-field-group">
+              <label for="home-contact-name" class="contact-input-label">Your Name</label>
+              <input type="text" autocomplete="name" id="home-contact-name" class="contact-input" placeholder="e.g. Alex Johnson" required>
+            </div>
+            <div class="contact-field-group">
+              <label for="home-contact-email" class="contact-input-label">Email Address</label>
+              <input type="email" autocomplete="email" id="home-contact-email" class="contact-input" placeholder="alex@domain.com" required>
+            </div>
+          </div>
+
+          <div class="contact-field-group">
+            <label for="home-contact-message" class="contact-input-label">Message</label>
+            <textarea id="home-contact-message" class="contact-input contact-textarea" rows="4" placeholder="How can we help or collaborate?" required></textarea>
+          </div>
+
+          <button type="submit" class="contact-submit-btn" id="home-contact-btn">
+            <span>Send Message</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </section>
   </main>
 
-  <!-- Toast Notification -->
+  <footer class="site-footer" id="footer" aria-label="Site Footer"></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-
-  <script src="js/footer.js"></script>
-  <script src="js/fluid-glass-bundle.js"></script>
-  <script src="js/script.js"></script>
-  <script src="js/loading-animation.js"></script>
+  <script defer src="js/footer.js"></script>
+  <script defer src="js/script.js"></script>
+  <script defer src="js/home.js"></script>
   <script>
     function handleHomeContactSubmit(e) {
       e.preventDefault();
