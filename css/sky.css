@@ -1,4 +1,5 @@
 .sky-page {
+  --sketch-underline: url("data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20322%2025%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20preserveAspectRatio%3D%22none%22%3E%20%3Cpath%20d%3D%22M3%2021Q122%20-5%20316%208Q179%205%2072%2022%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3C%2Fsvg%3E");
   --ink: #101d37;
   --sky-accent: #1568d7;
   --sky-tint: #d7ebff;
@@ -168,7 +169,7 @@
   height: .26em;
   transform: rotate(-2deg);
   background: currentColor;
-  mask: url("data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20322%2025%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20preserveAspectRatio%3D%22none%22%3E%20%3Cpath%20d%3D%22M3%2021Q122%20-5%20316%208Q179%205%2072%2022%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3C%2Fsvg%3E") left center / 100% 100% no-repeat;
+  mask: var(--sketch-underline) left center / 100% 100% no-repeat;
 }
 .sky-copy p {
   color: var(--text-muted);
